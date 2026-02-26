@@ -104,31 +104,27 @@ def calculate_volatility(symbol, end_date):
         return None
 
 def calculate_momentum_quality_score(symbol, end_date):
-    """Calculate composite score: Momentum + Quality"""
+    """Calculate raw metrics for a stock"""
     return_12m = calculate_12m_return(symbol, end_date)
     return_3m = calculate_3m_return(symbol, end_date)
     volatility = calculate_volatility(symbol, end_date)
     
     if return_12m is None or return_3m is None or volatility is None:
-        return None, {}
+        return None
     
     risk_adj_return = return_12m / volatility if volatility > 0 else 0
-    
-    # Composite: 12M (40%) + 3M (20%) + Risk-adjusted (40%)
-    score = (return_12m * 0.4) + (return_3m * 0.2) + (risk_adj_return * 0.4)
     
     metrics = {
         'return_12m_%': round(return_12m, 2),
         'return_3m_%': round(return_3m, 2),
         'volatility_%': round(volatility, 2),
-        'risk_adj_return': round(risk_adj_return, 2),
-        'quality_score': round(score, 2)
+        'risk_adj_return': round(risk_adj_return, 2)
     }
     
-    return score, metrics
+    return metrics
 
 def calculate_all_returns(reference_date=None):
-    """Calculate momentum + quality scores for all stocks"""
+    """Calculate momentum + quality scores for all stocks using PERCENTILE RANKING"""
     conn = get_connection()
     cursor = conn.cursor()
     
@@ -149,16 +145,34 @@ def calculate_all_returns(reference_date=None):
     
     results = []
     for symbol, sector in stocks:
-        score, metrics = calculate_momentum_quality_score(symbol, reference_date)
-        if score is not None:
+        metrics = calculate_momentum_quality_score(symbol, reference_date)
+        if metrics:
             results.append({
                 'symbol': symbol,
                 'sector': sector,
                 **metrics
             })
     
-    logger.info(f"Calculated scores for {len(results)}/{len(stocks)} stocks")
-    return pd.DataFrame(results)
+    df = pd.DataFrame(results)
+    
+    if df.empty:
+        logger.warning("No valid stock data")
+        return df
+    
+    # PERCENTILE RANKING: Normalize all metrics to 0-100 scale
+    df['rank_12m'] = df['return_12m_%'].rank(pct=True) * 100
+    df['rank_3m'] = df['return_3m_%'].rank(pct=True) * 100
+    df['rank_risk_adj'] = df['risk_adj_return'].rank(pct=True) * 100
+    
+    # Composite Score: 12M (40%) + 3M (20%) + Risk-Adj (40%)
+    df['quality_score'] = (
+        (df['rank_12m'] * 0.40) +
+        (df['rank_3m'] * 0.20) +
+        (df['rank_risk_adj'] * 0.40)
+    ).round(2)
+    
+    logger.info(f"Calculated percentile-ranked scores for {len(df)}/{len(stocks)} stocks")
+    return df
 
 def rank_by_sector(returns_df):
     """Rank stocks within each sector by quality score"""
