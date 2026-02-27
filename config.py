@@ -10,8 +10,8 @@ BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
 LOGS_DIR = BASE_DIR / "logs"
 
-# Database
-DB_PATH = DATA_DIR / "quintesa.db"
+# Database - Neon PostgreSQL (use environment variable for production)
+DATABASE_URL = os.getenv('DATABASE_URL', 'postgresql://neondb_owner:npg_eEMbkT0xR3sW@ep-quiet-forest-a1zpw1j1-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require')
 
 # Data settings
 MIN_HISTORY_MONTHS = 13

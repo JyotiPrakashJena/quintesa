@@ -19,9 +19,11 @@ from backend.scheduler import (
     set_automation_enabled, is_automation_enabled, 
     get_last_execution, get_execution_history
 )
+from backend.benchmark import calculate_portfolio_vs_nifty
 from logger import get_logger
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 from frontend.styling import CUSTOM_CSS
 
 logger = get_logger(__name__)
@@ -44,6 +46,22 @@ init_db()
 if 'scheduler_started' not in st.session_state:
     start_scheduler()
     st.session_state['scheduler_started'] = True
+
+@st.cache_data(ttl=60)
+def get_cached_universe_stats():
+    return get_universe_stats()
+
+@st.cache_data(ttl=60)
+def get_cached_portfolio_summary():
+    return get_portfolio_summary()
+
+@st.cache_data(ttl=60)
+def get_cached_holdings(status=None):
+    return get_holdings_with_live_prices(status)
+
+@st.cache_data(ttl=60)
+def get_cached_nifty_comparison():
+    return calculate_portfolio_vs_nifty()
 
 # Title with gradient
 st.markdown("""
@@ -89,14 +107,20 @@ with st.sidebar:
     st.subheader("Data Management")
     
     if st.button("🔄 Load NIFTY500 Universe"):
-        with st.spinner("Loading universe..."):
-            success = load_universe()
-            if success:
-                st.success("Universe loaded successfully!")
-            else:
-                st.error("Failed to load universe")
+        status_placeholder = st.empty()
+        status_placeholder.info("⏳ Loading universe from NSE...")
+        success = load_universe()
+        status_placeholder.empty()
+        if success:
+            st.success("Universe loaded successfully!")
+            st.rerun()
+        else:
+            st.error("Failed to load universe")
     
     if st.button("📊 Update Price Data"):
+        from backend.data_layer import download_price_data, save_prices_to_db
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+        
         conn = get_connection()
         cursor = conn.cursor()
         cursor.execute("SELECT symbol FROM universe")
@@ -107,27 +131,37 @@ with st.sidebar:
         status_text = st.empty()
         
         success_count = 0
-        for i, symbol in enumerate(symbols):
-            status_text.text(f"Downloading {symbol}... ({i+1}/{len(symbols)})")
+        completed = 0
+        
+        def download_and_save(symbol):
             df = download_price_data(symbol, None)
-            
             if df is not None:
                 save_prices_to_db(df)
-                success_count += 1
-            
-            progress_bar.progress((i + 1) / len(symbols))
+                return True
+            return False
+        
+        with ThreadPoolExecutor(max_workers=10) as executor:
+            futures = {executor.submit(download_and_save, sym): sym for sym in symbols}
+            for future in as_completed(futures):
+                completed += 1
+                if future.result():
+                    success_count += 1
+                status_text.text(f"Downloaded {completed}/{len(symbols)} stocks...")
+                progress_bar.progress(completed / len(symbols))
         
         status_text.empty()
         progress_bar.empty()
         st.success(f"Updated prices for {success_count}/{len(symbols)} stocks")
+        st.rerun()
     
     if st.button("✅ Validate & Clean Data"):
         with st.spinner("Validating data..."):
             removed = remove_invalid_stocks()
-            if removed:
-                st.warning(f"Removed {len(removed)} stocks with insufficient data")
-            else:
-                st.success("All stocks have valid data")
+        if removed:
+            st.warning(f"Removed {len(removed)} stocks with insufficient data")
+            st.rerun()
+        else:
+            st.success("All stocks have valid data")
     
     st.markdown("---")
     st.subheader("Strategy & Rotation")
@@ -135,27 +169,30 @@ with st.sidebar:
     if st.button("🎯 Calculate Top Candidates"):
         with st.spinner("Running strategy engine..."):
             candidates = get_active_candidates()
-            if not candidates.empty:
-                st.session_state['candidates'] = candidates
-                st.success(f"Found {len(candidates)} top candidates")
-            else:
-                st.error("No candidates found")
+        if not candidates.empty:
+            st.session_state['candidates'] = candidates
+            st.success(f"Found {len(candidates)} top candidates")
+            st.rerun()
+        else:
+            st.error("No candidates found")
     
     if st.button("▶️ Run Monthly Rotation"):
         with st.spinner("Executing rotation..."):
             instructions = execute_rotation()
-            if instructions:
-                st.session_state['instructions'] = instructions
-                st.success("Rotation complete! Review instructions below.")
-            else:
-                st.error("Rotation failed")
+        if instructions:
+            st.session_state['instructions'] = instructions
+            st.success("Rotation complete! Review instructions below.")
+            st.rerun()
+        else:
+            st.error("Rotation failed")
     
     if st.button("✅ Apply Trade Instructions"):
         if 'instructions' in st.session_state:
             with st.spinner("Applying trades..."):
                 apply_trade_instructions(st.session_state['instructions'], paper_mode=True)
-                st.success("Trades applied in paper mode!")
-                del st.session_state['instructions']
+            st.success("Trades applied in paper mode!")
+            del st.session_state['instructions']
+            st.rerun()
         else:
             st.warning("No instructions to apply. Run rotation first.")
 
@@ -171,11 +208,19 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
 
 # Tab 1: Dashboard
 with tab1:
-    st.header("📊 Portfolio Dashboard")
+    col_header, col_refresh = st.columns([6, 1])
+    with col_header:
+        st.header("📊 Portfolio Dashboard")
+    with col_refresh:
+        if st.button("🔄 Refresh", use_container_width=True):
+            st.cache_data.clear()
+            from backend import cache
+            cache.clear()
+            st.rerun()
     
     # Universe stats
-    stats = get_universe_stats()
-    portfolio_summary = get_portfolio_summary()
+    stats = get_cached_universe_stats()
+    portfolio_summary = get_cached_portfolio_summary()
     
     # Top metrics row with color coding
     col1, col2, col3, col4 = st.columns(4)
@@ -243,6 +288,56 @@ with tab1:
     
     st.markdown("---")
     
+    # NIFTY50 vs Quintesa Comparison
+    st.header("📊 Nifty50 vs Quintesa")
+    
+    if portfolio_summary['total_invested'] > 0:
+        comparison = get_cached_nifty_comparison()
+        
+        if comparison:
+            col1, col2, col3 = st.columns(3)
+            
+            with col1:
+                nifty_color = "#10b981" if comparison['nifty']['pnl'] >= 0 else "#ef4444"
+                st.markdown(f"""
+                    <div style='padding: 1.5rem; background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1)); 
+                                border-radius: 10px; border-left: 4px solid {nifty_color};'>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>📉 NIFTY50</p>
+                        <p style='color: {nifty_color}; font-size: 2rem; font-weight: 700; margin: 0.5rem 0;'>₹{comparison['nifty']['pnl']:+,.0f}</p>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>{comparison['nifty']['returns_%']:+.2f}%</p>
+                    </div>
+                """, unsafe_allow_html=True)
+            
+            with col2:
+                quintesa_color = "#10b981" if comparison['quintesa']['pnl'] >= 0 else "#ef4444"
+                st.markdown(f"""
+                    <div style='padding: 1.5rem; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); 
+                                border-radius: 10px; border-left: 4px solid {quintesa_color};'>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>🚀 Quintesa</p>
+                        <p style='color: {quintesa_color}; font-size: 2rem; font-weight: 700; margin: 0.5rem 0;'>₹{comparison['quintesa']['pnl']:+,.0f}</p>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>{comparison['quintesa']['returns_%']:+.2f}%</p>
+                    </div>
+                """, unsafe_allow_html=True)
+            
+            with col3:
+                diff_pnl = comparison['quintesa']['pnl'] - comparison['nifty']['pnl']
+                diff_color = "#10b981" if diff_pnl >= 0 else "#ef4444"
+                diff_icon = "🎯" if diff_pnl >= 0 else "⚠️"
+                st.markdown(f"""
+                    <div style='padding: 1.5rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)); 
+                                border-radius: 10px; border-left: 4px solid {diff_color};'>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>{diff_icon} Difference</p>
+                        <p style='color: {diff_color}; font-size: 2rem; font-weight: 700; margin: 0.5rem 0;'>₹{diff_pnl:+,.0f}</p>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>{comparison['outperformance_%']:+.2f}%</p>
+                    </div>
+                """, unsafe_allow_html=True)
+        else:
+            st.warning("Unable to fetch NIFTY50 data for comparison")
+    else:
+        st.info("💭 Start investing to see benchmark comparison")
+    
+    st.markdown("---")
+    
     # Charts section
     col1, col2 = st.columns(2)
     
@@ -280,7 +375,7 @@ with tab1:
     with st.expander("🔍 View Stocks by Sector", expanded=False):
         conn = get_connection()
         cursor = conn.cursor()
-        cursor.execute("SELECT sector, GROUP_CONCAT(symbol, ', ') FROM universe GROUP BY sector ORDER BY sector")
+        cursor.execute("SELECT sector, STRING_AGG(symbol, ', ') FROM universe GROUP BY sector ORDER BY sector")
         sector_stocks = cursor.fetchall()
         conn.close()
         
@@ -338,12 +433,20 @@ with tab2:
 
 # Tab 3: Portfolio
 with tab3:
-    st.header("💼 Live Portfolio Tracker")
-    st.caption("Real-time P&L tracking with live prices from Yahoo Finance")
+    col_header, col_refresh = st.columns([6, 1])
+    with col_header:
+        st.header("💼 Live Portfolio Tracker")
+        st.caption("Real-time P&L tracking with live prices from Yahoo Finance")
+    with col_refresh:
+        if st.button("🔄 Refresh", key="refresh_portfolio", use_container_width=True):
+            st.cache_data.clear()
+            from backend import cache
+            cache.clear()
+            st.rerun()
     
     status_filter = st.selectbox("🔍 Filter by Status", ["All", "Active", "Red", "Amber"])
     
-    holdings = get_holdings_with_live_prices(None if status_filter == "All" else status_filter)
+    holdings = get_cached_holdings(None if status_filter == "All" else status_filter)
     
     if not holdings.empty:
         # Portfolio summary
@@ -391,7 +494,7 @@ with tab3:
         display_cols = ['symbol', 'sector', 'status', 'quantity', 'avg_price', 'invested_amount', 
                        'current_price', 'current_value', 'pnl', 'pnl_%', 'entry_date']
         
-        styled_df = holdings[display_cols].style.applymap(
+        styled_df = holdings[display_cols].style.map(
             lambda x: 'background-color: #d4edda' if isinstance(x, (int, float)) and x > 0 else 
                      ('background-color: #f8d7da' if isinstance(x, (int, float)) and x < 0 else ''),
             subset=['pnl', 'pnl_%']
@@ -409,7 +512,8 @@ with tab4:
     if st.button("🔄 Refresh Sector Stats", use_container_width=True):
         with st.spinner("🔍 Calculating sector performance..."):
             sector_perf = get_sector_performance()
-            st.session_state['sector_perf'] = sector_perf
+        st.session_state['sector_perf'] = sector_perf
+        st.rerun()
     
     if 'sector_perf' in st.session_state:
         sector_perf = st.session_state['sector_perf']

@@ -79,7 +79,7 @@ def generate_trade_instructions(rotation, redlist_actions, amber_actions, new_ca
         
         # Get current price
         cursor.execute(
-            "SELECT close FROM prices WHERE symbol = ? AND date <= ? ORDER BY date DESC LIMIT 1",
+            "SELECT close FROM prices WHERE symbol = %s AND date <= %s ORDER BY date DESC LIMIT 1",
             (symbol, latest_date)
         )
         result = cursor.fetchone()
@@ -108,7 +108,7 @@ def generate_trade_instructions(rotation, redlist_actions, amber_actions, new_ca
         candidate = new_candidates[new_candidates['symbol'] == symbol].iloc[0]
         
         cursor.execute(
-            "SELECT close FROM prices WHERE symbol = ? AND date <= ? ORDER BY date DESC LIMIT 1",
+            "SELECT close FROM prices WHERE symbol = %s AND date <= %s ORDER BY date DESC LIMIT 1",
             (symbol, latest_date)
         )
         result = cursor.fetchone()
@@ -201,7 +201,7 @@ def apply_trade_instructions(instructions, paper_mode=True):
             cursor.execute("SELECT MAX(date) FROM prices")
             latest_date = cursor.fetchone()[0]
             cursor.execute(
-                "SELECT close FROM prices WHERE symbol = ? AND date <= ? ORDER BY date DESC LIMIT 1",
+                "SELECT close FROM prices WHERE symbol = %s AND date <= %s ORDER BY date DESC LIMIT 1",
                 (buy['symbol'], latest_date)
             )
             result = cursor.fetchone()
@@ -237,7 +237,7 @@ def apply_trade_instructions(instructions, paper_mode=True):
             cursor = conn.cursor()
             
             # Get current holding
-            cursor.execute("SELECT sector, quantity, avg_price, invested_amount FROM holdings WHERE symbol = ?", (symbol,))
+            cursor.execute("SELECT sector, quantity, avg_price, invested_amount FROM holdings WHERE symbol = %s", (symbol,))
             holding = cursor.fetchone()
             
             if not holding:
@@ -250,7 +250,7 @@ def apply_trade_instructions(instructions, paper_mode=True):
             cursor.execute("SELECT MAX(date) FROM prices")
             latest_date = cursor.fetchone()[0]
             cursor.execute(
-                "SELECT close FROM prices WHERE symbol = ? AND date <= ? ORDER BY date DESC LIMIT 1",
+                "SELECT close FROM prices WHERE symbol = %s AND date <= %s ORDER BY date DESC LIMIT 1",
                 (symbol, latest_date)
             )
             result = cursor.fetchone()
@@ -313,7 +313,7 @@ def log_transaction(symbol, action, date, price, quantity, amount):
     
     cursor.execute("""
         INSERT INTO transactions (symbol, action, date, price, quantity, amount)
-        VALUES (?, ?, ?, ?, ?, ?)
+        VALUES (%s, %s, %s, %s, %s, %s)
     """, (symbol, action, date, price, quantity, amount))
     
     conn.commit()
@@ -325,8 +325,12 @@ def log_execution(run_date, status, message):
     cursor = conn.cursor()
     
     cursor.execute("""
-        INSERT OR REPLACE INTO execution_log (run_date, status, message)
-        VALUES (?, ?, ?)
+        INSERT INTO execution_log (run_date, status, message)
+        VALUES (%s, %s, %s)
+        ON CONFLICT (run_date) DO UPDATE SET
+        status = EXCLUDED.status,
+        message = EXCLUDED.message,
+        timestamp = CURRENT_TIMESTAMP
     """, (run_date, status, message))
     
     conn.commit()

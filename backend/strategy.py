@@ -17,7 +17,7 @@ def get_price_on_date(symbol, date):
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute(
-        "SELECT close FROM prices WHERE symbol = ? AND date <= ? ORDER BY date DESC LIMIT 1",
+        "SELECT close FROM prices WHERE symbol = %s AND date <= %s ORDER BY date DESC LIMIT 1",
         (symbol, date)
     )
     result = cursor.fetchone()
@@ -38,7 +38,7 @@ def calculate_12m_return(symbol, end_date):
         conn = get_connection()
         cursor = conn.cursor()
         cursor.execute(
-            "SELECT close FROM prices WHERE symbol = ? AND date >= ? ORDER BY date ASC LIMIT 1",
+            "SELECT close FROM prices WHERE symbol = %s AND date >= %s ORDER BY date ASC LIMIT 1",
             (symbol, start_date)
         )
         result = cursor.fetchone()
@@ -65,7 +65,7 @@ def calculate_3m_return(symbol, end_date):
         conn = get_connection()
         cursor = conn.cursor()
         cursor.execute(
-            "SELECT close FROM prices WHERE symbol = ? AND date >= ? ORDER BY date ASC LIMIT 1",
+            "SELECT close FROM prices WHERE symbol = %s AND date >= %s ORDER BY date ASC LIMIT 1",
             (symbol, start_date)
         )
         result = cursor.fetchone()
@@ -88,7 +88,7 @@ def calculate_volatility(symbol, end_date):
         conn = get_connection()
         cursor = conn.cursor()
         cursor.execute(
-            "SELECT close FROM prices WHERE symbol = ? AND date >= ? AND date <= ? ORDER BY date",
+            "SELECT close FROM prices WHERE symbol = %s AND date >= %s AND date <= %s ORDER BY date",
             (symbol, start_date, end_date)
         )
         prices = [row[0] for row in cursor.fetchall()]

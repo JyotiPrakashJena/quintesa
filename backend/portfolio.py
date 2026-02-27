@@ -7,6 +7,7 @@ from datetime import datetime
 from backend.database import get_connection
 from logger import get_logger
 from config import INVESTMENT_PER_STOCK
+from backend import cache
 
 logger = get_logger(__name__)
 
@@ -31,9 +32,16 @@ def add_holding(symbol, sector, status, entry_date, avg_price, quantity, investe
     cursor = conn.cursor()
     
     cursor.execute("""
-        INSERT OR REPLACE INTO holdings 
+        INSERT INTO holdings 
         (symbol, sector, status, entry_date, avg_price, quantity, invested_amount)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        VALUES (%s, %s, %s, %s, %s, %s, %s)
+        ON CONFLICT (symbol) DO UPDATE SET
+        sector = EXCLUDED.sector,
+        status = EXCLUDED.status,
+        entry_date = EXCLUDED.entry_date,
+        avg_price = EXCLUDED.avg_price,
+        quantity = EXCLUDED.quantity,
+        invested_amount = EXCLUDED.invested_amount
     """, (symbol, sector, status, entry_date, avg_price, quantity, invested_amount))
     
     conn.commit()
@@ -47,7 +55,7 @@ def update_holding_status(symbol, new_status):
     cursor = conn.cursor()
     
     cursor.execute(
-        "UPDATE holdings SET status = ? WHERE symbol = ?",
+        "UPDATE holdings SET status = %s WHERE symbol = %s",
         (new_status, symbol)
     )
     
@@ -61,7 +69,7 @@ def remove_holding(symbol):
     conn = get_connection()
     cursor = conn.cursor()
     
-    cursor.execute("DELETE FROM holdings WHERE symbol = ?", (symbol,))
+    cursor.execute("DELETE FROM holdings WHERE symbol = %s", (symbol,))
     
     conn.commit()
     conn.close()
@@ -227,7 +235,11 @@ def calculate_xirr():
         return 0.0
 
 def get_live_price(symbol):
-    """Get live price from Yahoo Finance"""
+    """Get live price from Yahoo Finance with caching"""
+    cached = cache.get(f"price_{symbol}")
+    if cached:
+        return cached
+    
     try:
         import yfinance as yf
         from curl_cffi import requests as curl_requests
@@ -239,7 +251,9 @@ def get_live_price(symbol):
         data = ticker.history(period="1d")
         
         if not data.empty:
-            return data['Close'].iloc[-1]
+            price = data['Close'].iloc[-1]
+            cache.set(f"price_{symbol}", price, 60)
+            return price
         return None
     except:
         return None
@@ -273,40 +287,25 @@ def get_holdings_with_live_prices(status=None):
     if holdings.empty:
         return holdings
     
-    # Add current price and P&L for each holding
-    current_prices = []
-    current_values = []
-    pnl_amounts = []
-    pnl_pcts = []
+    # Batch fetch all prices
+    symbols = holdings['symbol'].tolist()
+    prices = {sym: get_live_price(sym) or holdings[holdings['symbol']==sym]['avg_price'].iloc[0] 
+              for sym in symbols}
     
-    for _, row in holdings.iterrows():
-        live_price = get_live_price(row['symbol'])
-        
-        if live_price:
-            current_price = live_price
-            current_value = current_price * row['quantity']
-            pnl = current_value - row['invested_amount']
-            pnl_pct = (pnl / row['invested_amount'] * 100) if row['invested_amount'] > 0 else 0
-        else:
-            current_price = row['avg_price']
-            current_value = row['invested_amount']
-            pnl = 0
-            pnl_pct = 0
-        
-        current_prices.append(round(current_price, 2))
-        current_values.append(round(current_value, 2))
-        pnl_amounts.append(round(pnl, 2))
-        pnl_pcts.append(round(pnl_pct, 2))
-    
-    holdings['current_price'] = current_prices
-    holdings['current_value'] = current_values
-    holdings['pnl'] = pnl_amounts
-    holdings['pnl_%'] = pnl_pcts
+    # Vectorized calculations
+    holdings['current_price'] = holdings['symbol'].map(prices).round(2)
+    holdings['current_value'] = (holdings['current_price'] * holdings['quantity']).round(2)
+    holdings['pnl'] = (holdings['current_value'] - holdings['invested_amount']).round(2)
+    holdings['pnl_%'] = ((holdings['pnl'] / holdings['invested_amount']) * 100).round(2)
     
     return holdings
 
 def get_portfolio_summary():
     """Get portfolio summary with real-time P&L"""
+    cached = cache.get('portfolio_summary')
+    if cached:
+        return cached
+    
     holdings = get_holdings()
     
     if holdings.empty:
@@ -320,17 +319,27 @@ def get_portfolio_summary():
             'amber_count': 0
         }
     
-    total_invested = holdings[holdings['status'] == 'Active']['invested_amount'].sum()
-    current_value = get_portfolio_value()
+    active = holdings[holdings['status'] == 'Active']
+    total_invested = active['invested_amount'].sum()
+    
+    # Calculate current value using cached prices
+    current_value = sum(get_live_price(row['symbol']) * row['quantity'] 
+                       if get_live_price(row['symbol']) 
+                       else row['invested_amount'] 
+                       for _, row in active.iterrows())
+    
     total_pnl = current_value - total_invested
     pnl_pct = (total_pnl / total_invested * 100) if total_invested > 0 else 0
     
-    return {
+    result = {
         'total_invested': total_invested,
         'current_value': current_value,
         'total_pnl': total_pnl,
         'total_pnl_%': pnl_pct,
-        'active_count': len(holdings[holdings['status'] == 'Active']),
+        'active_count': len(active),
         'red_count': len(holdings[holdings['status'] == 'Red']),
         'amber_count': len(holdings[holdings['status'] == 'Amber'])
     }
+    
+    cache.set('portfolio_summary', result, 60)
+    return result

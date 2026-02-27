@@ -79,11 +79,12 @@ def save_universe_to_db(stocks):
     
     cursor.execute("DELETE FROM universe")
     
-    for stock in stocks:
-        cursor.execute(
-            "INSERT INTO universe (symbol, sector) VALUES (?, ?)",
-            (stock['symbol'], stock.get('sector', 'Unknown'))
-        )
+    # Batch insert with ON CONFLICT
+    values = [(stock['symbol'], stock.get('sector', 'Unknown')) for stock in stocks]
+    cursor.executemany(
+        "INSERT INTO universe (symbol, sector) VALUES (%s, %s) ON CONFLICT (symbol) DO UPDATE SET sector = EXCLUDED.sector",
+        values
+    )
     
     conn.commit()
     conn.close()
@@ -115,18 +116,19 @@ def download_price_data(symbol, start_date):
     """Download price data for a single stock"""
     try:
         stock_data = yf.Ticker(f"{symbol}.NS", session=u_session).history(period="1y").tz_localize(None)
-        stock_data.columns = ["open", "high", "low", "close", "volume", "dividends", "Stock Splits"]
         
         if stock_data.empty:
+            logger.warning(f"No data for {symbol}")
             return None
         
-        df = stock_data[['close']].reset_index()
+        df = stock_data[['Close']].reset_index()
         df.columns = ['date', 'close']
         df['symbol'] = symbol
         df['date'] = pd.to_datetime(df['date']).dt.strftime('%Y-%m-%d')
         
         return df
-    except Exception:
+    except Exception as e:
+        logger.warning(f"No data for {symbol}: {e}")
         return None
 
 def save_prices_to_db(df):
@@ -135,19 +137,22 @@ def save_prices_to_db(df):
     cursor = conn.cursor()
     
     symbol = df['symbol'].iloc[0]
-    cursor.execute("DELETE FROM prices WHERE symbol = ?", (symbol,))
+    cursor.execute("DELETE FROM prices WHERE symbol = %s", (symbol,))
     
-    for _, row in df.iterrows():
-        cursor.execute(
-            "INSERT INTO prices (symbol, date, close) VALUES (?, ?, ?)",
-            (row['symbol'], str(row['date']), float(row['close']))
-        )
+    # Batch insert
+    values = [(row['symbol'], str(row['date']), float(row['close'])) for _, row in df.iterrows()]
+    cursor.executemany(
+        "INSERT INTO prices (symbol, date, close) VALUES (%s, %s, %s)",
+        values
+    )
     
     conn.commit()
     conn.close()
 
 def update_prices():
     """Update price data for all stocks in universe"""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    
     conn = get_connection()
     cursor = conn.cursor()
     
@@ -158,12 +163,20 @@ def update_prices():
     logger.info(f"Updating prices for {len(symbols)} stocks (1 year data)")
     
     success_count = 0
-    for symbol in symbols:
+    
+    def download_and_save(symbol):
         df = download_price_data(symbol, None)
-        
         if df is not None:
             save_prices_to_db(df)
-            success_count += 1
+            return True
+        return False
+    
+    # Parallel downloads (10 at a time)
+    with ThreadPoolExecutor(max_workers=10) as executor:
+        futures = {executor.submit(download_and_save, sym): sym for sym in symbols}
+        for future in as_completed(futures):
+            if future.result():
+                success_count += 1
     
     logger.info(f"Updated prices for {success_count}/{len(symbols)} stocks")
     return success_count
@@ -176,7 +189,7 @@ def validate_stock_data(symbol):
     cursor = conn.cursor()
     
     cursor.execute(
-        "SELECT COUNT(DISTINCT date) FROM prices WHERE symbol = ?",
+        "SELECT COUNT(DISTINCT date) FROM prices WHERE symbol = %s",
         (symbol,)
     )
     count = cursor.fetchone()[0]
@@ -198,7 +211,7 @@ def remove_invalid_stocks():
     for symbol, nse_sector in stocks:
         # Check data validity
         if not validate_stock_data(symbol):
-            cursor.execute("DELETE FROM universe WHERE symbol = ?", (symbol,))
+            cursor.execute("DELETE FROM universe WHERE symbol = %s", (symbol,))
             removed.append(f"{symbol} (insufficient data)")
             logger.info(f"Removed {symbol}: insufficient data")
             continue
@@ -208,12 +221,12 @@ def remove_invalid_stocks():
         
         # Remove if Unknown core sector
         if core_sector == 'Unknown':
-            cursor.execute("DELETE FROM universe WHERE symbol = ?", (symbol,))
+            cursor.execute("DELETE FROM universe WHERE symbol = %s", (symbol,))
             removed.append(f"{symbol} (Unknown sector: {nse_sector})")
             logger.info(f"Removed {symbol}: Unknown sector '{nse_sector}'")
         else:
             # Update to core sector
-            cursor.execute("UPDATE universe SET sector = ? WHERE symbol = ?", (core_sector, symbol))
+            cursor.execute("UPDATE universe SET sector = %s WHERE symbol = %s", (core_sector, symbol))
             updated += 1
     
     conn.commit()

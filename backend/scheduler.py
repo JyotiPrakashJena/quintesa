@@ -74,9 +74,10 @@ def set_automation_enabled(enabled):
     """)
     
     cursor.execute("""
-        INSERT OR REPLACE INTO config (key, value)
-        VALUES ('automation_enabled', ?)
-    """, ('1' if enabled else '0',))
+        INSERT INTO config (key, value)
+        VALUES (%s, %s)
+        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
+    """, ('automation_enabled', '1' if enabled else '0'))
     
     conn.commit()
     conn.close()
@@ -116,7 +117,7 @@ def get_execution_history(limit=10):
         SELECT run_date, status, message, timestamp 
         FROM execution_log 
         ORDER BY timestamp DESC 
-        LIMIT ?
+        LIMIT %s
     """, (limit,))
     
     results = cursor.fetchall()

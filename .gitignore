@@ -6,7 +6,11 @@ __pycache__/
 .Python
 env/
 venv/
+qvenv/
 *.egg-info/
+
+# Environment
+.env
 
 # Database
 *.db
@@ -28,3 +32,6 @@ Thumbs.db
 # Data
 data/*.csv
 !data/nifty500.csv
+
+#MD
+GITHUB_*.md
