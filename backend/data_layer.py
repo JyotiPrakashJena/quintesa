@@ -1,27 +1,19 @@
-"""
-Quintesa Data Layer
-Handles NIFTY500 universe loading, price data collection, and validation
-"""
 import requests
 import yfinance as yf
 import pandas as pd
-from datetime import datetime, timedelta
 from backend.database import get_connection
 from backend.sector_mapping import get_core_sector
 from logger import get_logger
-from config import NSE_INDICES_URL, REQUEST_TIMEOUT, MIN_HISTORY_MONTHS
+from config import NSE_INDICES_URL, REQUEST_TIMEOUT
 from curl_cffi import requests as curl_requests
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 logger = get_logger(__name__)
 
-# Create session for yfinance
 u_session = curl_requests.Session(impersonate='chrome')
 u_session.verify = False
 
-# ============ TASK B1.1: NIFTY500 Universe Loader ============
-
 def fetch_nifty500_from_nse():
-    """Fetch NIFTY500 stocks from NSE API"""
     try:
         headers = {
             'User-Agent': 'Mozilla/5.0',
@@ -31,18 +23,8 @@ def fetch_nifty500_from_nse():
         response.raise_for_status()
         data = response.json()
         
-        stocks = []
-        for item in data.get('data', []):
-            symbol = item.get('symbol')
-            # Try different field names for sector
-            sector = item.get('industry') or item.get('sector') or item.get('meta', {}).get('industry') or 'Unknown'
-            
-            if symbol:
-                stocks.append({'symbol': symbol, 'sector': sector})
-        
-        # DEBUG: Log first 3 items with sectors
-        logger.info(f"DEBUG - First 3 stocks from NSE: {stocks[:3]}")
-        
+        stocks = [{'symbol': item.get('symbol'), 'sector': item.get('industry') or item.get('sector') or 'Unknown'} 
+                  for item in data.get('data', []) if item.get('symbol')]
         logger.info(f"Fetched {len(stocks)} stocks from NSE")
         return stocks
     except Exception as e:
@@ -50,9 +32,8 @@ def fetch_nifty500_from_nse():
         return None
 
 def load_universe_from_csv(csv_path):
-    """Load NIFTY500 from CSV file (fallback)"""
     try:
-        logger.info(f"DEBUG - Loading from CSV: {csv_path}")
+        logger.info(f"Loading from CSV: {csv_path}")
         df = pd.read_csv(csv_path)
         stocks = df.to_dict('records')
         logger.info(f"DEBUG - First 3 stocks from CSV: {stocks[:3]}")
@@ -63,9 +44,8 @@ def load_universe_from_csv(csv_path):
         return None
 
 def save_universe_to_csv(stocks, csv_path):
-    """Save universe to CSV for future fallback"""
     try:
-        logger.info(f"DEBUG - Saving to CSV. First 3 stocks: {stocks[:3]}")
+        logger.info(f"Saving {len(stocks)} stocks to CSV")
         df = pd.DataFrame(stocks)
         df.to_csv(csv_path, index=False)
         logger.info(f"Saved {len(stocks)} stocks to CSV")
@@ -73,33 +53,26 @@ def save_universe_to_csv(stocks, csv_path):
         logger.error(f"Failed to save CSV: {e}")
 
 def save_universe_to_db(stocks):
-    """Save stock universe to database"""
     conn = get_connection()
     cursor = conn.cursor()
     
     cursor.execute("DELETE FROM universe")
-    
-    for stock in stocks:
-        cursor.execute(
-            "INSERT INTO universe (symbol, sector) VALUES (?, ?)",
-            (stock['symbol'], stock.get('sector', 'Unknown'))
-        )
+    cursor.executemany("INSERT INTO universe (symbol, sector) VALUES (?, ?)",
+                       [(s['symbol'], s.get('sector', 'Unknown')) for s in stocks])
     
     conn.commit()
     conn.close()
     logger.info(f"Saved {len(stocks)} stocks to database")
 
 def load_universe():
-    """Main function to load NIFTY500 universe"""
-    logger.info("DEBUG - Starting load_universe()")
+    logger.info("Starting load_universe()")
     stocks = fetch_nifty500_from_nse()
     
     if not stocks:
         logger.warning("NSE fetch failed, trying CSV fallback")
         stocks = load_universe_from_csv("data/nifty500.csv")
     else:
-        logger.info("DEBUG - NSE fetch succeeded, saving to CSV")
-        # Save to CSV for future fallback
+        logger.info("NSE fetch succeeded, saving to CSV")
         save_universe_to_csv(stocks, "data/nifty500.csv")
     
     if stocks:
@@ -109,10 +82,7 @@ def load_universe():
     logger.error("Failed to load universe from all sources")
     return False
 
-# ============ TASK B1.2: Price Data Collector ============
-
 def download_price_data(symbol, start_date):
-    """Download price data for a single stock"""
     try:
         stock_data = yf.Ticker(f"{symbol}.NS", session=u_session).history(period="1y").tz_localize(None)
         stock_data.columns = ["open", "high", "low", "close", "volume", "dividends", "Stock Splits"]
@@ -130,7 +100,6 @@ def download_price_data(symbol, start_date):
         return None
 
 def save_prices_to_db(df):
-    """Save price data to database"""
     conn = get_connection()
     cursor = conn.cursor()
     
@@ -147,7 +116,6 @@ def save_prices_to_db(df):
     conn.close()
 
 def update_prices():
-    """Update price data for all stocks in universe"""
     conn = get_connection()
     cursor = conn.cursor()
     
@@ -158,20 +126,24 @@ def update_prices():
     logger.info(f"Updating prices for {len(symbols)} stocks (1 year data)")
     
     success_count = 0
-    for symbol in symbols:
+    
+    def fetch_and_save(symbol):
         df = download_price_data(symbol, None)
-        
         if df is not None:
             save_prices_to_db(df)
-            success_count += 1
+            return True
+        return False
+    
+    with ThreadPoolExecutor(max_workers=10) as executor:
+        futures = {executor.submit(fetch_and_save, symbol): symbol for symbol in symbols}
+        for future in as_completed(futures):
+            if future.result():
+                success_count += 1
     
     logger.info(f"Updated prices for {success_count}/{len(symbols)} stocks")
     return success_count
 
-# ============ TASK B1.3: Data Validation ============
-
 def validate_stock_data(symbol):
-    """Check if stock has minimum 12 months of data"""
     conn = get_connection()
     cursor = conn.cursor()
     
@@ -185,7 +157,6 @@ def validate_stock_data(symbol):
     return count >= 200
 
 def remove_invalid_stocks():
-    """Remove stocks without sufficient history, map to core sectors, and remove Unknown"""
     conn = get_connection()
     cursor = conn.cursor()
     
@@ -196,34 +167,26 @@ def remove_invalid_stocks():
     updated = 0
     
     for symbol, nse_sector in stocks:
-        # Check data validity
         if not validate_stock_data(symbol):
             cursor.execute("DELETE FROM universe WHERE symbol = ?", (symbol,))
             removed.append(f"{symbol} (insufficient data)")
-            logger.info(f"Removed {symbol}: insufficient data")
             continue
         
-        # Map to core sector
         core_sector = get_core_sector(nse_sector)
-        
-        # Remove if Unknown core sector
         if core_sector == 'Unknown':
             cursor.execute("DELETE FROM universe WHERE symbol = ?", (symbol,))
-            removed.append(f"{symbol} (Unknown sector: {nse_sector})")
-            logger.info(f"Removed {symbol}: Unknown sector '{nse_sector}'")
+            removed.append(f"{symbol} (Unknown sector)")
         else:
-            # Update to core sector
             cursor.execute("UPDATE universe SET sector = ? WHERE symbol = ?", (core_sector, symbol))
             updated += 1
     
     conn.commit()
     conn.close()
     
-    logger.info(f"Validation complete: {updated} stocks mapped to core sectors, {len(removed)} removed")
+    logger.info(f"Validation: {updated} mapped, {len(removed)} removed")
     return removed
 
 def get_universe_stats():
-    """Get universe statistics"""
     conn = get_connection()
     cursor = conn.cursor()
     

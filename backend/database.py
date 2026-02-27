@@ -1,7 +1,3 @@
-"""
-Quintesa Database Module
-Handles SQLite database initialization and schema
-"""
 import sqlite3
 from config import DB_PATH
 from logger import get_logger
@@ -9,11 +5,9 @@ from logger import get_logger
 logger = get_logger(__name__)
 
 def init_db():
-    """Initialize database with required tables"""
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     
-    # Universe table - NIFTY500 stocks
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS universe (
             symbol TEXT PRIMARY KEY,
@@ -22,7 +16,6 @@ def init_db():
         )
     """)
     
-    # Price data table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS prices (
             symbol TEXT,
@@ -32,7 +25,6 @@ def init_db():
         )
     """)
     
-    # Holdings table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS holdings (
             symbol TEXT PRIMARY KEY,
@@ -45,7 +37,6 @@ def init_db():
         )
     """)
     
-    # Transactions table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS transactions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -59,7 +50,6 @@ def init_db():
         )
     """)
     
-    # Execution log table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS execution_log (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -72,11 +62,7 @@ def init_db():
     
     conn.commit()
     conn.close()
-    logger.info("Database initialized successfully")
+    logger.info("Database initialized")
 
 def get_connection():
-    """Get database connection"""
     return sqlite3.connect(DB_PATH)
-
-if __name__ == "__main__":
-    init_db()

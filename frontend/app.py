@@ -5,14 +5,16 @@ Main Streamlit Application
 import streamlit as st
 import sys
 from pathlib import Path
+import warnings
+warnings.filterwarnings('ignore')
 
-# Add parent directory to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from backend.database import init_db, get_connection
 from backend.data_layer import load_universe, get_universe_stats, remove_invalid_stocks, download_price_data, save_prices_to_db
 from backend.strategy import get_active_candidates, get_sector_performance
 from backend.portfolio import get_holdings_with_live_prices, get_portfolio_summary
+from backend.benchmark import calculate_portfolio_vs_nifty
 from backend.rotation_engine import execute_rotation, apply_trade_instructions
 from backend.scheduler import (
     start_scheduler, get_next_run_time, 
@@ -51,7 +53,7 @@ st.markdown("""
         📈 Quintesa
     </h1>
     <p style='text-align: center; font-size: 1.2rem; color: #667eea; font-weight: 600; margin-top: 0;'>
-        AI-Powered Sector Rotation Trading System
+        Sector Rotation Trading System
     </p>
 """, unsafe_allow_html=True)
 st.markdown("---")
@@ -133,13 +135,23 @@ with st.sidebar:
     st.subheader("Strategy & Rotation")
     
     if st.button("🎯 Calculate Top Candidates"):
-        with st.spinner("Running strategy engine..."):
-            candidates = get_active_candidates()
-            if not candidates.empty:
-                st.session_state['candidates'] = candidates
-                st.success(f"Found {len(candidates)} top candidates")
-            else:
-                st.error("No candidates found")
+        progress_bar = st.progress(0)
+        status_text = st.empty()
+        
+        def progress_update(current, total, symbol):
+            status_text.text(f"Analyzing {symbol}... ({current}/{total})")
+            progress_bar.progress(current / total)
+        
+        candidates = get_active_candidates(progress_callback=progress_update)
+        
+        status_text.empty()
+        progress_bar.empty()
+        
+        if not candidates.empty:
+            st.session_state['candidates'] = candidates
+            st.success(f"Found {len(candidates)} top candidates")
+        else:
+            st.error("No candidates found")
     
     if st.button("▶️ Run Monthly Rotation"):
         with st.spinner("Executing rotation..."):
@@ -241,8 +253,57 @@ with tab1:
             </div>
         """, unsafe_allow_html=True)
     
-    st.markdown("---")
     
+    # NIFTY50 vs Quintesa Comparison
+    st.header("📊 Nifty50 vs Quintesa")
+    
+    if portfolio_summary['total_invested'] > 0:
+        comparison = calculate_portfolio_vs_nifty()
+        
+        if comparison:
+            col1, col2, col3 = st.columns(3)
+            
+            with col1:
+                nifty_color = "#10b981" if comparison['nifty']['pnl'] >= 0 else "#ef4444"
+                st.markdown(f"""
+                    <div style='padding: 1.5rem; background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1)); 
+                                border-radius: 10px; border-left: 4px solid {nifty_color};'>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>📉 NIFTY50</p>
+                        <p style='color: {nifty_color}; font-size: 2rem; font-weight: 700; margin: 0.5rem 0;'>₹{comparison['nifty']['pnl']:+,.0f}</p>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>{comparison['nifty']['returns_%']:+.2f}%</p>
+                    </div>
+                """, unsafe_allow_html=True)
+            
+            with col2:
+                quintesa_color = "#10b981" if comparison['quintesa']['pnl'] >= 0 else "#ef4444"
+                st.markdown(f"""
+                    <div style='padding: 1.5rem; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); 
+                                border-radius: 10px; border-left: 4px solid {quintesa_color};'>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>🚀 Quintesa</p>
+                        <p style='color: {quintesa_color}; font-size: 2rem; font-weight: 700; margin: 0.5rem 0;'>₹{comparison['quintesa']['pnl']:+,.0f}</p>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>{comparison['quintesa']['returns_%']:+.2f}%</p>
+                    </div>
+                """, unsafe_allow_html=True)
+            
+            with col3:
+                diff_pnl = comparison['quintesa']['pnl'] - comparison['nifty']['pnl']
+                diff_color = "#10b981" if diff_pnl >= 0 else "#ef4444"
+                diff_icon = "📈" if diff_pnl >= 0 else "📉"
+                st.markdown(f"""
+                    <div style='padding: 1.5rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)); 
+                                border-radius: 10px; border-left: 4px solid {diff_color};'>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>{diff_icon} Difference</p>
+                        <p style='color: {diff_color}; font-size: 2rem; font-weight: 700; margin: 0.5rem 0;'>₹{diff_pnl:+,.0f}</p>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>{comparison['outperformance_%']:+.2f}%</p>
+                    </div>
+                """, unsafe_allow_html=True)
+        else:
+            st.warning("Unable to fetch NIFTY50 data for comparison")
+    else:
+        st.info("💭 Start investing to see benchmark comparison")
+    
+    st.markdown("---")
+
     # Charts section
     col1, col2 = st.columns(2)
     
@@ -407,9 +468,19 @@ with tab4:
     st.caption("Analyze which sectors are leading the market")
     
     if st.button("🔄 Refresh Sector Stats", use_container_width=True):
-        with st.spinner("🔍 Calculating sector performance..."):
-            sector_perf = get_sector_performance()
-            st.session_state['sector_perf'] = sector_perf
+        progress_bar = st.progress(0)
+        status_text = st.empty()
+        
+        def progress_update(current, total, symbol):
+            status_text.text(f"Analyzing {symbol}... ({current}/{total})")
+            progress_bar.progress(current / total)
+        
+        sector_perf = get_sector_performance(progress_callback=progress_update)
+        
+        status_text.empty()
+        progress_bar.empty()
+        
+        st.session_state['sector_perf'] = sector_perf
     
     if 'sector_perf' in st.session_state:
         sector_perf = st.session_state['sector_perf']
@@ -583,3 +654,5 @@ with tab6:
         st.dataframe(df, use_container_width=True, hide_index=True)
     else:
         st.info("💭 No execution history yet. Run your first rotation!")
+
+

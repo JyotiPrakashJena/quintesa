@@ -12,8 +12,17 @@ from config import LOOKBACK_MONTHS
 
 logger = get_logger(__name__)
 
-def get_price_on_date(symbol, date):
+def get_price_on_date(symbol, date, prices_cache=None):
     """Get closing price for a symbol on or before specific date"""
+    if prices_cache is not None and symbol in prices_cache:
+        # Use cached prices
+        symbol_prices = prices_cache[symbol]
+        matching = symbol_prices[symbol_prices['date'] <= date]
+        if not matching.empty:
+            return matching.iloc[-1]['close']
+        return None
+    
+    # Fallback to DB query
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute(
@@ -24,16 +33,24 @@ def get_price_on_date(symbol, date):
     conn.close()
     return result[0] if result else None
 
-def calculate_12m_return(symbol, end_date):
+def calculate_12m_return(symbol, end_date, prices_cache=None):
     """Calculate 12-month return"""
     try:
-        end_price = get_price_on_date(symbol, end_date)
+        end_price = get_price_on_date(symbol, end_date, prices_cache)
         if not end_price:
             return None
         
         end_dt = datetime.strptime(end_date, '%Y-%m-%d')
         start_dt = end_dt - relativedelta(months=12)
         start_date = start_dt.strftime('%Y-%m-%d')
+        
+        if prices_cache is not None and symbol in prices_cache:
+            symbol_prices = prices_cache[symbol]
+            matching = symbol_prices[symbol_prices['date'] >= start_date]
+            if not matching.empty:
+                start_price = matching.iloc[0]['close']
+                return ((end_price - start_price) / start_price) * 100
+            return None
         
         conn = get_connection()
         cursor = conn.cursor()
@@ -51,10 +68,10 @@ def calculate_12m_return(symbol, end_date):
     except:
         return None
 
-def calculate_3m_return(symbol, end_date):
+def calculate_3m_return(symbol, end_date, prices_cache=None):
     """Calculate 3-month return"""
     try:
-        end_price = get_price_on_date(symbol, end_date)
+        end_price = get_price_on_date(symbol, end_date, prices_cache)
         if not end_price:
             return None
         
@@ -62,6 +79,14 @@ def calculate_3m_return(symbol, end_date):
         start_dt = end_dt - relativedelta(months=3)
         start_date = start_dt.strftime('%Y-%m-%d')
         
+        if prices_cache is not None and symbol in prices_cache:
+            symbol_prices = prices_cache[symbol]
+            matching = symbol_prices[symbol_prices['date'] >= start_date]
+            if not matching.empty:
+                start_price = matching.iloc[0]['close']
+                return ((end_price - start_price) / start_price) * 100
+            return None
+        
         conn = get_connection()
         cursor = conn.cursor()
         cursor.execute(
@@ -78,21 +103,29 @@ def calculate_3m_return(symbol, end_date):
     except:
         return None
 
-def calculate_volatility(symbol, end_date):
+def calculate_volatility(symbol, end_date, prices_cache=None):
     """Calculate annualized volatility"""
     try:
         end_dt = datetime.strptime(end_date, '%Y-%m-%d')
         start_dt = end_dt - relativedelta(months=12)
         start_date = start_dt.strftime('%Y-%m-%d')
         
-        conn = get_connection()
-        cursor = conn.cursor()
-        cursor.execute(
-            "SELECT close FROM prices WHERE symbol = ? AND date >= ? AND date <= ? ORDER BY date",
-            (symbol, start_date, end_date)
-        )
-        prices = [row[0] for row in cursor.fetchall()]
-        conn.close()
+        if prices_cache is not None and symbol in prices_cache:
+            symbol_prices = prices_cache[symbol]
+            matching = symbol_prices[
+                (symbol_prices['date'] >= start_date) & 
+                (symbol_prices['date'] <= end_date)
+            ]
+            prices = matching['close'].tolist()
+        else:
+            conn = get_connection()
+            cursor = conn.cursor()
+            cursor.execute(
+                "SELECT close FROM prices WHERE symbol = ? AND date >= ? AND date <= ? ORDER BY date",
+                (symbol, start_date, end_date)
+            )
+            prices = [row[0] for row in cursor.fetchall()]
+            conn.close()
         
         if len(prices) < 50:
             return None
@@ -103,11 +136,11 @@ def calculate_volatility(symbol, end_date):
     except:
         return None
 
-def calculate_momentum_quality_score(symbol, end_date):
+def calculate_momentum_quality_score(symbol, end_date, prices_cache=None):
     """Calculate raw metrics for a stock"""
-    return_12m = calculate_12m_return(symbol, end_date)
-    return_3m = calculate_3m_return(symbol, end_date)
-    volatility = calculate_volatility(symbol, end_date)
+    return_12m = calculate_12m_return(symbol, end_date, prices_cache)
+    return_3m = calculate_3m_return(symbol, end_date, prices_cache)
+    volatility = calculate_volatility(symbol, end_date, prices_cache)
     
     if return_12m is None or return_3m is None or volatility is None:
         return None
@@ -123,7 +156,7 @@ def calculate_momentum_quality_score(symbol, end_date):
     
     return metrics
 
-def calculate_all_returns(reference_date=None):
+def calculate_all_returns(reference_date=None, progress_callback=None):
     """Calculate momentum + quality scores for all stocks using PERCENTILE RANKING"""
     conn = get_connection()
     cursor = conn.cursor()
@@ -141,11 +174,21 @@ def calculate_all_returns(reference_date=None):
     
     cursor.execute("SELECT symbol, sector FROM universe")
     stocks = cursor.fetchall()
+    
+    # Load all prices at once
+    prices_df = pd.read_sql_query("SELECT symbol, date, close FROM prices", conn)
     conn.close()
     
+    # Create cache dictionary
+    prices_cache = {symbol: group for symbol, group in prices_df.groupby('symbol')}
+    
     results = []
-    for symbol, sector in stocks:
-        metrics = calculate_momentum_quality_score(symbol, reference_date)
+    total = len(stocks)
+    for i, (symbol, sector) in enumerate(stocks):
+        if progress_callback:
+            progress_callback(i + 1, total, symbol)
+        
+        metrics = calculate_momentum_quality_score(symbol, reference_date, prices_cache)
         if metrics:
             results.append({
                 'symbol': symbol,
@@ -196,11 +239,11 @@ def select_top_per_sector(ranked_df):
     logger.info(f"Selected {len(top_stocks)} top stocks (1 per sector)")
     return top_stocks[['symbol', 'sector', 'quality_score', 'return_12m_%', 'return_3m_%', 'volatility_%', 'risk_adj_return']]
 
-def get_active_candidates(reference_date=None):
+def get_active_candidates(reference_date=None, progress_callback=None):
     """Get new active candidate list using Momentum + Quality strategy"""
     logger.info("=== Starting Momentum + Quality Strategy ===")
     
-    returns_df = calculate_all_returns(reference_date)
+    returns_df = calculate_all_returns(reference_date, progress_callback)
     
     if returns_df.empty:
         logger.error("No returns calculated")
@@ -212,9 +255,9 @@ def get_active_candidates(reference_date=None):
     logger.info(f"=== Strategy Complete: {len(candidates)} candidates ===")
     return candidates
 
-def get_sector_performance(reference_date=None):
+def get_sector_performance(reference_date=None, progress_callback=None):
     """Get performance summary by sector"""
-    returns_df = calculate_all_returns(reference_date)
+    returns_df = calculate_all_returns(reference_date, progress_callback)
     
     if returns_df.empty:
         return pd.DataFrame()

@@ -7,6 +7,7 @@ from datetime import datetime
 from backend.database import get_connection
 from logger import get_logger
 from config import INVESTMENT_PER_STOCK
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 logger = get_logger(__name__)
 
@@ -245,7 +246,7 @@ def get_live_price(symbol):
         return None
 
 def get_portfolio_value():
-    """Get current portfolio value with live prices from Yahoo Finance"""
+    """Get current portfolio value with live prices from Yahoo Finance using threading"""
     conn = get_connection()
     cursor = conn.cursor()
     
@@ -256,30 +257,27 @@ def get_portfolio_value():
     if not holdings:
         return 0
     
-    total_value = 0
-    for symbol, quantity in holdings:
+    def calc_value(holding):
+        symbol, quantity = holding
         live_price = get_live_price(symbol)
-        if live_price:
-            total_value += live_price * quantity
+        return live_price * quantity if live_price else 0
     
-    return total_value
+    # Fetch prices in parallel
+    with ThreadPoolExecutor(max_workers=10) as executor:
+        values = list(executor.map(calc_value, holdings))
+    
+    return sum(values)
 
 # ============ Helper Functions ============
 
 def get_holdings_with_live_prices(status=None):
-    """Get holdings with live prices from Yahoo Finance and P&L"""
+    """Get holdings with live prices from Yahoo Finance and P&L using threading"""
     holdings = get_holdings(status)
     
     if holdings.empty:
         return holdings
     
-    # Add current price and P&L for each holding
-    current_prices = []
-    current_values = []
-    pnl_amounts = []
-    pnl_pcts = []
-    
-    for _, row in holdings.iterrows():
+    def fetch_price_data(row):
         live_price = get_live_price(row['symbol'])
         
         if live_price:
@@ -293,15 +291,21 @@ def get_holdings_with_live_prices(status=None):
             pnl = 0
             pnl_pct = 0
         
-        current_prices.append(round(current_price, 2))
-        current_values.append(round(current_value, 2))
-        pnl_amounts.append(round(pnl, 2))
-        pnl_pcts.append(round(pnl_pct, 2))
+        return {
+            'current_price': round(current_price, 2),
+            'current_value': round(current_value, 2),
+            'pnl': round(pnl, 2),
+            'pnl_%': round(pnl_pct, 2)
+        }
     
-    holdings['current_price'] = current_prices
-    holdings['current_value'] = current_values
-    holdings['pnl'] = pnl_amounts
-    holdings['pnl_%'] = pnl_pcts
+    # Fetch prices in parallel
+    with ThreadPoolExecutor(max_workers=10) as executor:
+        results = list(executor.map(fetch_price_data, [row for _, row in holdings.iterrows()]))
+    
+    # Add results to dataframe
+    for i, result in enumerate(results):
+        for key, value in result.items():
+            holdings.at[i, key] = value
     
     return holdings
 
