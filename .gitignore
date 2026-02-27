@@ -3,13 +3,7 @@ __pycache__/
 *.so
 qvenv/
 *.egg-info/
-*.db
-*.sqlite
-logs/
-*.log
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-data/*.csv
-!data/nifty500.csv

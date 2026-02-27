@@ -4,7 +4,7 @@ Maps 126 NSE sectors to 10 core sectors
 """
 
 SECTOR_MAPPING = {
-    # Technology
+    'Technology': 'Technology',
     'Computers - Software & Consulting': 'Technology',
     'Software Products': 'Technology',
     'IT Enabled Services': 'Technology',
@@ -13,7 +13,7 @@ SECTOR_MAPPING = {
     'E-Retail/ E-Commerce': 'Technology',
     'Financial Technology (Fintech)': 'Technology',
     
-    # Financial Services
+    'Financial Services': 'Financial Services',
     'Private Sector Bank': 'Financial Services',
     'Public Sector Bank': 'Financial Services',
     'Other Bank': 'Financial Services',
@@ -32,14 +32,14 @@ SECTOR_MAPPING = {
     'Exchange and Data Platform': 'Financial Services',
     'Depositories Clearing Houses and Other Intermediaries': 'Financial Services',
     
-    # Healthcare
+    'Healthcare': 'Healthcare',
     'Pharmaceuticals': 'Healthcare',
     'Hospital': 'Healthcare',
     'Healthcare Service Provider': 'Healthcare',
     'Healthcare Research Analytics & Technology': 'Healthcare',
     'Medical Equipment & Supplies': 'Healthcare',
     
-    # Auto
+    'Auto': 'Auto',
     'Passenger Cars & Utility Vehicles': 'Auto',
     '2/3 Wheelers': 'Auto',
     'Commercial Vehicles': 'Auto',
@@ -48,7 +48,7 @@ SECTOR_MAPPING = {
     'Auto Components & Equipments': 'Auto',
     'Tyres & Rubber Products': 'Auto',
     
-    # Energy
+    'Energy': 'Energy',
     'Oil Exploration & Production': 'Energy',
     'Refineries & Marketing': 'Energy',
     'LPG/CNG/PNG/LNG Supplier': 'Energy',
@@ -60,7 +60,7 @@ SECTOR_MAPPING = {
     'Power Distribution': 'Energy',
     'Coal': 'Energy',
     
-    # Metals & Materials
+    'Metals & Materials': 'Metals & Materials',
     'Iron & Steel': 'Metals & Materials',
     'Iron & Steel Products': 'Metals & Materials',
     'Aluminium': 'Metals & Materials',
@@ -76,7 +76,7 @@ SECTOR_MAPPING = {
     'Electrodes & Refractories': 'Metals & Materials',
     'Carbon Black': 'Metals & Materials',
     
-    # Infrastructure
+    'Infrastructure': 'Infrastructure',
     'Civil Construction': 'Infrastructure',
     'Residential Commercial Projects': 'Infrastructure',
     'Port & Port services': 'Infrastructure',
@@ -87,7 +87,7 @@ SECTOR_MAPPING = {
     'Logistics Solution Provider': 'Infrastructure',
     'Airline': 'Infrastructure',
     
-    # Chemicals
+    'Chemicals': 'Chemicals',
     'Specialty Chemicals': 'Chemicals',
     'Commodity Chemicals': 'Chemicals',
     'Pesticides & Agrochemicals': 'Chemicals',
@@ -96,7 +96,7 @@ SECTOR_MAPPING = {
     'Paints': 'Chemicals',
     'Explosives': 'Chemicals',
     
-    # Consumer
+    'Consumer': 'Consumer',
     'Diversified FMCG': 'Consumer',
     'Personal Care': 'Consumer',
     'Household Products': 'Consumer',
@@ -121,7 +121,7 @@ SECTOR_MAPPING = {
     'Film Production Distribution & Exhibition': 'Consumer',
     'Media & Entertainment': 'Consumer',
     
-    # Industrials
+    'Industrials': 'Industrials',
     'Heavy Electrical Equipment': 'Industrials',
     'Other Electrical Equipment': 'Industrials',
     'Cables - Electricals': 'Industrials',
@@ -145,7 +145,7 @@ SECTOR_MAPPING = {
     'Trading - Gas': 'Industrials',
     'Diversified': 'Industrials',
     
-    # Telecom
+    'Telecom': 'Telecom',
     'Telecom - Cellular & Fixed line services': 'Telecom',
     'Telecom - Equipment & Accessories': 'Telecom',
     'Telecom - Infrastructure': 'Telecom',
@@ -153,8 +153,7 @@ SECTOR_MAPPING = {
 }
 
 def get_core_sector(nse_sector):
-    """Map NSE sector to core sector"""
-    return SECTOR_MAPPING.get(nse_sector, 'Unknown')
+    return SECTOR_MAPPING.get(nse_sector, nse_sector if nse_sector in ['Technology', 'Financial Services', 'Healthcare', 'Auto', 'Energy', 'Metals & Materials', 'Infrastructure', 'Chemicals', 'Consumer', 'Industrials', 'Telecom'] else 'Unknown')
 
 def get_all_core_sectors():
     """Get list of unique core sectors"""

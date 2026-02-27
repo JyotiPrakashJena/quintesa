@@ -15,17 +15,26 @@ u_session.verify = False
 
 def fetch_nifty500_from_nse():
     try:
-        headers = {
-            'User-Agent': 'Mozilla/5.0',
-            'Accept': 'application/json'
-        }
+        headers = {'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'}
         response = requests.get(NSE_INDICES_URL, headers=headers, timeout=REQUEST_TIMEOUT)
         response.raise_for_status()
         data = response.json()
         
-        stocks = [{'symbol': item.get('symbol'), 'sector': item.get('industry') or item.get('sector') or 'Unknown'} 
-                  for item in data.get('data', []) if item.get('symbol')]
+        stocks = []
+        for item in data.get('data', []):
+            symbol = item.get('symbol')
+            sector = item.get('industry') or item.get('sector') or item.get('meta', {}).get('industry') or 'Unknown'
+            if symbol:
+                stocks.append({'symbol': symbol, 'sector': sector})
+        
         logger.info(f"Fetched {len(stocks)} stocks from NSE")
+        
+        # Check if all sectors are Unknown - if so, return None to use CSV fallback
+        unknown_count = sum(1 for s in stocks if s['sector'] == 'Unknown')
+        if unknown_count > len(stocks) * 0.9:  # If >90% are Unknown
+            logger.warning(f"NSE API returned {unknown_count}/{len(stocks)} stocks with Unknown sector - using CSV fallback")
+            return None
+        
         return stocks
     except Exception as e:
         logger.error(f"Failed to fetch from NSE: {e}")
@@ -146,15 +155,10 @@ def update_prices():
 def validate_stock_data(symbol):
     conn = get_connection()
     cursor = conn.cursor()
-    
-    cursor.execute(
-        "SELECT COUNT(DISTINCT date) FROM prices WHERE symbol = ?",
-        (symbol,)
-    )
+    cursor.execute("SELECT COUNT(DISTINCT date) FROM prices WHERE symbol = ?", (symbol,))
     count = cursor.fetchone()[0]
     conn.close()
-    
-    return count >= 200
+    return count >= 150
 
 def remove_invalid_stocks():
     conn = get_connection()
@@ -162,20 +166,28 @@ def remove_invalid_stocks():
     
     cursor.execute("SELECT symbol, sector FROM universe")
     stocks = cursor.fetchall()
+    logger.info(f"Starting validation of {len(stocks)} stocks...")
     
     removed = []
     updated = 0
     
     for symbol, nse_sector in stocks:
-        if not validate_stock_data(symbol):
+        cursor.execute("SELECT COUNT(DISTINCT date) FROM prices WHERE symbol = ?", (symbol,))
+        count = cursor.fetchone()[0]
+        
+        if count < 150:
             cursor.execute("DELETE FROM universe WHERE symbol = ?", (symbol,))
-            removed.append(f"{symbol} (insufficient data)")
+            removed.append(f"{symbol} ({count} days)")
+            logger.info(f"Removed {symbol}: only {count} days of data (need 150+)")
             continue
         
         core_sector = get_core_sector(nse_sector)
+        logger.info(f"{symbol}: '{nse_sector}' -> '{core_sector}'")
+        
         if core_sector == 'Unknown':
             cursor.execute("DELETE FROM universe WHERE symbol = ?", (symbol,))
             removed.append(f"{symbol} (Unknown sector)")
+            logger.warning(f"Removed {symbol}: Unknown sector '{nse_sector}'")
         else:
             cursor.execute("UPDATE universe SET sector = ? WHERE symbol = ?", (core_sector, symbol))
             updated += 1
@@ -183,7 +195,7 @@ def remove_invalid_stocks():
     conn.commit()
     conn.close()
     
-    logger.info(f"Validation: {updated} mapped, {len(removed)} removed")
+    logger.info(f"Validation complete: {updated} stocks kept, {len(removed)} removed")
     return removed
 
 def get_universe_stats():
