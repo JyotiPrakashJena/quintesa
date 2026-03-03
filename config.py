@@ -5,7 +5,8 @@ warnings.filterwarnings('ignore')
 
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
-LOGS_DIR = BASE_DIR / "logs"
+IS_CLOUD = os.getenv('STREAMLIT_SHARING') or os.getenv('STREAMLIT_RUNTIME_ENV')
+LOGS_DIR = Path("/tmp/logs") if IS_CLOUD else BASE_DIR / "logs"
 DB_PATH = DATA_DIR / "quintesa.db"
 
 MIN_HISTORY_MONTHS = 13

@@ -7,3 +7,8 @@ qvenv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# SQLite databases and journals
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm

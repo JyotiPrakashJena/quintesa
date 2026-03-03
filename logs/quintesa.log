@@ -576,3 +576,65 @@
 2026-02-27 23:27:39,378 - INFO - backend.portfolio - Allocating ₹4016.70 to GESHIP (3 shares @ ₹1338.9000244140625)
 2026-02-27 23:27:39,423 - INFO - backend.portfolio - Added holding: GESHIP (Active)
 2026-02-27 23:27:39,540 - INFO - backend.rotation_engine - Trade instructions applied successfully
+2026-03-03 13:52:23,485 - INFO - backend.database - Database initialized
+2026-03-03 13:52:23,918 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-03 13:52:31,849 - INFO - backend.database - Database initialized
+2026-03-03 13:52:31,943 - INFO - backend.scheduler - Automation disabled
+2026-03-03 13:52:32,395 - INFO - backend.database - Database initialized
+2026-03-03 13:53:24,683 - INFO - backend.database - Database initialized
+2026-03-03 13:53:24,683 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 13:53:47,680 - INFO - backend.database - Database initialized
+2026-03-03 13:53:49,588 - INFO - backend.database - Database initialized
+2026-03-03 13:55:27,181 - INFO - backend.backtesting - Backtest run_id=1 complete: 3 months simulated
+2026-03-03 13:55:27,668 - INFO - backend.database - Database initialized
+2026-03-03 14:00:41,496 - INFO - backend.database - Database initialized
+2026-03-03 14:00:45,229 - INFO - backend.database - Database initialized
+2026-03-03 14:01:00,831 - INFO - backend.database - Database initialized
+2026-03-03 14:01:09,424 - INFO - backend.database - Database initialized
+2026-03-03 14:01:11,701 - INFO - backend.database - Database initialized
+2026-03-03 14:02:21,918 - INFO - backend.backtesting - Backtest run_id=2 complete: 13 months simulated
+2026-03-03 14:02:22,108 - INFO - backend.database - Database initialized
+2026-03-03 14:03:19,152 - INFO - backend.database - Database initialized
+2026-03-03 14:03:26,775 - INFO - backend.database - Database initialized
+2026-03-03 14:03:29,078 - INFO - backend.database - Database initialized
+2026-03-03 14:03:40,346 - INFO - backend.database - Database initialized
+2026-03-03 14:03:47,696 - INFO - backend.database - Database initialized
+2026-03-03 14:04:06,630 - INFO - backend.database - Database initialized
+2026-03-03 14:04:16,360 - INFO - backend.database - Database initialized
+2026-03-03 14:04:22,151 - INFO - backend.database - Database initialized
+2026-03-03 14:04:25,849 - INFO - backend.database - Database initialized
+2026-03-03 14:05:57,690 - INFO - backend.database - Database initialized
+2026-03-03 14:06:00,634 - INFO - backend.database - Database initialized
+2026-03-03 14:06:00,638 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 14:06:19,726 - INFO - backend.database - Database initialized
+2026-03-03 14:06:29,844 - INFO - backend.database - Database initialized
+2026-03-03 14:07:11,862 - INFO - backend.database - Database initialized
+2026-03-03 14:10:22,956 - INFO - backend.backtesting - Backtest run_id=3 complete: 37 months simulated
+2026-03-03 14:10:23,119 - INFO - backend.database - Database initialized
+2026-03-03 14:12:13,910 - INFO - backend.database - Database initialized
+2026-03-03 14:12:13,911 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 14:12:30,553 - INFO - backend.database - Database initialized
+2026-03-03 14:12:37,235 - INFO - backend.database - Database initialized
+2026-03-03 14:13:48,295 - INFO - backend.database - Database initialized
+2026-03-03 14:13:48,671 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-03 14:15:07,346 - INFO - backend.database - Database initialized
+2026-03-03 14:15:07,347 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 14:16:23,808 - INFO - backend.database - Database initialized
+2026-03-03 14:16:23,809 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 14:16:29,712 - INFO - backend.database - Database initialized
+2026-03-03 14:16:33,992 - INFO - backend.database - Database initialized
+2026-03-03 14:16:43,264 - INFO - backend.database - Database initialized
+2026-03-03 14:16:49,076 - INFO - backend.database - Database initialized
+2026-03-03 14:17:27,555 - INFO - backend.backtesting - Backtest run_id=4 complete: 3 months simulated
+2026-03-03 14:17:27,637 - INFO - backend.database - Database initialized
+2026-03-03 14:20:38,727 - INFO - backend.database - Database initialized
+2026-03-03 14:20:39,030 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-03 14:20:58,369 - INFO - backend.database - Database initialized
+2026-03-03 14:21:23,490 - INFO - backend.database - Database initialized
+2026-03-03 14:21:33,129 - INFO - backend.database - Database initialized
+2026-03-03 14:21:39,602 - INFO - backend.database - Database initialized
+2026-03-03 14:22:49,664 - INFO - backend.backtesting - Backtest run_id=5 complete: 13 months simulated
+2026-03-03 14:22:49,796 - INFO - backend.database - Database initialized
+2026-03-03 14:24:40,286 - INFO - backend.database - Database initialized
+2026-03-03 14:24:54,840 - INFO - backend.database - Database initialized
+2026-03-03 14:25:12,069 - INFO - backend.database - Database initialized

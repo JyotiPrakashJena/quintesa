@@ -16,15 +16,22 @@ from backend.strategy import get_active_candidates, get_sector_performance
 from backend.portfolio import get_holdings_with_live_prices, get_portfolio_summary
 from backend.benchmark import calculate_portfolio_vs_nifty
 from backend.rotation_engine import execute_rotation, apply_trade_instructions
+from backend.backtesting import (
+    run_backtest, get_bt_runs, get_bt_summary,
+    get_bt_snapshots, get_bt_portfolio_state,
+    delete_bt_run, calculate_bt_vs_nifty
+)
 from backend.scheduler import (
     start_scheduler, get_next_run_time, 
     set_automation_enabled, is_automation_enabled, 
     get_last_execution, get_execution_history
 )
 from logger import get_logger
+from datetime import date
 import pandas as pd
 import plotly.express as px
 from frontend.styling import CUSTOM_CSS
+from config import LOG_FILE
 
 logger = get_logger(__name__)
 
@@ -172,13 +179,14 @@ with st.sidebar:
             st.warning("No instructions to apply. Run rotation first.")
 
 # Main content - Tabs
-tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
+tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
     "📊 Dashboard", 
     "🎯 Top Candidates", 
     "💼 Portfolio", 
     "📈 Sector Performance",
     "🔄 Trade Instructions",
-    "📜 Execution Log"
+    "📜 Execution Log",
+    "🧪 Backtesting"
 ])
 
 # Tab 1: Dashboard
@@ -609,10 +617,244 @@ with tab5:
     else:
         st.info("👈 Run 'Monthly Rotation' in sidebar to generate instructions")
 
+# Tab 7: Backtesting
+with tab7:
+    st.header("🧪 Strategy Backtesting")
+    st.caption("Simulate the sector rotation strategy on historical data")
+
+    col_l, col_r = st.columns([2, 1])
+    with col_l:
+        col_d1, col_d2 = st.columns(2)
+        with col_d1:
+            bt_start = st.date_input("📅 Start Date", value=date(2021, 1, 1), min_value=date(2018, 1, 1), key="bt_start")
+        with col_d2:
+            bt_end = st.date_input("📅 End Date", value=date.today(), min_value=date(2018, 1, 1), key="bt_end")
+    with col_r:
+        st.markdown("<br>", unsafe_allow_html=True)
+        run_bt = st.button("▶️ Run Backtest", use_container_width=True)
+
+    if run_bt:
+        if bt_start >= bt_end:
+            st.error("Start date must be before end date.")
+        else:
+            st.markdown("**📥 Step 1: Downloading historical data**")
+            fetch_bar = st.progress(0)
+            fetch_status = st.empty()
+            st.markdown("**⚙️ Step 2: Running simulation**")
+            sim_bar = st.progress(0)
+            sim_status = st.empty()
+
+            def bt_fetch(current, total, label):
+                fetch_status.text(label)
+                fetch_bar.progress(min(current / total, 1.0))
+
+            def bt_simulate(current, total, label):
+                sim_status.text(label)
+                sim_bar.progress(min(current / total, 1.0))
+
+            try:
+                run_id = run_backtest(
+                    bt_start.strftime('%Y-%m-%d'),
+                    bt_end.strftime('%Y-%m-%d'),
+                    fetch_callback=bt_fetch,
+                    simulate_callback=bt_simulate
+                )
+                fetch_bar.empty(); fetch_status.empty()
+                sim_bar.empty(); sim_status.empty()
+                st.success(f"Backtest complete! Run ID: {run_id}")
+                st.session_state['bt_selected_run'] = run_id
+                st.rerun()
+            except Exception as e:
+                fetch_bar.empty(); fetch_status.empty()
+                sim_bar.empty(); sim_status.empty()
+                st.error(f"Backtest failed: {e}")
+
+    st.markdown("---")
+
+    # Past runs selector
+    bt_runs = get_bt_runs()
+    if not bt_runs:
+        st.info("No backtest runs yet. Configure dates above and click Run Backtest.")
+    else:
+        run_options = {f"Run #{r['id']} | {r['start_date']} → {r['end_date']} | {r['created_at'][:16]}": r['id'] for r in bt_runs}
+        default_run = st.session_state.get('bt_selected_run', bt_runs[0]['id'])
+        default_label = next((k for k, v in run_options.items() if v == default_run), list(run_options.keys())[0])
+
+        col_sel, col_del = st.columns([4, 1])
+        with col_sel:
+            selected_label = st.selectbox("📂 Select Backtest Run", list(run_options.keys()),
+                                          index=list(run_options.keys()).index(default_label))
+        with col_del:
+            st.markdown("<br>", unsafe_allow_html=True)
+            if st.button("🗑️ Delete Run", use_container_width=True):
+                delete_bt_run(run_options[selected_label])
+                st.success("Run deleted.")
+                st.rerun()
+
+        sel_run_id = run_options[selected_label]
+        summary = get_bt_summary(sel_run_id)
+
+        if summary:
+            st.subheader("📊 Summary")
+            c1, c2, c3, c4 = st.columns(4)
+            with c1:
+                st.metric("💰 Total Invested", f"₹{summary['total_invested']:,.0f}")
+            with c2:
+                pnl = summary['total_realised_pnl']
+                pnl_color = "#10b981" if pnl >= 0 else "#ef4444"
+                st.markdown(f"""
+                    <div style='padding:0.75rem; background:rgba(102,126,234,0.08); border-radius:8px; border-left:4px solid {pnl_color};'>
+                        <p style='color:#718096;font-size:0.8rem;margin:0;'>📈 Realised P&L</p>
+                        <p style='color:{pnl_color};font-size:1.5rem;font-weight:700;margin:0;'>₹{pnl:+,.0f}</p>
+                    </div>
+                """, unsafe_allow_html=True)
+            with c3:
+                st.metric("🏆 Win Rate", f"{summary['win_rate_%']}%",
+                          help=f"{summary['winning_trades']}/{summary['winning_trades'] + summary['losing_trades']} stocks sold at a profit")
+            with c4:
+                st.metric("📅 Months Simulated", summary['months_simulated'])
+
+            st.markdown("---")
+
+            # Overall trade activity
+            st.subheader("📋 Overall Trade Activity")
+            all_snaps = get_bt_snapshots(sel_run_id)
+            if not all_snaps.empty:
+                c1, c2, c3, c4 = st.columns(4)
+                with c1:
+                    st.metric("📥 Total Buys", len(all_snaps[all_snaps['action'] == 'BUY']))
+                with c2:
+                    st.metric("📤 Total Sells", len(all_snaps[all_snaps['action'] == 'SELL']))
+                with c3:
+                    st.metric("⏸️ Total Holds", len(all_snaps[all_snaps['action'] == 'HOLD']))
+                with c4:
+                    unique_stocks = all_snaps['symbol'].nunique()
+                    st.metric("🏷️ Unique Stocks Traded", unique_stocks)
+
+                with st.expander("📊 All Sells Detail", expanded=False):
+                    sells_all = all_snaps[all_snaps['action'] == 'SELL'][['month','symbol','sector','buy_price','sell_price','quantity','realised_pnl']]\
+                        .rename(columns={'buy_price':'avg_cost','sell_price':'exit_price','realised_pnl':'P&L'})\
+                        .sort_values('month')
+                    st.dataframe(sells_all, hide_index=True, use_container_width=True)
+
+            st.markdown("---")
+
+            # NIFTY50 vs Backtest comparison
+            st.subheader("📊 Backtest vs NIFTY50")
+            with st.spinner("Fetching NIFTY50 data for comparison..."):
+                comparison = calculate_bt_vs_nifty(sel_run_id)
+
+            if comparison:
+                c1, c2, c3 = st.columns(3)
+                with c1:
+                    nifty_color = "#10b981" if comparison['nifty']['pnl'] >= 0 else "#ef4444"
+                    st.markdown(f"""
+                        <div style='padding:1.5rem; background:linear-gradient(135deg,rgba(239,68,68,0.1),rgba(220,38,38,0.1));
+                                    border-radius:10px; border-left:4px solid {nifty_color};'>
+                            <p style='color:#718096;font-size:0.875rem;margin:0;'>📉 NIFTY50</p>
+                            <p style='color:{nifty_color};font-size:2rem;font-weight:700;margin:0.5rem 0;'>₹{comparison['nifty']['pnl']:+,.0f}</p>
+                            <p style='color:#718096;font-size:0.875rem;margin:0;'>{comparison['nifty']['returns_%']:+.2f}%</p>
+                        </div>
+                    """, unsafe_allow_html=True)
+                with c2:
+                    bt_color = "#10b981" if comparison['backtest']['pnl'] >= 0 else "#ef4444"
+                    st.markdown(f"""
+                        <div style='padding:1.5rem; background:linear-gradient(135deg,rgba(102,126,234,0.1),rgba(118,75,162,0.1));
+                                    border-radius:10px; border-left:4px solid {bt_color};'>
+                            <p style='color:#718096;font-size:0.875rem;margin:0;'>🧪 Backtest (Realised + Unrealised)</p>
+                            <p style='color:{bt_color};font-size:2rem;font-weight:700;margin:0.5rem 0;'>₹{comparison['backtest']['pnl']:+,.0f}</p>
+                            <p style='color:#718096;font-size:0.875rem;margin:0;'>{comparison['backtest']['returns_%']:+.2f}% &nbsp;|&nbsp; Realised: ₹{comparison['backtest']['realised_pnl']:+,.0f} &nbsp; Unrealised: ₹{comparison['backtest']['unrealised_pnl']:+,.0f}</p>
+                        </div>
+                    """, unsafe_allow_html=True)
+                with c3:
+                    diff = comparison['outperformance_%']
+                    diff_color = "#10b981" if diff >= 0 else "#ef4444"
+                    diff_icon = "📈" if diff >= 0 else "📉"
+                    st.markdown(f"""
+                        <div style='padding:1.5rem; background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(5,150,105,0.1));
+                                    border-radius:10px; border-left:4px solid {diff_color};'>
+                            <p style='color:#718096;font-size:0.875rem;margin:0;'>{diff_icon} Outperformance</p>
+                            <p style='color:{diff_color};font-size:2rem;font-weight:700;margin:0.5rem 0;'>₹{(comparison['backtest']['pnl'] - comparison['nifty']['pnl']):+,.0f}</p>
+                            <p style='color:#718096;font-size:0.875rem;margin:0;'>{diff:+.2f}%</p>
+                        </div>
+                    """, unsafe_allow_html=True)
+            else:
+                st.warning("Unable to fetch NIFTY50 data for comparison")
+
+            st.markdown("---")
+
+            # Month-by-month drill-down
+            st.subheader("🔍 Monthly Drill-Down")
+            all_snaps = get_bt_snapshots(sel_run_id)
+            if not all_snaps.empty:
+                months_available = sorted(all_snaps['month'].unique())
+                sel_month = st.select_slider("Select Month", options=months_available)
+
+                month_snaps = all_snaps[all_snaps['month'] == sel_month]
+                port_state  = get_bt_portfolio_state(sel_run_id, sel_month)
+
+                col_a, col_b, col_c = st.columns(3)
+                with col_a:
+                    buys = month_snaps[month_snaps['action'] == 'BUY']
+                    st.markdown(f"**📥 BUY ({len(buys)})**")
+                    if not buys.empty:
+                        st.dataframe(buys[['symbol','sector','buy_price','quantity','invested']]
+                                     .rename(columns={'buy_price':'price','invested':'₹ invested'}),
+                                     hide_index=True, use_container_width=True)
+                    else:
+                        st.caption("No buys this month")
+
+                with col_b:
+                    sells = month_snaps[month_snaps['action'] == 'SELL']
+                    st.markdown(f"**📤 SELL ({len(sells)})**")
+                    if not sells.empty:
+                        st.dataframe(sells[['symbol','sector','buy_price','sell_price','quantity','realised_pnl']]
+                                     .rename(columns={'buy_price':'avg_cost','sell_price':'exit_price','realised_pnl':'P&L'}),
+                                     hide_index=True, use_container_width=True)
+                    else:
+                        st.caption("No sells this month")
+
+                with col_c:
+                    holds = month_snaps[month_snaps['action'] == 'HOLD']
+                    st.markdown(f"**⏸️ HOLD / ADD ({len(holds)})**")
+                    if not holds.empty:
+                        st.dataframe(holds[['symbol','sector','buy_price','quantity','invested']]
+                                     .rename(columns={'buy_price':'price','invested':'₹ added'}),
+                                     hide_index=True, use_container_width=True)
+                    else:
+                        st.caption("No holds this month")
+
+                st.markdown("**💼 Portfolio State after this month**")
+                if not port_state.empty:
+                    # Get current month price from snapshots for each symbol
+                    month_prices = month_snaps.set_index('symbol')['buy_price'].to_dict()
+                    port_display = port_state.copy()
+                    port_display['current_price'] = port_display['symbol'].map(
+                        lambda s: month_prices.get(s, port_display.loc[port_display['symbol']==s, 'avg_price'].values[0])
+                    )
+                    port_display['current_value'] = (port_display['current_price'] * port_display['quantity']).round(2)
+                    port_display['pnl'] = (port_display['current_value'] - port_display['invested']).round(2)
+                    port_display['pnl_%'] = ((port_display['pnl'] / port_display['invested']) * 100).round(2)
+                    st.dataframe(
+                        port_display[['symbol','sector','quantity','avg_price','current_price','invested','current_value','pnl','pnl_%']],
+                        hide_index=True, use_container_width=True
+                    )
+                else:
+                    st.caption("Portfolio is empty after this month")
+
 # Tab 6: Execution Log
 with tab6:
     st.header("📜 Execution History")
     st.caption("Track all automated and manual rotation executions")
+    
+    # Add log viewer
+    if st.button("📄 View Recent Logs"):
+        try:
+            with open(LOG_FILE, 'r', encoding='utf-8') as f:
+                logs = f.readlines()[-100:]  # Last 100 lines
+            st.text_area("Recent Logs", ''.join(logs), height=300)
+        except:
+            st.warning("No logs available")
     
     last_exec = get_last_execution()
     
