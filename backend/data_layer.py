@@ -67,7 +67,10 @@ def save_universe_to_db(stocks):
     
     cursor.execute("DELETE FROM universe")
     cursor.executemany("INSERT INTO universe (symbol, sector) VALUES (?, ?)",
-                       [(s['symbol'], s.get('sector', 'Unknown')) for s in stocks])
+                       [(s['symbol'], s.get('sector', 'Unknown')) for s in stocks
+                        if s['symbol'] not in ('NIFTY500', 'NIFTY 500')
+                        and not s['symbol'].startswith('$')
+                        and ' ' not in s['symbol']])
     
     conn.commit()
     conn.close()
@@ -93,11 +96,16 @@ def load_universe():
 
 def download_price_data(symbol, start_date):
     try:
-        stock_data = yf.Ticker(f"{symbol}.NS", session=u_session).history(period="1y").tz_localize(None)
-        stock_data.columns = ["open", "high", "low", "close", "volume", "dividends", "Stock Splits"]
-        
+        import contextlib, io
+        with contextlib.redirect_stderr(io.StringIO()):
+            stock_data = yf.Ticker(f"{symbol}.NS", session=u_session).history(period="1y")
         if stock_data.empty:
             return None
+        try:
+            stock_data = stock_data.tz_localize(None)
+        except TypeError:
+            stock_data = stock_data.tz_convert(None)
+        stock_data.columns = ["open", "high", "low", "close", "volume", "dividends", "Stock Splits"]
         
         df = stock_data[['close']].reset_index()
         df.columns = ['date', 'close']

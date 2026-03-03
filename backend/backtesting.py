@@ -1,5 +1,5 @@
 """
-Quintesa Backtesting Engine
+Quintesa Backtesting Engine v2
 Replays the monthly sector rotation strategy on historical NIFTY500 data.
 Isolated from core system — uses its own backtest.db.
 """
@@ -35,9 +35,15 @@ def init_bt_db():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             start_date TEXT,
             end_date TEXT,
+            strategy_id TEXT DEFAULT 'momentum_rank',
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    # Add strategy_id column to existing DBs that predate this change
+    try:
+        c.execute("ALTER TABLE bt_runs ADD COLUMN strategy_id TEXT DEFAULT 'momentum_rank'")
+    except Exception:
+        pass
     c.execute("""
         CREATE TABLE IF NOT EXISTS bt_monthly_snapshots (
             run_id INTEGER,
@@ -110,10 +116,13 @@ def _score_stocks(universe: list[dict], prices_map: dict, ref_date: str) -> pd.D
     start_12m = (ref_dt - relativedelta(months=12)).strftime('%Y-%m-%d')
     start_3m  = (ref_dt - relativedelta(months=3)).strftime('%Y-%m-%d')
 
+    from backend.sector_mapping import get_core_sector
     results = []
     for stock in universe:
         sym = stock['symbol']
-        sector = stock['sector']
+        sector = get_core_sector(stock['sector'])
+        if sector == 'Unknown':
+            continue
         df = prices_map.get(sym)
         if df is None or df.empty:
             continue
@@ -167,16 +176,6 @@ def _score_stocks(universe: list[dict], prices_map: dict, ref_date: str) -> pd.D
     return df_r
 
 
-def _top_per_sector(scored_df: pd.DataFrame) -> pd.DataFrame:
-    if scored_df.empty:
-        return pd.DataFrame()
-    ranked = scored_df.sort_values(['sector', 'quality_score'], ascending=[True, False])
-    ranked['sector_rank'] = ranked.groupby('sector').cumcount() + 1
-    return ranked[ranked['sector_rank'] == 1][['symbol', 'sector', 'quality_score',
-                                                'return_12m_%', 'return_3m_%',
-                                                'volatility_%', 'risk_adj_return']]
-
-
 # ── Main backtest runner ──────────────────────────────────────────────────────
 
 def run_backtest(start_date: str, end_date: str, fetch_callback=None, simulate_callback=None) -> int:
@@ -185,6 +184,10 @@ def run_backtest(start_date: str, end_date: str, fetch_callback=None, simulate_c
     Returns run_id.
     """
     init_bt_db()
+
+    from datetime import date as date_cls
+    if datetime.strptime(end_date, '%Y-%m-%d').date() > date_cls.today():
+        raise ValueError("End date cannot be in the future.")
 
     # Load universe from core DB (read-only)
     from backend.database import get_connection as core_conn
@@ -225,10 +228,36 @@ def run_backtest(start_date: str, end_date: str, fetch_callback=None, simulate_c
         if fetch_callback:
             fetch_callback(i + 1, len(universe), f"Fetching {sym} ({i+1}/{len(universe)})")
 
+    # Fetch NIFTY once for the full range (used by regime-aware strategies)
+    nifty_hist = pd.DataFrame()
+    try:
+        raw = yf.Ticker("^NSEI", session=_session).history(start=data_start, end=data_end)
+        if not raw.empty:
+            try:
+                raw = raw.tz_localize(None)
+            except TypeError:
+                raw = raw.tz_convert(None)
+            nifty_hist = raw[['Close']].reset_index()
+            nifty_hist.columns = ['date', 'close']
+            nifty_hist['date'] = pd.to_datetime(nifty_hist['date']).dt.strftime('%Y-%m-%d')
+    except Exception:
+        pass
+
+    # Delete previous run for the same strategy only
+    from strategies import get_active_strategy_id
+    strategy_id = get_active_strategy_id()
+    old_runs = pd.read_sql_query(
+        "SELECT id FROM bt_runs WHERE strategy_id = ?",
+        get_bt_connection(), params=(strategy_id,)
+    ).to_dict('records')
+    for r in old_runs:
+        delete_bt_run(r['id'])
+
     # Create run record
     bt_conn = get_bt_connection()
     c = bt_conn.cursor()
-    c.execute("INSERT INTO bt_runs (start_date, end_date) VALUES (?, ?)", (start_date, end_date))
+    c.execute("INSERT INTO bt_runs (start_date, end_date, strategy_id) VALUES (?, ?, ?)",
+              (start_date, end_date, strategy_id))
     run_id = c.lastrowid
     bt_conn.commit()
 
@@ -244,18 +273,48 @@ def run_backtest(start_date: str, end_date: str, fetch_callback=None, simulate_c
 
         # Score stocks as of this month
         scored = _score_stocks(universe, prices_map, ref_date)
-        candidates = _top_per_sector(scored)
+        if scored.empty:
+            logger.warning(f"No scored stocks for {month_str}, skipping")
+            continue
+
+        from strategies import get_active_strategy as _get_strat
+        strategy_mod = _get_strat()
+        candidates = strategy_mod.pick_top_candidates(scored, ref_date=ref_date, nifty_hist=nifty_hist)
 
         if candidates.empty:
             logger.warning(f"No candidates for {month_str}, skipping")
             continue
 
-        new_symbols = set(candidates['symbol'].tolist())
         old_symbols = set(portfolio.keys())
+        scored_map = candidates.set_index('symbol')['quality_score'].to_dict()
+        for sym, score in scored.set_index('symbol')['quality_score'].to_dict().items():
+            if sym not in scored_map:
+                scored_map[sym] = score
+        SWAP_THRESHOLD = strategy_mod.METADATA.get('swap_threshold', 10)
 
-        to_sell = old_symbols - new_symbols
-        to_buy  = new_symbols - old_symbols
-        to_hold = old_symbols & new_symbols
+        to_sell, to_buy = set(), set()
+
+        for sym in old_symbols:
+            pos = portfolio[sym]
+            sector_top = candidates[candidates['sector'] == pos['sector']]
+            if sector_top.empty:
+                to_sell.add(sym)  # sector dropped out entirely
+                continue
+            new_top_sym = sector_top.iloc[0]['symbol']
+            if new_top_sym != sym:
+                new_score = float(sector_top.iloc[0]['quality_score'])
+                held_score = scored_map.get(sym, 0.0)
+                if new_score - held_score > SWAP_THRESHOLD:
+                    to_sell.add(sym)
+                    to_buy.add(new_top_sym)
+
+        # Buy into sectors not yet in portfolio
+        held_sectors = {portfolio[s]['sector'] for s in old_symbols - to_sell}
+        for _, row in candidates.iterrows():
+            if row['sector'] not in held_sectors:
+                to_buy.add(row['symbol'])
+
+        to_hold = old_symbols - to_sell
 
         snapshots = []
 
@@ -326,7 +385,7 @@ def get_bt_runs() -> list[dict]:
     init_bt_db()
     conn = get_bt_connection()
     rows = pd.read_sql_query(
-        "SELECT id, start_date, end_date, created_at FROM bt_runs ORDER BY id DESC",
+        "SELECT id, start_date, end_date, strategy_id, created_at FROM bt_runs ORDER BY id DESC",
         conn
     ).to_dict('records')
     conn.close()
@@ -348,7 +407,8 @@ def get_bt_summary(run_id: int) -> dict:
     if snaps.empty:
         return {}
 
-    total_invested = snaps[snaps['action'].isin(['BUY', 'HOLD'])]['invested'].sum()
+    total_invested = snaps[snaps['action'] == 'BUY']['invested'].sum()
+    peak_invested = state.groupby('month')['invested'].sum().max() if not state.empty else 0
     total_realised = snaps[snaps['action'] == 'SELL']['realised_pnl'].sum()
 
     sells = snaps[snaps['action'] == 'SELL']
@@ -357,7 +417,8 @@ def get_bt_summary(run_id: int) -> dict:
 
     return {
         'run_id': run_id,
-        'total_invested': round(total_invested, 2),
+        'total_invested': round(peak_invested, 2),
+        'capital_deployed': round(total_invested, 2),
         'total_realised_pnl': round(total_realised, 2),
         'total_trades': len(snaps[snaps['action'] == 'BUY']),
         'total_sells': len(sells),
@@ -411,15 +472,13 @@ def get_bt_portfolio_state(run_id: int, month: str) -> pd.DataFrame:
 
 def calculate_bt_vs_nifty(run_id: int) -> dict:
     """
-    Compare backtest realised P&L against a parallel NIFTY50 investment.
-    For every BUY/HOLD in the backtest, simulate the same ₹ amount invested in NIFTY50 on that date.
+    Mirror comparison: for every BUY in backtest, buy same ₹ of NIFTY.
+    For every SELL in backtest, sell the corresponding NIFTY units at that month's price.
     """
-    import yfinance as yf
-
     conn = get_bt_connection()
     run = pd.read_sql_query("SELECT * FROM bt_runs WHERE id = ?", conn, params=(run_id,))
     snaps = pd.read_sql_query(
-        "SELECT month, action, invested FROM bt_monthly_snapshots WHERE run_id = ? AND action IN ('BUY','HOLD')",
+        "SELECT month, symbol, action, invested, realised_pnl FROM bt_monthly_snapshots WHERE run_id = ? AND action IN ('BUY','SELL') ORDER BY month",
         conn, params=(run_id,)
     )
     conn.close()
@@ -431,9 +490,8 @@ def calculate_bt_vs_nifty(run_id: int) -> dict:
     end_date   = run.iloc[0]['end_date']
 
     try:
-        nifty = yf.Ticker("^NSEI", session=_session)
         end_dt_plus1 = (datetime.strptime(end_date, '%Y-%m-%d') + relativedelta(days=1)).strftime('%Y-%m-%d')
-        raw_nifty = nifty.history(start=start_date, end=end_dt_plus1)
+        raw_nifty = yf.Ticker("^NSEI", session=_session).history(start=start_date, end=end_dt_plus1)
         if raw_nifty.empty:
             return {}
         try:
@@ -446,29 +504,49 @@ def calculate_bt_vs_nifty(run_id: int) -> dict:
         logger.error(f"NIFTY50 fetch failed: {e}")
         return {}
 
-    nifty_units = 0.0
+    def nifty_price_on(date):
+        available = hist[hist.index <= date]
+        return float(available.iloc[-1]) if not available.empty else None
+
+    # Track NIFTY lots: each BUY creates a lot {units, cost}
+    # Each SELL (matched by symbol) liquidates the corresponding lot
+    nifty_lots = {}   # symbol -> {units, cost}
+    nifty_realised = 0.0
     total_invested = 0.0
 
     for _, row in snaps.iterrows():
         month = row['month']
-        amount = row['invested']
-        # find nifty price on or before this month
-        available = hist[hist.index <= month]
-        if available.empty:
+        symbol = row['symbol']
+        action = row['action']
+        np = nifty_price_on(month)
+        if np is None:
             continue
-        nifty_price = float(available.iloc[-1])
-        nifty_units += amount / nifty_price
-        total_invested += amount
 
+        if action == 'BUY':
+            amount = float(row['invested'])
+            units = amount / np
+            nifty_lots[symbol] = {'units': units, 'cost': amount}
+            total_invested += amount
+
+        elif action == 'SELL' and symbol in nifty_lots:
+            lot = nifty_lots.pop(symbol)
+            sell_value = lot['units'] * np
+            nifty_realised += sell_value - lot['cost']
+
+    # Unrealised: remaining lots at end price
     nifty_end_price = float(hist.iloc[-1])
-    nifty_current_value = nifty_units * nifty_end_price
-    nifty_pnl = nifty_current_value - total_invested
+    nifty_unrealised = sum(
+        lot['units'] * nifty_end_price - lot['cost']
+        for lot in nifty_lots.values()
+    )
+
+    nifty_pnl = nifty_realised + nifty_unrealised
     nifty_returns = (nifty_pnl / total_invested * 100) if total_invested > 0 else 0
 
+    # Backtest P&L
     summary = get_bt_summary(run_id)
     bt_realised = summary.get('total_realised_pnl', 0)
 
-    # Add unrealised P&L of open positions at end date for a fair comparison
     conn = get_bt_connection()
     last_month = pd.read_sql_query(
         "SELECT MAX(month) as m FROM bt_portfolio_state WHERE run_id = ?", conn, params=(run_id,)
@@ -495,7 +573,7 @@ def calculate_bt_vs_nifty(run_id: int) -> dict:
         'nifty': {
             'pnl': round(nifty_pnl, 2),
             'returns_%': round(nifty_returns, 2),
-            'current_value': round(nifty_current_value, 2),
+            'current_value': round(total_invested + nifty_pnl, 2),
         },
         'backtest': {
             'pnl': round(bt_total_pnl, 2),
@@ -505,6 +583,102 @@ def calculate_bt_vs_nifty(run_id: int) -> dict:
         },
         'outperformance_%': round(bt_returns - nifty_returns, 2),
     }
+
+
+def calculate_xirr(run_id: int) -> dict:
+    """
+    Compute XIRR for strategy and NIFTY mirror using dated cash flows.
+    BUYs = negative flows, SELLs + open position final values = positive flows.
+    """
+    from pyxirr import xirr
+
+    conn = get_bt_connection()
+    run = pd.read_sql_query("SELECT * FROM bt_runs WHERE id = ?", conn, params=(run_id,))
+    snaps = pd.read_sql_query(
+        "SELECT month, symbol, action, invested, realised_pnl, buy_price, quantity FROM bt_monthly_snapshots "
+        "WHERE run_id = ? AND action IN ('BUY','SELL') ORDER BY month",
+        conn, params=(run_id,)
+    )
+    last_month = pd.read_sql_query(
+        "SELECT MAX(month) as m FROM bt_portfolio_state WHERE run_id = ?", conn, params=(run_id,)
+    ).iloc[0]['m']
+    open_pos = pd.read_sql_query(
+        "SELECT symbol, quantity, avg_price FROM bt_portfolio_state WHERE run_id = ? AND month = ?",
+        conn, params=(run_id, last_month)
+    ) if last_month else pd.DataFrame()
+    conn.close()
+
+    if run.empty or snaps.empty:
+        return {}
+
+    end_date = run.iloc[0]['end_date']
+    end_dt_plus1 = (datetime.strptime(end_date, '%Y-%m-%d') + relativedelta(days=1)).strftime('%Y-%m-%d')
+    fetch_start = (datetime.strptime(end_date, '%Y-%m-%d') - relativedelta(days=10)).strftime('%Y-%m-%d')
+
+    # Fetch NIFTY for mirror flows
+    try:
+        raw_nifty = yf.Ticker("^NSEI", session=_session).history(
+            start=run.iloc[0]['start_date'], end=end_dt_plus1)
+        try:
+            raw_nifty = raw_nifty.tz_localize(None)
+        except TypeError:
+            raw_nifty = raw_nifty.tz_convert(None)
+        nifty_hist = raw_nifty['Close']
+        nifty_hist.index = pd.to_datetime(nifty_hist.index).strftime('%Y-%m-%d')
+    except Exception:
+        return {}
+
+    def nifty_price_on(date):
+        av = nifty_hist[nifty_hist.index <= date]
+        return float(av.iloc[-1]) if not av.empty else None
+
+    bt_dates, bt_flows = [], []
+    nifty_dates, nifty_flows = [], []
+    nifty_lots = {}
+
+    for _, row in snaps.iterrows():
+        dt = datetime.strptime(row['month'], '%Y-%m-%d')
+        np_ = nifty_price_on(row['month'])
+        if row['action'] == 'BUY':
+            bt_dates.append(dt); bt_flows.append(-float(row['invested']))
+            if np_:
+                units = float(row['invested']) / np_
+                nifty_lots[row['symbol']] = {'units': units, 'dt': dt, 'cost': float(row['invested'])}
+                nifty_dates.append(dt); nifty_flows.append(-float(row['invested']))
+        elif row['action'] == 'SELL':
+            sell_val = float(row['invested']) + float(row['realised_pnl'])
+            bt_dates.append(dt); bt_flows.append(sell_val)
+            if row['symbol'] in nifty_lots and np_:
+                lot = nifty_lots.pop(row['symbol'])
+                nifty_dates.append(dt); nifty_flows.append(lot['units'] * np_)
+
+    # Open positions: fetch current price as final positive flow at end_date
+    end_dt = datetime.strptime(end_date, '%Y-%m-%d')
+    for _, pos in open_pos.iterrows():
+        sym_hist = _fetch_history(pos['symbol'], fetch_start, end_dt_plus1)
+        ep = _price_on_or_before(sym_hist, end_date) if not sym_hist.empty else None
+        if ep:
+            bt_dates.append(end_dt)
+            bt_flows.append(float(ep) * int(pos['quantity']))
+
+    # Remaining NIFTY lots at end price
+    nifty_end = nifty_price_on(end_date)
+    if nifty_end:
+        for lot in nifty_lots.values():
+            nifty_dates.append(end_dt)
+            nifty_flows.append(lot['units'] * nifty_end)
+
+    try:
+        bt_xirr = xirr(bt_dates, bt_flows)
+        nifty_xirr = xirr(nifty_dates, nifty_flows)
+        return {
+            'bt_xirr_%': round(bt_xirr * 100, 2) if bt_xirr else None,
+            'nifty_xirr_%': round(nifty_xirr * 100, 2) if nifty_xirr else None,
+            'outperformance_%': round((bt_xirr - nifty_xirr) * 100, 2) if bt_xirr and nifty_xirr else None,
+        }
+    except Exception as e:
+        logger.warning(f"XIRR calculation failed: {e}")
+        return {}
 
 
 def delete_bt_run(run_id: int):

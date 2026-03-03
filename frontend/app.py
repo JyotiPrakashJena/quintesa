@@ -16,10 +16,11 @@ from backend.strategy import get_active_candidates, get_sector_performance
 from backend.portfolio import get_holdings_with_live_prices, get_portfolio_summary
 from backend.benchmark import calculate_portfolio_vs_nifty
 from backend.rotation_engine import execute_rotation, apply_trade_instructions
+from strategies import list_strategies, get_active_strategy_id, set_active_strategy
 from backend.backtesting import (
     run_backtest, get_bt_runs, get_bt_summary,
     get_bt_snapshots, get_bt_portfolio_state,
-    delete_bt_run, calculate_bt_vs_nifty
+    delete_bt_run, calculate_bt_vs_nifty, calculate_xirr
 )
 from backend.scheduler import (
     start_scheduler, get_next_run_time, 
@@ -179,14 +180,15 @@ with st.sidebar:
             st.warning("No instructions to apply. Run rotation first.")
 
 # Main content - Tabs
-tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
+tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
     "📊 Dashboard", 
     "🎯 Top Candidates", 
     "💼 Portfolio", 
     "📈 Sector Performance",
     "🔄 Trade Instructions",
     "📜 Execution Log",
-    "🧪 Backtesting"
+    "🧪 Backtesting",
+    "🧠 Strategies"
 ])
 
 # Tab 1: Dashboard
@@ -628,7 +630,7 @@ with tab7:
         with col_d1:
             bt_start = st.date_input("📅 Start Date", value=date(2021, 1, 1), min_value=date(2018, 1, 1), key="bt_start")
         with col_d2:
-            bt_end = st.date_input("📅 End Date", value=date.today(), min_value=date(2018, 1, 1), key="bt_end")
+            bt_end = st.date_input("📅 End Date", value=date.today(), min_value=date(2018, 1, 1), max_value=date.today(), key="bt_end")
     with col_r:
         st.markdown("<br>", unsafe_allow_html=True)
         run_bt = st.button("▶️ Run Backtest", use_container_width=True)
@@ -636,6 +638,10 @@ with tab7:
     if run_bt:
         if bt_start >= bt_end:
             st.error("Start date must be before end date.")
+        elif bt_end > date.today():
+            st.error("End date cannot be in the future — no price data available.")
+        elif bt_start > date.today():
+            st.error("Start date cannot be in the future.")
         else:
             st.markdown("**📥 Step 1: Downloading historical data**")
             fetch_bar = st.progress(0)
@@ -663,6 +669,8 @@ with tab7:
                 sim_bar.empty(); sim_status.empty()
                 st.success(f"Backtest complete! Run ID: {run_id}")
                 st.session_state['bt_selected_run'] = run_id
+                st.session_state.pop('bt_start', None)
+                st.session_state.pop('bt_end', None)
                 st.rerun()
             except Exception as e:
                 fetch_bar.empty(); fetch_status.empty()
@@ -676,14 +684,15 @@ with tab7:
     if not bt_runs:
         st.info("No backtest runs yet. Configure dates above and click Run Backtest.")
     else:
-        run_options = {f"Run #{r['id']} | {r['start_date']} → {r['end_date']} | {r['created_at'][:16]}": r['id'] for r in bt_runs}
+        run_options = {f"{r['strategy_id']} | {r['start_date']} → {r['end_date']} | {r['created_at'][:16]}": r['id'] for r in bt_runs}
         default_run = st.session_state.get('bt_selected_run', bt_runs[0]['id'])
         default_label = next((k for k, v in run_options.items() if v == default_run), list(run_options.keys())[0])
+        default_index = list(run_options.keys()).index(default_label) if default_label in run_options else 0
 
         col_sel, col_del = st.columns([4, 1])
         with col_sel:
             selected_label = st.selectbox("📂 Select Backtest Run", list(run_options.keys()),
-                                          index=list(run_options.keys()).index(default_label))
+                                          index=default_index)
         with col_del:
             st.markdown("<br>", unsafe_allow_html=True)
             if st.button("🗑️ Delete Run", use_container_width=True):
@@ -694,7 +703,9 @@ with tab7:
         sel_run_id = run_options[selected_label]
         summary = get_bt_summary(sel_run_id)
 
-        if summary:
+        if not summary:
+            st.warning("⚠️ This backtest run has no trades. For `alpha_momentum`, this usually means NIFTY was in a bear market (below 200-DMA) for the entire period — the regime filter blocked all buys. Try a different date range or switch to **Momentum Rank** strategy which has no regime filter.")
+        else:
             st.subheader("📊 Summary")
             c1, c2, c3, c4 = st.columns(4)
             with c1:
@@ -781,6 +792,28 @@ with tab7:
             else:
                 st.warning("Unable to fetch NIFTY50 data for comparison")
 
+            # XIRR
+            st.markdown("**📐 Annualised Return (XIRR)**")
+            with st.spinner("Calculating XIRR..."):
+                xirr_data = calculate_xirr(sel_run_id)
+            if xirr_data:
+                xc1, xc2, xc3 = st.columns(3)
+                def xirr_card(col, label, val, color):
+                    sign = "+" if val >= 0 else ""
+                    col.markdown(f"""
+                        <div style='padding:1rem;border-radius:10px;border-left:4px solid {color};
+                                    background:rgba(102,126,234,0.06);text-align:center;'>
+                            <p style='color:#718096;font-size:0.8rem;margin:0;'>{label}</p>
+                            <p style='color:{color};font-size:1.8rem;font-weight:700;margin:0.25rem 0;'>{sign}{val:.2f}%</p>
+                            <p style='color:#718096;font-size:0.75rem;margin:0;'>per year</p>
+                        </div>
+                    """, unsafe_allow_html=True)
+                xirr_card(xc1, "🧪 Strategy XIRR", xirr_data['bt_xirr_%'], "#667eea" if xirr_data['bt_xirr_%'] >= 0 else "#ef4444")
+                xirr_card(xc2, "📉 NIFTY XIRR", xirr_data['nifty_xirr_%'], "#10b981" if xirr_data['nifty_xirr_%'] >= 0 else "#ef4444")
+                xirr_card(xc3, "⚡ Alpha (XIRR)", xirr_data['outperformance_%'], "#10b981" if xirr_data['outperformance_%'] >= 0 else "#ef4444")
+            else:
+                st.caption("XIRR could not be calculated for this run.")
+
             st.markdown("---")
 
             # Month-by-month drill-down
@@ -841,6 +874,78 @@ with tab7:
                     )
                 else:
                     st.caption("Portfolio is empty after this month")
+
+# Tab 8: Strategies
+with tab8:
+    st.header("🧠 Strategy Manager")
+    st.caption("Select the active strategy used by rotation and backtesting")
+
+    active_id = get_active_strategy_id()
+    strategies = list_strategies()
+
+    if not strategies:
+        st.warning("No strategies found in the `strategies/` folder.")
+    else:
+        COLS_PER_ROW = 3
+        # Active strategy banner
+        active_s = next((s for s in strategies if s['module'] == active_id), None)
+        if active_s:
+            st.markdown(f"""
+                <div style='padding:1rem 1.5rem; border-radius:12px;
+                            background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(5,150,105,0.1));
+                            border:2px solid #10b981; margin-bottom:1.5rem;
+                            display:flex; align-items:center; gap:1rem;'>
+                    <span style='font-size:2rem;'>✅</span>
+                    <div>
+                        <p style='margin:0;font-size:0.75rem;color:#718096;'>Currently Active Strategy</p>
+                        <p style='margin:0;font-size:1.3rem;font-weight:700;color:#10b981;'>{active_s['name']}</p>
+                    </div>
+                </div>
+            """, unsafe_allow_html=True)
+
+        # Render cards in rows of COLS_PER_ROW
+        for row_start in range(0, len(strategies), COLS_PER_ROW):
+            row = strategies[row_start:row_start + COLS_PER_ROW]
+            cols = st.columns(COLS_PER_ROW)
+            for col, s in zip(cols, row):
+                is_active  = s['module'] == active_id
+                border     = "#10b981" if is_active else "#667eea"
+                bg         = "linear-gradient(135deg,rgba(16,185,129,0.1),rgba(5,150,105,0.05))" if is_active \
+                             else "linear-gradient(135deg,rgba(102,126,234,0.08),rgba(118,75,162,0.05))"
+                badge_bg   = "#10b981" if is_active else "#e2e8f0"
+                badge_text = "white" if is_active else "#718096"
+                badge_label = "✅ Active" if is_active else "⚪ Inactive"
+                desc = s['description'][:200] + ("…" if len(s['description']) > 200 else "")
+                factors_html = "".join(
+                    f"<span style='display:inline-block;padding:2px 8px;margin:2px;border-radius:20px;"
+                    f"background:rgba(102,126,234,0.12);color:#667eea;font-size:0.7rem;font-weight:600;'>"
+                    f"{f}{' · ' + s.get('weights',{}).get(f,'') if s.get('weights',{}).get(f) else ''}</span>"
+                    for f in (s.get('factors') or [])
+                )
+                with col:
+                    st.markdown(f"""
+                        <div style='padding:1.5rem;border-radius:14px;border:2px solid {border};
+                                    background:{bg};box-shadow:0 2px 12px rgba(0,0,0,0.06);'>
+                            <div style='display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;'>
+                                <p style='margin:0;font-size:1.05rem;font-weight:700;color:#2d3748;line-height:1.3;'>{s['name']}</p>
+                                <span style='padding:3px 10px;border-radius:20px;background:{badge_bg};
+                                             color:{badge_text};font-size:0.7rem;font-weight:600;white-space:nowrap;margin-left:0.5rem;'>
+                                    {badge_label}</span>
+                            </div>
+                            <p style='margin:0 0 0.75rem 0;font-size:0.78rem;color:#718096;line-height:1.6;
+                                      min-height:5.5rem;'>{desc}</p>
+                            <div style='min-height:3.5rem;'>{factors_html}</div>
+                        </div>
+                        <div style='height:0.4rem'></div>
+                    """, unsafe_allow_html=True)
+                    if not is_active:
+                        if st.button("Set Active", key=f"set_{s['module']}", use_container_width=True):
+                            set_active_strategy(s['module'])
+                            st.success(f"{s['name']} is now active!")
+                            st.rerun()
+                    else:
+                        st.button("✅ Active", key=f"set_{s['module']}", disabled=True, use_container_width=True)
+            st.markdown("<div style='margin-bottom:1.5rem'></div>", unsafe_allow_html=True)
 
 # Tab 6: Execution Log
 with tab6:

@@ -1,640 +1,689 @@
-2026-02-27 23:25:28,503 - INFO - backend.database - Database initialized
-2026-02-27 23:25:28,886 - INFO - backend.database - Database initialized
-2026-02-27 23:25:28,886 - WARNING - backend.scheduler - Scheduler already running
-2026-02-27 23:25:29,615 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
-2026-02-27 23:25:31,973 - INFO - backend.database - Database initialized
-2026-02-27 23:25:32,345 - INFO - backend.data_layer - Starting load_universe()
-2026-02-27 23:25:33,819 - INFO - backend.data_layer - Fetched 501 stocks from NSE
-2026-02-27 23:25:33,821 - INFO - backend.data_layer - NSE fetch succeeded, saving to CSV
-2026-02-27 23:25:33,822 - INFO - backend.data_layer - Saving 501 stocks to CSV
-2026-02-27 23:25:33,831 - INFO - backend.data_layer - Saved 501 stocks to CSV
-2026-02-27 23:25:33,927 - INFO - backend.data_layer - Saved 501 stocks to database
-2026-02-27 23:25:56,648 - INFO - backend.database - Database initialized
-2026-02-27 23:25:57,127 - INFO - backend.data_layer - Starting load_universe()
-2026-02-27 23:25:58,423 - INFO - backend.data_layer - Fetched 501 stocks from NSE
-2026-02-27 23:25:58,427 - INFO - backend.data_layer - NSE fetch succeeded, saving to CSV
-2026-02-27 23:25:58,427 - INFO - backend.data_layer - Saving 501 stocks to CSV
-2026-02-27 23:25:58,433 - INFO - backend.data_layer - Saved 501 stocks to CSV
-2026-02-27 23:25:58,466 - INFO - backend.data_layer - Saved 501 stocks to database
-2026-02-27 23:26:01,027 - INFO - backend.database - Database initialized
-2026-02-27 23:27:15,983 - INFO - backend.database - Database initialized
-2026-02-27 23:27:15,991 - INFO - backend.data_layer - Starting validation of 501 stocks...
-2026-02-27 23:27:15,992 - INFO - backend.data_layer - Removed NIFTY 500: only 0 days of data (need 150+)
-2026-02-27 23:27:15,992 - INFO - backend.data_layer - VMM: 'Diversified Retail' -> 'Consumer'
-2026-02-27 23:27:15,992 - INFO - backend.data_layer - TEJASNET: 'Telecom - Equipment & Accessories' -> 'Telecom'
-2026-02-27 23:27:15,993 - INFO - backend.data_layer - ABCAPITAL: 'Investment Company' -> 'Financial Services'
-2026-02-27 23:27:15,993 - INFO - backend.data_layer - HDFCBANK: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:15,993 - INFO - backend.data_layer - INFY: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:15,993 - INFO - backend.data_layer - LTF: 'Investment Company' -> 'Financial Services'
-2026-02-27 23:27:15,993 - INFO - backend.data_layer - NETWEB: 'IT Enabled Services' -> 'Technology'
-2026-02-27 23:27:15,993 - INFO - backend.data_layer - BHARTIARTL: 'Telecom - Cellular & Fixed line services' -> 'Telecom'
-2026-02-27 23:27:15,993 - INFO - backend.data_layer - REDINGTON: 'Trading & Distributors' -> 'Industrials'
-2026-02-27 23:27:15,993 - INFO - backend.data_layer - AUBANK: 'Other Bank' -> 'Financial Services'
-2026-02-27 23:27:15,993 - INFO - backend.data_layer - ICICIBANK: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:15,993 - INFO - backend.data_layer - IRCTC: 'Tour Travel Related Services' -> 'Consumer'
-2026-02-27 23:27:15,994 - INFO - backend.data_layer - RELIANCE: 'Refineries & Marketing' -> 'Energy'
-2026-02-27 23:27:15,994 - INFO - backend.data_layer - ETERNAL: 'E-Retail/ E-Commerce' -> 'Technology'
-2026-02-27 23:27:15,994 - INFO - backend.data_layer - DIXON: 'Consumer Electronics' -> 'Consumer'
-2026-02-27 23:27:15,994 - INFO - backend.data_layer - TCS: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:15,994 - INFO - backend.data_layer - BSE: 'Exchange and Data Platform' -> 'Financial Services'
-2026-02-27 23:27:15,994 - INFO - backend.data_layer - SBIN: 'Public Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:15,994 - INFO - backend.data_layer - M&M: 'Passenger Cars & Utility Vehicles' -> 'Auto'
-2026-02-27 23:27:15,994 - INFO - backend.data_layer - HCLTECH: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:15,994 - INFO - backend.data_layer - BEL: 'Aerospace & Defense' -> 'Industrials'
-2026-02-27 23:27:15,994 - INFO - backend.data_layer - LT: 'Civil Construction' -> 'Infrastructure'
-2026-02-27 23:27:15,995 - INFO - backend.data_layer - VEDL: 'Diversified Metals' -> 'Metals & Materials'
-2026-02-27 23:27:15,995 - INFO - backend.data_layer - HAL: 'Aerospace & Defense' -> 'Industrials'
-2026-02-27 23:27:15,995 - INFO - backend.data_layer - BAJFINANCE: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:15,995 - INFO - backend.data_layer - AXISBANK: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:15,995 - INFO - backend.data_layer - POLYCAB: 'Cables - Electricals' -> 'Industrials'
-2026-02-27 23:27:15,995 - INFO - backend.data_layer - KOTAKBANK: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:15,995 - INFO - backend.data_layer - WAAREEENER: 'Other Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:15,995 - INFO - backend.data_layer - HINDUNILVR: 'Diversified FMCG' -> 'Consumer'
-2026-02-27 23:27:15,995 - INFO - backend.data_layer - MARUTI: 'Passenger Cars & Utility Vehicles' -> 'Auto'
-2026-02-27 23:27:15,995 - INFO - backend.data_layer - MAXHEALTH: 'Hospital' -> 'Healthcare'
-2026-02-27 23:27:15,996 - INFO - backend.data_layer - POWERGRID: 'Power - Transmission' -> 'Energy'
-2026-02-27 23:27:15,996 - INFO - backend.data_layer - EICHERMOT: '2/3 Wheelers' -> 'Auto'
-2026-02-27 23:27:15,996 - INFO - backend.data_layer - MCX: 'Exchange and Data Platform' -> 'Financial Services'
-2026-02-27 23:27:15,996 - INFO - backend.data_layer - Removed TMPV: only 93 days of data (need 150+)
-2026-02-27 23:27:15,996 - INFO - backend.data_layer - SHRIRAMFIN: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:15,996 - INFO - backend.data_layer - ASIANPAINT: 'Paints' -> 'Chemicals'
-2026-02-27 23:27:15,996 - INFO - backend.data_layer - HINDCOPPER: 'Copper' -> 'Metals & Materials'
-2026-02-27 23:27:15,996 - INFO - backend.data_layer - INDIGO: 'Airline' -> 'Infrastructure'
-2026-02-27 23:27:15,996 - INFO - backend.data_layer - TVSMOTOR: '2/3 Wheelers' -> 'Auto'
-2026-02-27 23:27:15,996 - INFO - backend.data_layer - TATASTEEL: 'Iron & Steel' -> 'Metals & Materials'
-2026-02-27 23:27:15,996 - INFO - backend.data_layer - APOLLOHOSP: 'Hospital' -> 'Healthcare'
-2026-02-27 23:27:15,997 - INFO - backend.data_layer - PERSISTENT: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:15,997 - INFO - backend.data_layer - IDFCFIRSTB: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:15,997 - INFO - backend.data_layer - SUNPHARMA: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:15,997 - INFO - backend.data_layer - ONGC: 'Oil Exploration & Production' -> 'Energy'
-2026-02-27 23:27:15,997 - INFO - backend.data_layer - APARINDS: 'Other Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:15,997 - INFO - backend.data_layer - HINDALCO: 'Aluminium' -> 'Metals & Materials'
-2026-02-27 23:27:15,997 - INFO - backend.data_layer - TITAN: 'Gems Jewellery And Watches' -> 'Consumer'
-2026-02-27 23:27:15,997 - INFO - backend.data_layer - UNIONBANK: 'Public Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:15,997 - INFO - backend.data_layer - BANKBARODA: 'Public Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:15,997 - INFO - backend.data_layer - SAIL: 'Iron & Steel' -> 'Metals & Materials'
-2026-02-27 23:27:15,997 - INFO - backend.data_layer - JUBLFOOD: 'Restaurants' -> 'Consumer'
-2026-02-27 23:27:15,998 - INFO - backend.data_layer - CUMMINSIND: 'Compressors Pumps & Diesel Engines' -> 'Industrials'
-2026-02-27 23:27:15,998 - INFO - backend.data_layer - POLICYBZR: 'Financial Technology (Fintech)' -> 'Technology'
-2026-02-27 23:27:15,998 - INFO - backend.data_layer - IOC: 'Refineries & Marketing' -> 'Energy'
-2026-02-27 23:27:15,998 - INFO - backend.data_layer - MUTHOOTFIN: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:15,998 - INFO - backend.data_layer - IDBI: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:15,998 - INFO - backend.data_layer - DRREDDY: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:15,998 - INFO - backend.data_layer - NTPC: 'Power Generation' -> 'Energy'
-2026-02-27 23:27:15,998 - INFO - backend.data_layer - ITC: 'Diversified FMCG' -> 'Consumer'
-2026-02-27 23:27:15,998 - INFO - backend.data_layer - BANDHANBNK: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:15,999 - INFO - backend.data_layer - PREMIERENE: 'Other Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:15,999 - INFO - backend.data_layer - FINCABLES: 'Cables - Electricals' -> 'Industrials'
-2026-02-27 23:27:15,999 - INFO - backend.data_layer - SWIGGY: 'E-Retail/ E-Commerce' -> 'Technology'
-2026-02-27 23:27:15,999 - INFO - backend.data_layer - IDEA: 'Telecom - Cellular & Fixed line services' -> 'Telecom'
-2026-02-27 23:27:15,999 - INFO - backend.data_layer - CHENNPETRO: 'Refineries & Marketing' -> 'Energy'
-2026-02-27 23:27:15,999 - INFO - backend.data_layer - KAYNES: 'Industrial Products' -> 'Industrials'
-2026-02-27 23:27:15,999 - INFO - backend.data_layer - COFORGE: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:15,999 - INFO - backend.data_layer - TRENT: 'Speciality Retail' -> 'Consumer'
-2026-02-27 23:27:15,999 - INFO - backend.data_layer - PRAJIND: 'Industrial Products' -> 'Industrials'
-2026-02-27 23:27:15,999 - INFO - backend.data_layer - OIL: 'Oil Exploration & Production' -> 'Energy'
-2026-02-27 23:27:15,999 - INFO - backend.data_layer - CANBK: 'Public Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,000 - INFO - backend.data_layer - SUZLON: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,000 - INFO - backend.data_layer - ABB: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,000 - INFO - backend.data_layer - SBICARD: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:16,000 - INFO - backend.data_layer - INDUSINDBK: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,000 - INFO - backend.data_layer - TECHM: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:16,000 - INFO - backend.data_layer - CIPLA: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,000 - INFO - backend.data_layer - NATIONALUM: 'Aluminium' -> 'Metals & Materials'
-2026-02-27 23:27:16,000 - INFO - backend.data_layer - COALINDIA: 'Coal' -> 'Energy'
-2026-02-27 23:27:16,000 - INFO - backend.data_layer - BPCL: 'Refineries & Marketing' -> 'Energy'
-2026-02-27 23:27:16,000 - INFO - backend.data_layer - SARDAEN: 'Iron & Steel' -> 'Metals & Materials'
-2026-02-27 23:27:16,001 - INFO - backend.data_layer - ULTRACEMCO: 'Cement & Cement Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,001 - INFO - backend.data_layer - JIOFIN: 'Investment Company' -> 'Financial Services'
-2026-02-27 23:27:16,001 - INFO - backend.data_layer - HEROMOTOCO: '2/3 Wheelers' -> 'Auto'
-2026-02-27 23:27:16,001 - INFO - backend.data_layer - PAYTM: 'Financial Technology (Fintech)' -> 'Technology'
-2026-02-27 23:27:16,001 - INFO - backend.data_layer - INDHOTEL: 'Hotels & Resorts' -> 'Consumer'
-2026-02-27 23:27:16,001 - INFO - backend.data_layer - INDUSTOWER: 'Telecom - Infrastructure' -> 'Telecom'
-2026-02-27 23:27:16,001 - INFO - backend.data_layer - HDFCAMC: 'Asset Management Company' -> 'Financial Services'
-2026-02-27 23:27:16,002 - INFO - backend.data_layer - POWERINDIA: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,002 - INFO - backend.data_layer - GRASIM: 'Cement & Cement Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,002 - INFO - backend.data_layer - CHOLAFIN: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:16,002 - INFO - backend.data_layer - ADANIENT: 'Trading - Minerals' -> 'Industrials'
-2026-02-27 23:27:16,002 - INFO - backend.data_layer - DATAPATTNS: 'Aerospace & Defense' -> 'Industrials'
-2026-02-27 23:27:16,002 - INFO - backend.data_layer - FORTIS: 'Hospital' -> 'Healthcare'
-2026-02-27 23:27:16,003 - INFO - backend.data_layer - MOTHERSON: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,009 - INFO - backend.data_layer - DIVISLAB: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,020 - INFO - backend.data_layer - J&KBANK: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,020 - INFO - backend.data_layer - ASHOKLEY: 'Commercial Vehicles' -> 'Auto'
-2026-02-27 23:27:16,020 - INFO - backend.data_layer - GAIL: 'Gas Transmission/Marketing' -> 'Energy'
-2026-02-27 23:27:16,020 - INFO - backend.data_layer - APLAPOLLO: 'Iron & Steel Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,020 - INFO - backend.data_layer - SIEMENS: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,021 - INFO - backend.data_layer - PFC: 'Financial Institution' -> 'Financial Services'
-2026-02-27 23:27:16,021 - INFO - backend.data_layer - HINDZINC: 'Zinc' -> 'Metals & Materials'
-2026-02-27 23:27:16,021 - INFO - backend.data_layer - SBILIFE: 'Life Insurance' -> 'Financial Services'
-2026-02-27 23:27:16,021 - INFO - backend.data_layer - UPL: 'Pesticides & Agrochemicals' -> 'Chemicals'
-2026-02-27 23:27:16,021 - INFO - backend.data_layer - GODFRYPHLP: 'Cigarettes & Tobacco Products' -> 'Consumer'
-2026-02-27 23:27:16,022 - INFO - backend.data_layer - TIINDIA: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,022 - INFO - backend.data_layer - PETRONET: 'LPG/CNG/PNG/LNG Supplier' -> 'Energy'
-2026-02-27 23:27:16,022 - INFO - backend.data_layer - BHARATFORG: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,022 - INFO - backend.data_layer - WIPRO: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:16,022 - INFO - backend.data_layer - BAJAJFINSV: 'Holding Company' -> 'Financial Services'
-2026-02-27 23:27:16,023 - INFO - backend.data_layer - RECLTD: 'Financial Institution' -> 'Financial Services'
-2026-02-27 23:27:16,023 - INFO - backend.data_layer - JSWSTEEL: 'Iron & Steel' -> 'Metals & Materials'
-2026-02-27 23:27:16,023 - INFO - backend.data_layer - VOLTAS: 'Household Appliances' -> 'Consumer'
-2026-02-27 23:27:16,024 - INFO - backend.data_layer - NAUKRI: 'Internet & Catalogue Retail' -> 'Technology'
-2026-02-27 23:27:16,024 - INFO - backend.data_layer - PAGEIND: 'Garments & Apparels' -> 'Consumer'
-2026-02-27 23:27:16,027 - INFO - backend.data_layer - KALYANKJIL: 'Gems Jewellery And Watches' -> 'Consumer'
-2026-02-27 23:27:16,027 - INFO - backend.data_layer - HDFCLIFE: 'Life Insurance' -> 'Financial Services'
-2026-02-27 23:27:16,028 - INFO - backend.data_layer - ADANIPORTS: 'Port & Port services' -> 'Infrastructure'
-2026-02-27 23:27:16,028 - INFO - backend.data_layer - DLF: 'Residential Commercial Projects' -> 'Infrastructure'
-2026-02-27 23:27:16,028 - INFO - backend.data_layer - SAILIFE: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,028 - INFO - backend.data_layer - PIDILITIND: 'Specialty Chemicals' -> 'Chemicals'
-2026-02-27 23:27:16,028 - INFO - backend.data_layer - MAHABANK: 'Public Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,028 - INFO - backend.data_layer - HINDPETRO: 'Refineries & Marketing' -> 'Energy'
-2026-02-27 23:27:16,029 - INFO - backend.data_layer - INDIANB: 'Public Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,029 - INFO - backend.data_layer - TATACONSUM: 'Tea & Coffee' -> 'Consumer'
-2026-02-27 23:27:16,029 - INFO - backend.data_layer - BAJAJ-AUTO: '2/3 Wheelers' -> 'Auto'
-2026-02-27 23:27:16,029 - INFO - backend.data_layer - PNB: 'Public Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,029 - INFO - backend.data_layer - BHEL: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,029 - INFO - backend.data_layer - LUPIN: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,030 - INFO - backend.data_layer - AUROPHARMA: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,030 - INFO - backend.data_layer - GODREJPROP: 'Residential Commercial Projects' -> 'Infrastructure'
-2026-02-27 23:27:16,030 - INFO - backend.data_layer - AMBER: 'Household Appliances' -> 'Consumer'
-2026-02-27 23:27:16,030 - INFO - backend.data_layer - SAGILITY: 'IT Enabled Services' -> 'Technology'
-2026-02-27 23:27:16,030 - INFO - backend.data_layer - CDSL: 'Depositories Clearing Houses and Other Intermediaries' -> 'Financial Services'
-2026-02-27 23:27:16,031 - INFO - backend.data_layer - NESTLEIND: 'Packaged Foods' -> 'Consumer'
-2026-02-27 23:27:16,031 - INFO - backend.data_layer - BRITANNIA: 'Packaged Foods' -> 'Consumer'
-2026-02-27 23:27:16,031 - INFO - backend.data_layer - GRAPHITE: 'Electrodes & Refractories' -> 'Metals & Materials'
-2026-02-27 23:27:16,031 - INFO - backend.data_layer - MRF: 'Tyres & Rubber Products' -> 'Auto'
-2026-02-27 23:27:16,031 - INFO - backend.data_layer - HAVELLS: 'Consumer Electronics' -> 'Consumer'
-2026-02-27 23:27:16,032 - INFO - backend.data_layer - GVT&D: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,032 - INFO - backend.data_layer - Removed LTM: only 2 days of data (need 150+)
-2026-02-27 23:27:16,032 - INFO - backend.data_layer - VBL: 'Other Beverages' -> 'Consumer'
-2026-02-27 23:27:16,032 - INFO - backend.data_layer - FEDERALBNK: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,032 - INFO - backend.data_layer - YESBANK: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,032 - INFO - backend.data_layer - JINDALSTEL: 'Iron & Steel' -> 'Metals & Materials'
-2026-02-27 23:27:16,033 - INFO - backend.data_layer - ENRIN: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,033 - INFO - backend.data_layer - RRKABEL: 'Cables - Electricals' -> 'Industrials'
-2026-02-27 23:27:16,033 - INFO - backend.data_layer - KEI: 'Cables - Electricals' -> 'Industrials'
-2026-02-27 23:27:16,033 - INFO - backend.data_layer - MPHASIS: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:16,033 - INFO - backend.data_layer - NATCOPHARM: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,033 - INFO - backend.data_layer - MARICO: 'Edible Oil' -> 'Consumer'
-2026-02-27 23:27:16,033 - INFO - backend.data_layer - MANAPPURAM: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:16,034 - INFO - backend.data_layer - LODHA: 'Residential Commercial Projects' -> 'Infrastructure'
-2026-02-27 23:27:16,034 - INFO - backend.data_layer - IRFC: 'Financial Institution' -> 'Financial Services'
-2026-02-27 23:27:16,034 - INFO - backend.data_layer - COROMANDEL: 'Fertilizers' -> 'Chemicals'
-2026-02-27 23:27:16,034 - INFO - backend.data_layer - ANGELONE: 'Stockbroking & Allied' -> 'Financial Services'
-2026-02-27 23:27:16,034 - INFO - backend.data_layer - FORCEMOT: 'Passenger Cars & Utility Vehicles' -> 'Auto'
-2026-02-27 23:27:16,034 - INFO - backend.data_layer - GMRAIRPORT: 'Airport & Airport services' -> 'Infrastructure'
-2026-02-27 23:27:16,034 - INFO - backend.data_layer - CGPOWER: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,035 - INFO - backend.data_layer - UNITDSPR: 'Breweries & Distilleries' -> 'Consumer'
-2026-02-27 23:27:16,055 - INFO - backend.data_layer - KSB: 'Compressors Pumps & Diesel Engines' -> 'Industrials'
-2026-02-27 23:27:16,055 - INFO - backend.data_layer - DMART: 'Diversified Retail' -> 'Consumer'
-2026-02-27 23:27:16,056 - INFO - backend.data_layer - LAURUSLABS: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,056 - INFO - backend.data_layer - MANKIND: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,056 - INFO - backend.data_layer - OFSS: 'Software Products' -> 'Technology'
-2026-02-27 23:27:16,056 - INFO - backend.data_layer - GMDCLTD: 'Industrial Minerals' -> 'Metals & Materials'
-2026-02-27 23:27:16,056 - INFO - backend.data_layer - TORNTPHARM: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,057 - INFO - backend.data_layer - GODREJCP: 'Personal Care' -> 'Consumer'
-2026-02-27 23:27:16,057 - INFO - backend.data_layer - RVNL: 'Civil Construction' -> 'Infrastructure'
-2026-02-27 23:27:16,057 - INFO - backend.data_layer - JPPOWER: 'Power Generation' -> 'Energy'
-2026-02-27 23:27:16,057 - INFO - backend.data_layer - BIOCON: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,057 - INFO - backend.data_layer - KPITTECH: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:16,057 - INFO - backend.data_layer - SRF: 'Specialty Chemicals' -> 'Chemicals'
-2026-02-27 23:27:16,058 - INFO - backend.data_layer - NAVINFLUOR: 'Specialty Chemicals' -> 'Chemicals'
-2026-02-27 23:27:16,058 - INFO - backend.data_layer - NHPC: 'Power Generation' -> 'Energy'
-2026-02-27 23:27:16,058 - INFO - backend.data_layer - ICICIGI: 'General Insurance' -> 'Financial Services'
-2026-02-27 23:27:16,058 - INFO - backend.data_layer - SUPREMEIND: 'Plastic Products - Industrial' -> 'Metals & Materials'
-2026-02-27 23:27:16,059 - INFO - backend.data_layer - RBLBANK: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,059 - INFO - backend.data_layer - TATAELXSI: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:16,059 - INFO - backend.data_layer - DALBHARAT: 'Cement & Cement Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,059 - INFO - backend.data_layer - TATACOMM: 'Telecom - Cellular & Fixed line services' -> 'Telecom'
-2026-02-27 23:27:16,060 - INFO - backend.data_layer - NEWGEN: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:16,060 - INFO - backend.data_layer - NYKAA: 'E-Retail/ E-Commerce' -> 'Technology'
-2026-02-27 23:27:16,060 - INFO - backend.data_layer - ICICIPRULI: 'Life Insurance' -> 'Financial Services'
-2026-02-27 23:27:16,060 - INFO - backend.data_layer - KARURVYSYA: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,060 - INFO - backend.data_layer - EMCURE: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,062 - INFO - backend.data_layer - SOLARINDS: 'Explosives' -> 'Chemicals'
-2026-02-27 23:27:16,062 - INFO - backend.data_layer - MAZDOCK: 'Ship Building & Allied Services' -> 'Infrastructure'
-2026-02-27 23:27:16,062 - INFO - backend.data_layer - TORNTPOWER: 'Integrated Power Utilities' -> 'Energy'
-2026-02-27 23:27:16,062 - INFO - backend.data_layer - 360ONE: 'Stockbroking & Allied' -> 'Financial Services'
-2026-02-27 23:27:16,062 - INFO - backend.data_layer - NMDC: 'Industrial Minerals' -> 'Metals & Materials'
-2026-02-27 23:27:16,063 - INFO - backend.data_layer - CAMS: 'Depositories Clearing Houses and Other Intermediaries' -> 'Financial Services'
-2026-02-27 23:27:16,063 - INFO - backend.data_layer - OLAELEC: '2/3 Wheelers' -> 'Auto'
-2026-02-27 23:27:16,063 - INFO - backend.data_layer - PRESTIGE: 'Residential Commercial Projects' -> 'Infrastructure'
-2026-02-27 23:27:16,063 - INFO - backend.data_layer - JSL: 'Iron & Steel' -> 'Metals & Materials'
-2026-02-27 23:27:16,063 - INFO - backend.data_layer - GLENMARK: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,064 - INFO - backend.data_layer - NBCC: 'Civil Construction' -> 'Infrastructure'
-2026-02-27 23:27:16,064 - INFO - backend.data_layer - HEG: 'Electrodes & Refractories' -> 'Metals & Materials'
-2026-02-27 23:27:16,064 - INFO - backend.data_layer - COLPAL: 'Personal Care' -> 'Consumer'
-2026-02-27 23:27:16,064 - INFO - backend.data_layer - TARIL: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,064 - INFO - backend.data_layer - HYUNDAI: 'Passenger Cars & Utility Vehicles' -> 'Auto'
-2026-02-27 23:27:16,064 - INFO - backend.data_layer - Removed JSWCEMENT: only 135 days of data (need 150+)
-2026-02-27 23:27:16,065 - INFO - backend.data_layer - DABUR: 'Personal Care' -> 'Consumer'
-2026-02-27 23:27:16,065 - INFO - backend.data_layer - MRPL: 'Refineries & Marketing' -> 'Energy'
-2026-02-27 23:27:16,065 - INFO - backend.data_layer - AMBUJACEM: 'Cement & Cement Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,065 - INFO - backend.data_layer - ASTRAL: 'Plastic Products - Industrial' -> 'Metals & Materials'
-2026-02-27 23:27:16,065 - INFO - backend.data_layer - TATAPOWER: 'Integrated Power Utilities' -> 'Energy'
-2026-02-27 23:27:16,065 - INFO - backend.data_layer - OBEROIRLTY: 'Residential Commercial Projects' -> 'Infrastructure'
-2026-02-27 23:27:16,066 - INFO - backend.data_layer - PIIND: 'Pesticides & Agrochemicals' -> 'Chemicals'
-2026-02-27 23:27:16,066 - INFO - backend.data_layer - SHREECEM: 'Cement & Cement Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,066 - INFO - backend.data_layer - BOSCHLTD: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,066 - INFO - backend.data_layer - RPOWER: 'Power Generation' -> 'Energy'
-2026-02-27 23:27:16,066 - INFO - backend.data_layer - BSOFT: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:16,078 - INFO - backend.data_layer - ADANIPOWER: 'Integrated Power Utilities' -> 'Energy'
-2026-02-27 23:27:16,078 - INFO - backend.data_layer - BANKINDIA: 'Public Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,078 - INFO - backend.data_layer - LTTS: 'IT Enabled Services' -> 'Technology'
-2026-02-27 23:27:16,079 - INFO - backend.data_layer - SUNDARMFIN: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:16,079 - INFO - backend.data_layer - ADANIGREEN: 'Power Generation' -> 'Energy'
-2026-02-27 23:27:16,079 - INFO - backend.data_layer - CREDITACC: 'Microfinance Institutions' -> 'Financial Services'
-2026-02-27 23:27:16,079 - INFO - backend.data_layer - AFFLE: 'IT Enabled Services' -> 'Technology'
-2026-02-27 23:27:16,079 - INFO - backend.data_layer - JKTYRE: 'Tyres & Rubber Products' -> 'Auto'
-2026-02-27 23:27:16,079 - INFO - backend.data_layer - ENGINERSIN: 'Civil Construction' -> 'Infrastructure'
-2026-02-27 23:27:16,080 - INFO - backend.data_layer - BDL: 'Aerospace & Defense' -> 'Industrials'
-2026-02-27 23:27:16,080 - INFO - backend.data_layer - SAMMAANCAP: 'Housing Finance Company' -> 'Financial Services'
-2026-02-27 23:27:16,080 - INFO - backend.data_layer - HOMEFIRST: 'Housing Finance Company' -> 'Financial Services'
-2026-02-27 23:27:16,080 - INFO - backend.data_layer - PGEL: 'Consumer Electronics' -> 'Consumer'
-2026-02-27 23:27:16,080 - INFO - backend.data_layer - ATHERENERG: '2/3 Wheelers' -> 'Auto'
-2026-02-27 23:27:16,080 - INFO - backend.data_layer - MFSL: 'Life Insurance' -> 'Financial Services'
-2026-02-27 23:27:16,081 - INFO - backend.data_layer - ZYDUSLIFE: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,081 - INFO - backend.data_layer - LICI: 'Life Insurance' -> 'Financial Services'
-2026-02-27 23:27:16,081 - INFO - backend.data_layer - PATANJALI: 'Edible Oil' -> 'Consumer'
-2026-02-27 23:27:16,081 - INFO - backend.data_layer - UNOMINDA: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,081 - INFO - backend.data_layer - SUNTV: 'TV Broadcasting & Software Production' -> 'Consumer'
-2026-02-27 23:27:16,081 - INFO - backend.data_layer - KFINTECH: 'Depositories Clearing Houses and Other Intermediaries' -> 'Financial Services'
-2026-02-27 23:27:16,082 - INFO - backend.data_layer - BAJAJHLDNG: 'Holding Company' -> 'Financial Services'
-2026-02-27 23:27:16,082 - INFO - backend.data_layer - CONCOR: 'Logistics Solution Provider' -> 'Infrastructure'
-2026-02-27 23:27:16,082 - INFO - backend.data_layer - ANANTRAJ: 'Residential Commercial Projects' -> 'Infrastructure'
-2026-02-27 23:27:16,083 - INFO - backend.data_layer - KAJARIACER: 'Ceramics' -> 'Metals & Materials'
-2026-02-27 23:27:16,083 - INFO - backend.data_layer - SCHAEFFLER: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,083 - INFO - backend.data_layer - BRIGADE: 'Residential Commercial Projects' -> 'Infrastructure'
-2026-02-27 23:27:16,083 - INFO - backend.data_layer - AKZOINDIA: 'Paints' -> 'Chemicals'
-2026-02-27 23:27:16,083 - INFO - backend.data_layer - INOXWIND: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,084 - INFO - backend.data_layer - LALPATHLAB: 'Healthcare Service Provider' -> 'Healthcare'
-2026-02-27 23:27:16,084 - INFO - backend.data_layer - SONACOMS: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,084 - INFO - backend.data_layer - LICHSGFIN: 'Housing Finance Company' -> 'Financial Services'
-2026-02-27 23:27:16,084 - INFO - backend.data_layer - ANANDRATHI: 'Financial Products Distributor' -> 'Financial Services'
-2026-02-27 23:27:16,084 - INFO - backend.data_layer - RADICO: 'Breweries & Distilleries' -> 'Consumer'
-2026-02-27 23:27:16,084 - INFO - backend.data_layer - IREDA: 'Financial Institution' -> 'Financial Services'
-2026-02-27 23:27:16,085 - INFO - backend.data_layer - PHOENIXLTD: 'Residential Commercial Projects' -> 'Infrastructure'
-2026-02-27 23:27:16,085 - INFO - backend.data_layer - ALKEM: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,085 - INFO - backend.data_layer - COCHINSHIP: 'Ship Building & Allied Services' -> 'Infrastructure'
-2026-02-27 23:27:16,085 - INFO - backend.data_layer - ZEEL: 'TV Broadcasting & Software Production' -> 'Consumer'
-2026-02-27 23:27:16,085 - INFO - backend.data_layer - IFCI: 'Financial Institution' -> 'Financial Services'
-2026-02-27 23:27:16,085 - INFO - backend.data_layer - ADANIENSOL: 'Power Distribution' -> 'Energy'
-2026-02-27 23:27:16,086 - INFO - backend.data_layer - HUDCO: 'Financial Institution' -> 'Financial Services'
-2026-02-27 23:27:16,086 - INFO - backend.data_layer - HBLENGINE: 'Other Industrial Products' -> 'Industrials'
-2026-02-27 23:27:16,086 - INFO - backend.data_layer - CEATLTD: 'Tyres & Rubber Products' -> 'Auto'
-2026-02-27 23:27:16,086 - INFO - backend.data_layer - NEULANDLAB: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,086 - INFO - backend.data_layer - GRSE: 'Aerospace & Defense' -> 'Industrials'
-2026-02-27 23:27:16,086 - INFO - backend.data_layer - CONCORDBIO: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,087 - INFO - backend.data_layer - TATAINVEST: 'Investment Company' -> 'Financial Services'
-2026-02-27 23:27:16,087 - INFO - backend.data_layer - IEX: 'Exchange and Data Platform' -> 'Financial Services'
-2026-02-27 23:27:16,087 - INFO - backend.data_layer - JSWENERGY: 'Power Generation' -> 'Energy'
-2026-02-27 23:27:16,087 - INFO - backend.data_layer - PNBHOUSING: 'Housing Finance Company' -> 'Financial Services'
-2026-02-27 23:27:16,087 - INFO - backend.data_layer - SYRMA: 'Industrial Products' -> 'Industrials'
-2026-02-27 23:27:16,087 - INFO - backend.data_layer - IKS: 'IT Enabled Services' -> 'Technology'
-2026-02-27 23:27:16,087 - INFO - backend.data_layer - SIGNATURE: 'Residential Commercial Projects' -> 'Infrastructure'
-2026-02-27 23:27:16,088 - INFO - backend.data_layer - NH: 'Hospital' -> 'Healthcare'
-2026-02-27 23:27:16,088 - INFO - backend.data_layer - MOTILALOFS: 'Stockbroking & Allied' -> 'Financial Services'
-2026-02-27 23:27:16,088 - INFO - backend.data_layer - CUB: 'Private Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,088 - INFO - backend.data_layer - JWL: 'Railway Wagons' -> 'Infrastructure'
-2026-02-27 23:27:16,088 - INFO - backend.data_layer - TIMKEN: 'Abrasives & Bearings' -> 'Industrials'
-2026-02-27 23:27:16,088 - INFO - backend.data_layer - CENTRALBK: 'Public Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,098 - INFO - backend.data_layer - HFCL: 'Telecom - Infrastructure' -> 'Telecom'
-2026-02-27 23:27:16,098 - INFO - backend.data_layer - CROMPTON: 'Household Appliances' -> 'Consumer'
-2026-02-27 23:27:16,098 - INFO - backend.data_layer - NUVAMA: 'Stockbroking & Allied' -> 'Financial Services'
-2026-02-27 23:27:16,098 - INFO - backend.data_layer - SOBHA: 'Residential Commercial Projects' -> 'Infrastructure'
-2026-02-27 23:27:16,099 - INFO - backend.data_layer - MGL: 'LPG/CNG/PNG/LNG Supplier' -> 'Energy'
-2026-02-27 23:27:16,099 - INFO - backend.data_layer - GPIL: 'Iron & Steel Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,099 - INFO - backend.data_layer - BLUESTARCO: 'Household Appliances' -> 'Consumer'
-2026-02-27 23:27:16,101 - INFO - backend.data_layer - DELHIVERY: 'Logistics Solution Provider' -> 'Infrastructure'
-2026-02-27 23:27:16,101 - INFO - backend.data_layer - AIIL: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:16,101 - INFO - backend.data_layer - ECLERX: 'Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)' -> 'Technology'
-2026-02-27 23:27:16,102 - INFO - backend.data_layer - SWANCORP: 'Petrochemicals' -> 'Chemicals'
-2026-02-27 23:27:16,102 - INFO - backend.data_layer - BHARTIHEXA: 'Telecom - Cellular & Fixed line services' -> 'Telecom'
-2026-02-27 23:27:16,102 - INFO - backend.data_layer - BERGEPAINT: 'Paints' -> 'Chemicals'
-2026-02-27 23:27:16,102 - INFO - backend.data_layer - CYIENT: 'IT Enabled Services' -> 'Technology'
-2026-02-27 23:27:16,103 - INFO - backend.data_layer - ABREL: 'Paper & Paper Products' -> 'Industrials'
-2026-02-27 23:27:16,103 - INFO - backend.data_layer - APOLLOTYRE: 'Tyres & Rubber Products' -> 'Auto'
-2026-02-27 23:27:16,103 - INFO - backend.data_layer - WELCORP: 'Iron & Steel Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,108 - INFO - backend.data_layer - IGIL: 'Diversified Commercial Services' -> 'Industrials'
-2026-02-27 23:27:16,109 - INFO - backend.data_layer - BEML: 'Construction Vehicles' -> 'Auto'
-2026-02-27 23:27:16,109 - INFO - backend.data_layer - KPIL: 'Civil Construction' -> 'Infrastructure'
-2026-02-27 23:27:16,110 - INFO - backend.data_layer - PPLPHARMA: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,110 - INFO - backend.data_layer - SCI: 'Shipping' -> 'Infrastructure'
-2026-02-27 23:27:16,110 - INFO - backend.data_layer - POONAWALLA: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:16,110 - INFO - backend.data_layer - CGCL: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:16,110 - INFO - backend.data_layer - PCBL: 'Carbon Black' -> 'Metals & Materials'
-2026-02-27 23:27:16,110 - INFO - backend.data_layer - IIFL: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:16,111 - INFO - backend.data_layer - JSWINFRA: 'Port & Port services' -> 'Infrastructure'
-2026-02-27 23:27:16,111 - INFO - backend.data_layer - CHOLAHLDNG: 'Investment Company' -> 'Financial Services'
-2026-02-27 23:27:16,111 - INFO - backend.data_layer - TATATECH: 'IT Enabled Services' -> 'Technology'
-2026-02-27 23:27:16,111 - INFO - backend.data_layer - FIVESTAR: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:16,111 - INFO - backend.data_layer - NCC: 'Civil Construction' -> 'Infrastructure'
-2026-02-27 23:27:16,112 - INFO - backend.data_layer - JMFINANCIL: 'Holding Company' -> 'Financial Services'
-2026-02-27 23:27:16,112 - INFO - backend.data_layer - LEMONTREE: 'Hotels & Resorts' -> 'Consumer'
-2026-02-27 23:27:16,112 - INFO - backend.data_layer - JKCEMENT: 'Cement & Cement Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,112 - INFO - backend.data_layer - ASTERDM: 'Hospital' -> 'Healthcare'
-2026-02-27 23:27:16,112 - INFO - backend.data_layer - BALKRISIND: 'Tyres & Rubber Products' -> 'Auto'
-2026-02-27 23:27:16,113 - INFO - backend.data_layer - AFCONS: 'Civil Construction' -> 'Infrastructure'
-2026-02-27 23:27:16,113 - INFO - backend.data_layer - AJANTPHARM: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,113 - INFO - backend.data_layer - LLOYDSME: 'Industrial Minerals' -> 'Metals & Materials'
-2026-02-27 23:27:16,114 - INFO - backend.data_layer - BLS: 'Tour Travel Related Services' -> 'Consumer'
-2026-02-27 23:27:16,114 - INFO - backend.data_layer - FSL: 'Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)' -> 'Technology'
-2026-02-27 23:27:16,114 - INFO - backend.data_layer - KIMS: 'Hospital' -> 'Healthcare'
-2026-02-27 23:27:16,114 - INFO - backend.data_layer - FIRSTCRY: 'E-Retail/ E-Commerce' -> 'Technology'
-2026-02-27 23:27:16,115 - INFO - backend.data_layer - TBOTEK: 'Tour Travel Related Services' -> 'Consumer'
-2026-02-27 23:27:16,115 - INFO - backend.data_layer - COHANCE: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,115 - INFO - backend.data_layer - SYNGENE: 'Healthcare Research Analytics & Technology' -> 'Healthcare'
-2026-02-27 23:27:16,115 - INFO - backend.data_layer - M&MFIN: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:16,115 - INFO - backend.data_layer - EIDPARRY: 'Other Food Products' -> 'Consumer'
-2026-02-27 23:27:16,115 - INFO - backend.data_layer - WHIRLPOOL: 'Household Appliances' -> 'Consumer'
-2026-02-27 23:27:16,116 - INFO - backend.data_layer - ZENSARTECH: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:16,116 - INFO - backend.data_layer - NAM-INDIA: 'Asset Management Company' -> 'Financial Services'
-2026-02-27 23:27:16,116 - INFO - backend.data_layer - HEXT: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:16,116 - INFO - backend.data_layer - CLEAN: 'Specialty Chemicals' -> 'Chemicals'
-2026-02-27 23:27:16,116 - INFO - backend.data_layer - TITAGARH: 'Railway Wagons' -> 'Infrastructure'
-2026-02-27 23:27:16,116 - INFO - backend.data_layer - TATACHEM: 'Commodity Chemicals' -> 'Chemicals'
-2026-02-27 23:27:16,117 - INFO - backend.data_layer - ZENTEC: 'Aerospace & Defense' -> 'Industrials'
-2026-02-27 23:27:16,117 - INFO - backend.data_layer - CRAFTSMAN: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,117 - INFO - backend.data_layer - JINDALSAW: 'Iron & Steel Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,117 - INFO - backend.data_layer - EMAMILTD: 'Personal Care' -> 'Consumer'
-2026-02-27 23:27:16,117 - INFO - backend.data_layer - BAJAJHFL: 'Housing Finance Company' -> 'Financial Services'
-2026-02-27 23:27:16,117 - INFO - backend.data_layer - AADHARHFC: 'Housing Finance Company' -> 'Financial Services'
-2026-02-27 23:27:16,117 - INFO - backend.data_layer - EXIDEIND: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,121 - INFO - backend.data_layer - ITCHOTELS: 'Hotels & Resorts' -> 'Consumer'
-2026-02-27 23:27:16,121 - INFO - backend.data_layer - KIRLOSENG: 'Compressors Pumps & Diesel Engines' -> 'Industrials'
-2026-02-27 23:27:16,122 - INFO - backend.data_layer - JYOTICNC: 'Industrial Products' -> 'Industrials'
-2026-02-27 23:27:16,122 - INFO - backend.data_layer - POLYMED: 'Medical Equipment & Supplies' -> 'Healthcare'
-2026-02-27 23:27:16,122 - INFO - backend.data_layer - ZFCVINDIA: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,122 - INFO - backend.data_layer - IPCALAB: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,122 - INFO - backend.data_layer - ONESOURCE: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,122 - INFO - backend.data_layer - 3MINDIA: 'Diversified' -> 'Industrials'
-2026-02-27 23:27:16,123 - INFO - backend.data_layer - TECHNOE: 'Civil Construction' -> 'Infrastructure'
-2026-02-27 23:27:16,123 - INFO - backend.data_layer - PTCIL: 'Other Industrial Products' -> 'Industrials'
-2026-02-27 23:27:16,123 - INFO - backend.data_layer - THERMAX: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,123 - INFO - backend.data_layer - GRANULES: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,123 - INFO - backend.data_layer - MSUMI: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,123 - INFO - backend.data_layer - ACC: 'Cement & Cement Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,124 - INFO - backend.data_layer - JBCHEPHARM: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,124 - INFO - backend.data_layer - HSCL: 'Carbon Black' -> 'Metals & Materials'
-2026-02-27 23:27:16,124 - INFO - backend.data_layer - UCOBANK: 'Public Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,125 - INFO - backend.data_layer - CHAMBLFERT: 'Fertilizers' -> 'Chemicals'
-2026-02-27 23:27:16,125 - INFO - backend.data_layer - OLECTRA: 'Passenger Cars & Utility Vehicles' -> 'Auto'
-2026-02-27 23:27:16,125 - INFO - backend.data_layer - ATUL: 'Specialty Chemicals' -> 'Chemicals'
-2026-02-27 23:27:16,125 - INFO - backend.data_layer - GSPL: 'Gas Transmission/Marketing' -> 'Energy'
-2026-02-27 23:27:16,126 - INFO - backend.data_layer - CANFINHOME: 'Housing Finance Company' -> 'Financial Services'
-2026-02-27 23:27:16,126 - INFO - backend.data_layer - WOCKPHARMA: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,126 - INFO - backend.data_layer - IRB: 'Civil Construction' -> 'Infrastructure'
-2026-02-27 23:27:16,126 - INFO - backend.data_layer - MANYAVAR: 'Speciality Retail' -> 'Consumer'
-2026-02-27 23:27:16,126 - INFO - backend.data_layer - INTELLECT: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:16,126 - INFO - backend.data_layer - VTL: 'Other Textile Products' -> 'Industrials'
-2026-02-27 23:27:16,127 - INFO - backend.data_layer - BLUEJET: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,127 - INFO - backend.data_layer - AARTIIND: 'Specialty Chemicals' -> 'Chemicals'
-2026-02-27 23:27:16,127 - INFO - backend.data_layer - CHOICEIN: 'Holding Company' -> 'Financial Services'
-2026-02-27 23:27:16,127 - INFO - backend.data_layer - RAILTEL: 'Other Telecom Services' -> 'Telecom'
-2026-02-27 23:27:16,127 - INFO - backend.data_layer - CARBORUNIV: 'Abrasives & Bearings' -> 'Industrials'
-2026-02-27 23:27:16,127 - INFO - backend.data_layer - ENDURANCE: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,128 - INFO - backend.data_layer - NLCINDIA: 'Power Generation' -> 'Energy'
-2026-02-27 23:27:16,128 - INFO - backend.data_layer - LATENTVIEW: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:16,128 - INFO - backend.data_layer - AAVAS: 'Housing Finance Company' -> 'Financial Services'
-2026-02-27 23:27:16,128 - INFO - backend.data_layer - SBFC: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
-2026-02-27 23:27:16,128 - INFO - backend.data_layer - ASAHIINDIA: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,128 - INFO - backend.data_layer - AWL: 'Edible Oil' -> 'Consumer'
-2026-02-27 23:27:16,128 - INFO - backend.data_layer - IRCON: 'Civil Construction' -> 'Infrastructure'
-2026-02-27 23:27:16,128 - INFO - backend.data_layer - CESC: 'Integrated Power Utilities' -> 'Energy'
-2026-02-27 23:27:16,129 - INFO - backend.data_layer - BALRAMCHIN: 'Sugar' -> 'Industrials'
-2026-02-27 23:27:16,129 - INFO - backend.data_layer - DBREALTY: 'Hotels & Resorts' -> 'Consumer'
-2026-02-27 23:27:16,129 - INFO - backend.data_layer - SJVN: 'Power Generation' -> 'Energy'
-2026-02-27 23:27:16,129 - INFO - backend.data_layer - IOB: 'Public Sector Bank' -> 'Financial Services'
-2026-02-27 23:27:16,129 - INFO - backend.data_layer - INDIACEM: 'Cement & Cement Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,129 - INFO - backend.data_layer - GLAND: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,129 - INFO - backend.data_layer - DEEPAKFERT: 'Commodity Chemicals' -> 'Chemicals'
-2026-02-27 23:27:16,130 - INFO - backend.data_layer - WELSPUNLIV: 'Other Textile Products' -> 'Industrials'
-2026-02-27 23:27:16,130 - INFO - backend.data_layer - GESHIP: 'Shipping' -> 'Infrastructure'
-2026-02-27 23:27:16,130 - INFO - backend.data_layer - EIHOTEL: 'Hotels & Resorts' -> 'Consumer'
-2026-02-27 23:27:16,131 - INFO - backend.data_layer - IGL: 'LPG/CNG/PNG/LNG Supplier' -> 'Energy'
-2026-02-27 23:27:16,132 - INFO - backend.data_layer - MMTC: 'Trading & Distributors' -> 'Industrials'
-2026-02-27 23:27:16,132 - INFO - backend.data_layer - ESCORTS: 'Tractors' -> 'Auto'
-2026-02-27 23:27:16,133 - INFO - backend.data_layer - ABBOTINDIA: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,133 - INFO - backend.data_layer - ABSLAMC: 'Asset Management Company' -> 'Financial Services'
-2026-02-27 23:27:16,135 - INFO - backend.data_layer - PVRINOX: 'Film Production Distribution & Exhibition' -> 'Consumer'
-2026-02-27 23:27:16,135 - INFO - backend.data_layer - CASTROLIND: 'Lubricants' -> 'Industrials'
-2026-02-27 23:27:16,135 - INFO - backend.data_layer - ARE&M: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,135 - INFO - backend.data_layer - VIJAYA: 'Healthcare Service Provider' -> 'Healthcare'
-2026-02-27 23:27:16,135 - INFO - backend.data_layer - ELGIEQUIP: 'Compressors Pumps & Diesel Engines' -> 'Industrials'
-2026-02-27 23:27:16,135 - INFO - backend.data_layer - AEGISLOG: 'Trading - Gas' -> 'Industrials'
-2026-02-27 23:27:16,136 - INFO - backend.data_layer - DEEPAKNTR: 'Specialty Chemicals' -> 'Chemicals'
-2026-02-27 23:27:16,136 - INFO - backend.data_layer - MEDANTA: 'Hospital' -> 'Healthcare'
-2026-02-27 23:27:16,136 - INFO - backend.data_layer - KPRMILL: 'Other Textile Products' -> 'Industrials'
-2026-02-27 23:27:16,142 - INFO - backend.data_layer - SONATSOFTW: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:16,142 - INFO - backend.data_layer - UTIAMC: 'Asset Management Company' -> 'Financial Services'
-2026-02-27 23:27:16,142 - INFO - backend.data_layer - LTFOODS: 'Other Agricultural Products' -> 'Industrials'
-2026-02-27 23:27:16,142 - INFO - backend.data_layer - NTPCGREEN: 'Power Generation' -> 'Energy'
-2026-02-27 23:27:16,142 - INFO - backend.data_layer - APTUS: 'Housing Finance Company' -> 'Financial Services'
-2026-02-27 23:27:16,143 - INFO - backend.data_layer - RAMCOCEM: 'Cement & Cement Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,143 - INFO - backend.data_layer - HAPPSTMNDS: 'Computers - Software & Consulting' -> 'Technology'
-2026-02-27 23:27:16,143 - INFO - backend.data_layer - LINDEINDIA: 'Industrial Gases' -> 'Industrials'
-2026-02-27 23:27:16,143 - INFO - backend.data_layer - KEC: 'Civil Construction' -> 'Infrastructure'
-2026-02-27 23:27:16,143 - INFO - backend.data_layer - THELEELA: 'Hotels & Resorts' -> 'Consumer'
-2026-02-27 23:27:16,143 - INFO - backend.data_layer - AGARWALEYE: 'Hospital' -> 'Healthcare'
-2026-02-27 23:27:16,144 - INFO - backend.data_layer - CENTURYPLY: 'Plywood Boards/ Laminates' -> 'Metals & Materials'
-2026-02-27 23:27:16,144 - INFO - backend.data_layer - CCL: 'Tea & Coffee' -> 'Consumer'
-2026-02-27 23:27:16,144 - INFO - backend.data_layer - NSLNISP: 'Iron & Steel' -> 'Metals & Materials'
-2026-02-27 23:27:16,144 - INFO - backend.data_layer - GODREJAGRO: 'Animal Feed' -> 'Industrials'
-2026-02-27 23:27:16,144 - INFO - backend.data_layer - CRISIL: 'Other Financial Services' -> 'Financial Services'
-2026-02-27 23:27:16,144 - INFO - backend.data_layer - TRIVENI: 'Sugar' -> 'Industrials'
-2026-02-27 23:27:16,195 - INFO - backend.data_layer - NAVA: 'Power Generation' -> 'Energy'
-2026-02-27 23:27:16,196 - INFO - backend.data_layer - RKFORGE: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,197 - INFO - backend.data_layer - FLUOROCHEM: 'Specialty Chemicals' -> 'Chemicals'
-2026-02-27 23:27:16,197 - INFO - backend.data_layer - HONASA: 'Personal Care' -> 'Consumer'
-2026-02-27 23:27:16,197 - INFO - backend.data_layer - TRITURBINE: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,197 - INFO - backend.data_layer - INDGN: 'Healthcare Research Analytics & Technology' -> 'Healthcare'
-2026-02-27 23:27:16,197 - INFO - backend.data_layer - DEVYANI: 'Restaurants' -> 'Consumer'
-2026-02-27 23:27:16,197 - INFO - backend.data_layer - GILLETTE: 'Personal Care' -> 'Consumer'
-2026-02-27 23:27:16,197 - INFO - backend.data_layer - USHAMART: 'Iron & Steel Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,197 - INFO - backend.data_layer - ACMESOLAR: 'Power Generation' -> 'Energy'
-2026-02-27 23:27:16,198 - INFO - backend.data_layer - KIRLOSBROS: 'Compressors Pumps & Diesel Engines' -> 'Industrials'
-2026-02-27 23:27:16,198 - INFO - backend.data_layer - RELINFRA: 'Integrated Power Utilities' -> 'Energy'
-2026-02-27 23:27:16,198 - INFO - backend.data_layer - GICRE: 'General Insurance' -> 'Financial Services'
-2026-02-27 23:27:16,198 - INFO - backend.data_layer - GLAXO: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,198 - INFO - backend.data_layer - MAHSEAMLES: 'Iron & Steel Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,198 - INFO - backend.data_layer - SCHNEIDER: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,198 - INFO - backend.data_layer - MAPMYINDIA: 'Software Products' -> 'Technology'
-2026-02-27 23:27:16,199 - INFO - backend.data_layer - ABFRL: 'Speciality Retail' -> 'Consumer'
-2026-02-27 23:27:16,199 - INFO - backend.data_layer - JYOTHYLAB: 'Household Products' -> 'Consumer'
-2026-02-27 23:27:16,199 - INFO - backend.data_layer - SAREGAMA: 'Media & Entertainment' -> 'Consumer'
-2026-02-27 23:27:16,200 - INFO - backend.data_layer - HONAUT: 'Industrial Products' -> 'Industrials'
-2026-02-27 23:27:16,200 - INFO - backend.data_layer - INDIAMART: 'Internet & Catalogue Retail' -> 'Technology'
-2026-02-27 23:27:16,200 - INFO - backend.data_layer - SUNDRMFAST: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,200 - INFO - backend.data_layer - ATGL: 'LPG/CNG/PNG/LNG Supplier' -> 'Energy'
-2026-02-27 23:27:16,200 - INFO - backend.data_layer - SHYAMMETL: 'Iron & Steel Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,200 - INFO - backend.data_layer - GODREJIND: 'Diversified' -> 'Industrials'
-2026-02-27 23:27:16,200 - INFO - backend.data_layer - GUJGASLTD: 'LPG/CNG/PNG/LNG Supplier' -> 'Energy'
-2026-02-27 23:27:16,201 - INFO - backend.data_layer - MAHSCOOTER: 'Investment Company' -> 'Financial Services'
-2026-02-27 23:27:16,201 - INFO - backend.data_layer - BIKAJI: 'Packaged Foods' -> 'Consumer'
-2026-02-27 23:27:16,201 - INFO - backend.data_layer - GRAVITA: 'Industrial Minerals' -> 'Metals & Materials'
-2026-02-27 23:27:16,201 - INFO - backend.data_layer - MINDACORP: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,201 - INFO - backend.data_layer - JUBLINGREA: 'Specialty Chemicals' -> 'Chemicals'
-2026-02-27 23:27:16,201 - INFO - backend.data_layer - AEGISVOPAK: 'Oil Storage & Transportation' -> 'Energy'
-2026-02-27 23:27:16,201 - INFO - backend.data_layer - GODIGIT: 'General Insurance' -> 'Financial Services'
-2026-02-27 23:27:16,202 - INFO - backend.data_layer - TRIDENT: 'Other Textile Products' -> 'Industrials'
-2026-02-27 23:27:16,202 - INFO - backend.data_layer - JUBLPHARMA: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,202 - INFO - backend.data_layer - FACT: 'Fertilizers' -> 'Chemicals'
-2026-02-27 23:27:16,202 - INFO - backend.data_layer - INOXINDIA: 'Other Industrial Products' -> 'Industrials'
-2026-02-27 23:27:16,202 - INFO - backend.data_layer - BATAINDIA: 'Footwear' -> 'Consumer'
-2026-02-27 23:27:16,202 - INFO - backend.data_layer - SAPPHIRE: 'Restaurants' -> 'Consumer'
-2026-02-27 23:27:16,202 - INFO - backend.data_layer - ACE: 'Construction Vehicles' -> 'Auto'
-2026-02-27 23:27:16,203 - INFO - backend.data_layer - CHALET: 'Hotels & Resorts' -> 'Consumer'
-2026-02-27 23:27:16,203 - INFO - backend.data_layer - APLLTD: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,203 - INFO - backend.data_layer - STARHEALTH: 'General Insurance' -> 'Financial Services'
-2026-02-27 23:27:16,203 - INFO - backend.data_layer - NUVOCO: 'Cement & Cement Products' -> 'Metals & Materials'
-2026-02-27 23:27:16,204 - INFO - backend.data_layer - BASF: 'Specialty Chemicals' -> 'Chemicals'
-2026-02-27 23:27:16,204 - INFO - backend.data_layer - RCF: 'Fertilizers' -> 'Chemicals'
-2026-02-27 23:27:16,204 - INFO - backend.data_layer - RHIM: 'Electrodes & Refractories' -> 'Metals & Materials'
-2026-02-27 23:27:16,204 - INFO - backend.data_layer - ELECON: 'Heavy Electrical Equipment' -> 'Industrials'
-2026-02-27 23:27:16,204 - INFO - backend.data_layer - AIAENG: 'Castings & Forgings' -> 'Industrials'
-2026-02-27 23:27:16,204 - INFO - backend.data_layer - PGHH: 'Personal Care' -> 'Consumer'
-2026-02-27 23:27:16,205 - INFO - backend.data_layer - BBTC: 'Packaged Foods' -> 'Consumer'
-2026-02-27 23:27:16,205 - INFO - backend.data_layer - AKUMS: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,241 - INFO - backend.data_layer - JBMA: 'Auto Components & Equipments' -> 'Auto'
-2026-02-27 23:27:16,241 - INFO - backend.data_layer - RAINBOW: 'Hospital' -> 'Healthcare'
-2026-02-27 23:27:16,241 - INFO - backend.data_layer - RITES: 'Civil Construction' -> 'Infrastructure'
-2026-02-27 23:27:16,241 - INFO - backend.data_layer - BLUEDART: 'Logistics Solution Provider' -> 'Infrastructure'
-2026-02-27 23:27:16,242 - INFO - backend.data_layer - PFIZER: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,242 - INFO - backend.data_layer - UBL: 'Breweries & Distilleries' -> 'Consumer'
-2026-02-27 23:27:16,242 - INFO - backend.data_layer - ALKYLAMINE: 'Specialty Chemicals' -> 'Chemicals'
-2026-02-27 23:27:16,242 - INFO - backend.data_layer - SUMICHEM: 'Pesticides & Agrochemicals' -> 'Chemicals'
-2026-02-27 23:27:16,242 - INFO - backend.data_layer - CERA: 'Sanitary Ware' -> 'Metals & Materials'
-2026-02-27 23:27:16,242 - INFO - backend.data_layer - ABLBL: 'Speciality Retail' -> 'Consumer'
-2026-02-27 23:27:16,242 - INFO - backend.data_layer - CAMPUS: 'Footwear' -> 'Consumer'
-2026-02-27 23:27:16,242 - INFO - backend.data_layer - ALOKINDS: 'Other Textile Products' -> 'Industrials'
-2026-02-27 23:27:16,243 - INFO - backend.data_layer - CAPLIPOINT: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,243 - INFO - backend.data_layer - BAYERCROP: 'Pesticides & Agrochemicals' -> 'Chemicals'
-2026-02-27 23:27:16,243 - INFO - backend.data_layer - ERIS: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,243 - INFO - backend.data_layer - DOMS: 'Stationary' -> 'Industrials'
-2026-02-27 23:27:16,243 - INFO - backend.data_layer - TTML: 'Telecom - Cellular & Fixed line services' -> 'Telecom'
-2026-02-27 23:27:16,243 - INFO - backend.data_layer - FINPIPE: 'Plastic Products - Industrial' -> 'Metals & Materials'
-2026-02-27 23:27:16,243 - INFO - backend.data_layer - NIACL: 'General Insurance' -> 'Financial Services'
-2026-02-27 23:27:16,244 - INFO - backend.data_layer - METROPOLIS: 'Healthcare Service Provider' -> 'Healthcare'
-2026-02-27 23:27:16,244 - INFO - backend.data_layer - NIVABUPA: 'General Insurance' -> 'Financial Services'
-2026-02-27 23:27:16,244 - INFO - backend.data_layer - VGUARD: 'Household Appliances' -> 'Consumer'
-2026-02-27 23:27:16,244 - INFO - backend.data_layer - ITI: 'Telecom - Equipment & Accessories' -> 'Telecom'
-2026-02-27 23:27:16,244 - INFO - backend.data_layer - ASTRAZEN: 'Pharmaceuticals' -> 'Healthcare'
-2026-02-27 23:27:16,244 - INFO - backend.data_layer - DCMSHRIRAM: 'Diversified' -> 'Industrials'
-2026-02-27 23:27:16,244 - INFO - backend.data_layer - VENTIVE: 'Hotels & Resorts' -> 'Consumer'
-2026-02-27 23:27:16,285 - INFO - backend.data_layer - Validation complete: 497 stocks kept, 4 removed
-2026-02-27 23:27:19,663 - INFO - backend.database - Database initialized
-2026-02-27 23:27:19,689 - INFO - backend.strategy - === Starting Momentum + Quality Strategy ===
-2026-02-27 23:27:19,722 - INFO - backend.strategy - Calculating momentum + quality scores as of 2026-02-27
-2026-02-27 23:27:29,815 - INFO - backend.strategy - Calculated percentile-ranked scores for 497/497 stocks
-2026-02-27 23:27:29,845 - INFO - backend.strategy - Ranked 497 stocks across 11 sectors
-2026-02-27 23:27:29,846 - INFO - backend.strategy - Selected 11 top stocks (1 per sector)
-2026-02-27 23:27:29,847 - INFO - backend.strategy - === Strategy Complete: 11 candidates ===
-2026-02-27 23:27:31,659 - INFO - backend.database - Database initialized
-2026-02-27 23:27:31,894 - INFO - backend.rotation_engine - ==================================================
-2026-02-27 23:27:31,894 - INFO - backend.rotation_engine - STARTING MONTHLY ROTATION
-2026-02-27 23:27:31,894 - INFO - backend.rotation_engine - ==================================================
-2026-02-27 23:27:31,894 - INFO - backend.rotation_engine - Step 1: Calculating new top candidates...
-2026-02-27 23:27:31,894 - INFO - backend.strategy - === Starting Momentum + Quality Strategy ===
-2026-02-27 23:27:31,935 - INFO - backend.strategy - Calculating momentum + quality scores as of 2026-02-27
-2026-02-27 23:27:35,179 - INFO - backend.strategy - Calculated percentile-ranked scores for 497/497 stocks
-2026-02-27 23:27:35,214 - INFO - backend.strategy - Ranked 497 stocks across 11 sectors
-2026-02-27 23:27:35,215 - INFO - backend.strategy - Selected 11 top stocks (1 per sector)
-2026-02-27 23:27:35,216 - INFO - backend.strategy - === Strategy Complete: 11 candidates ===
-2026-02-27 23:27:35,216 - INFO - backend.rotation_engine - Step 2: Fetching current active holdings...
-2026-02-27 23:27:35,219 - INFO - backend.rotation_engine - Step 3: Comparing portfolios...
-2026-02-27 23:27:35,219 - INFO - backend.portfolio - Rotation: Add=11, MoveRed=0, Hold=0
-2026-02-27 23:27:35,219 - INFO - backend.rotation_engine - Step 4: Processing redlist...
-2026-02-27 23:27:35,221 - INFO - backend.portfolio - Redlist is empty
-2026-02-27 23:27:35,221 - INFO - backend.rotation_engine - Step 5: Processing amberlist...
-2026-02-27 23:27:35,223 - INFO - backend.portfolio - Amberlist is empty
-2026-02-27 23:27:35,223 - INFO - backend.rotation_engine - Step 6: Generating trade instructions...
-2026-02-27 23:27:35,248 - INFO - backend.rotation_engine - Instructions: BUY=11, SELL=0, HOLD=0
-2026-02-27 23:27:35,248 - INFO - backend.rotation_engine - ==================================================
-2026-02-27 23:27:35,248 - INFO - backend.rotation_engine - ROTATION COMPLETE
-2026-02-27 23:27:35,248 - INFO - backend.rotation_engine - ==================================================
-2026-02-27 23:27:37,987 - INFO - backend.database - Database initialized
-2026-02-27 23:27:37,994 - INFO - backend.rotation_engine - Applying trades (Paper Mode: True)
-2026-02-27 23:27:38,026 - INFO - backend.portfolio - Allocating ₹4303.20 to LAURUSLABS (4 shares @ ₹1075.800048828125)
-2026-02-27 23:27:38,065 - INFO - backend.portfolio - Added holding: LAURUSLABS (Active)
-2026-02-27 23:27:38,125 - INFO - backend.portfolio - Allocating ₹4530.40 to HINDCOPPER (8 shares @ ₹566.2999877929688)
-2026-02-27 23:27:38,236 - INFO - backend.portfolio - Added holding: HINDCOPPER (Active)
-2026-02-27 23:27:38,309 - INFO - backend.portfolio - Allocating ₹24341.00 to FORCEMOT (1 shares @ ₹24341.0)
-2026-02-27 23:27:38,357 - INFO - backend.portfolio - Added holding: FORCEMOT (Active)
-2026-02-27 23:27:38,412 - INFO - backend.portfolio - Allocating ₹4874.22 to IOC (26 shares @ ₹187.47000122070312)
-2026-02-27 23:27:38,473 - INFO - backend.portfolio - Added holding: IOC (Active)
-2026-02-27 23:27:38,532 - INFO - backend.portfolio - Allocating ₹4886.60 to MCX (2 shares @ ₹2443.300048828125)
-2026-02-27 23:27:38,715 - INFO - backend.portfolio - Added holding: MCX (Active)
-2026-02-27 23:27:38,767 - INFO - backend.portfolio - Allocating ₹4549.50 to INDUSTOWER (10 shares @ ₹454.95001220703125)
-2026-02-27 23:27:38,831 - INFO - backend.portfolio - Added holding: INDUSTOWER (Active)
-2026-02-27 23:27:38,895 - INFO - backend.portfolio - Allocating ₹6256.50 to NAVINFLUOR (1 shares @ ₹6256.5)
-2026-02-27 23:27:38,944 - INFO - backend.portfolio - Added holding: NAVINFLUOR (Active)
-2026-02-27 23:27:39,002 - INFO - backend.portfolio - Allocating ₹4059.80 to CCL (4 shares @ ₹1014.9500122070312)
-2026-02-27 23:27:39,055 - INFO - backend.portfolio - Added holding: CCL (Active)
-2026-02-27 23:27:39,118 - INFO - backend.portfolio - Allocating ₹3850.20 to GVT&D (1 shares @ ₹3850.199951171875)
-2026-02-27 23:27:39,162 - INFO - backend.portfolio - Added holding: GVT&D (Active)
-2026-02-27 23:27:39,247 - INFO - backend.portfolio - Allocating ₹3861.40 to NETWEB (1 shares @ ₹3861.39990234375)
-2026-02-27 23:27:39,306 - INFO - backend.portfolio - Added holding: NETWEB (Active)
-2026-02-27 23:27:39,378 - INFO - backend.portfolio - Allocating ₹4016.70 to GESHIP (3 shares @ ₹1338.9000244140625)
-2026-02-27 23:27:39,423 - INFO - backend.portfolio - Added holding: GESHIP (Active)
-2026-02-27 23:27:39,540 - INFO - backend.rotation_engine - Trade instructions applied successfully
-2026-03-03 13:52:23,485 - INFO - backend.database - Database initialized
-2026-03-03 13:52:23,918 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
-2026-03-03 13:52:31,849 - INFO - backend.database - Database initialized
-2026-03-03 13:52:31,943 - INFO - backend.scheduler - Automation disabled
-2026-03-03 13:52:32,395 - INFO - backend.database - Database initialized
-2026-03-03 13:53:24,683 - INFO - backend.database - Database initialized
-2026-03-03 13:53:24,683 - WARNING - backend.scheduler - Scheduler already running
-2026-03-03 13:53:47,680 - INFO - backend.database - Database initialized
-2026-03-03 13:53:49,588 - INFO - backend.database - Database initialized
-2026-03-03 13:55:27,181 - INFO - backend.backtesting - Backtest run_id=1 complete: 3 months simulated
-2026-03-03 13:55:27,668 - INFO - backend.database - Database initialized
-2026-03-03 14:00:41,496 - INFO - backend.database - Database initialized
-2026-03-03 14:00:45,229 - INFO - backend.database - Database initialized
-2026-03-03 14:01:00,831 - INFO - backend.database - Database initialized
-2026-03-03 14:01:09,424 - INFO - backend.database - Database initialized
-2026-03-03 14:01:11,701 - INFO - backend.database - Database initialized
-2026-03-03 14:02:21,918 - INFO - backend.backtesting - Backtest run_id=2 complete: 13 months simulated
-2026-03-03 14:02:22,108 - INFO - backend.database - Database initialized
-2026-03-03 14:03:19,152 - INFO - backend.database - Database initialized
-2026-03-03 14:03:26,775 - INFO - backend.database - Database initialized
-2026-03-03 14:03:29,078 - INFO - backend.database - Database initialized
-2026-03-03 14:03:40,346 - INFO - backend.database - Database initialized
-2026-03-03 14:03:47,696 - INFO - backend.database - Database initialized
-2026-03-03 14:04:06,630 - INFO - backend.database - Database initialized
-2026-03-03 14:04:16,360 - INFO - backend.database - Database initialized
-2026-03-03 14:04:22,151 - INFO - backend.database - Database initialized
-2026-03-03 14:04:25,849 - INFO - backend.database - Database initialized
-2026-03-03 14:05:57,690 - INFO - backend.database - Database initialized
-2026-03-03 14:06:00,634 - INFO - backend.database - Database initialized
-2026-03-03 14:06:00,638 - WARNING - backend.scheduler - Scheduler already running
-2026-03-03 14:06:19,726 - INFO - backend.database - Database initialized
-2026-03-03 14:06:29,844 - INFO - backend.database - Database initialized
-2026-03-03 14:07:11,862 - INFO - backend.database - Database initialized
-2026-03-03 14:10:22,956 - INFO - backend.backtesting - Backtest run_id=3 complete: 37 months simulated
-2026-03-03 14:10:23,119 - INFO - backend.database - Database initialized
-2026-03-03 14:12:13,910 - INFO - backend.database - Database initialized
-2026-03-03 14:12:13,911 - WARNING - backend.scheduler - Scheduler already running
-2026-03-03 14:12:30,553 - INFO - backend.database - Database initialized
-2026-03-03 14:12:37,235 - INFO - backend.database - Database initialized
-2026-03-03 14:13:48,295 - INFO - backend.database - Database initialized
-2026-03-03 14:13:48,671 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
-2026-03-03 14:15:07,346 - INFO - backend.database - Database initialized
-2026-03-03 14:15:07,347 - WARNING - backend.scheduler - Scheduler already running
-2026-03-03 14:16:23,808 - INFO - backend.database - Database initialized
-2026-03-03 14:16:23,809 - WARNING - backend.scheduler - Scheduler already running
-2026-03-03 14:16:29,712 - INFO - backend.database - Database initialized
-2026-03-03 14:16:33,992 - INFO - backend.database - Database initialized
-2026-03-03 14:16:43,264 - INFO - backend.database - Database initialized
-2026-03-03 14:16:49,076 - INFO - backend.database - Database initialized
-2026-03-03 14:17:27,555 - INFO - backend.backtesting - Backtest run_id=4 complete: 3 months simulated
-2026-03-03 14:17:27,637 - INFO - backend.database - Database initialized
-2026-03-03 14:20:38,727 - INFO - backend.database - Database initialized
-2026-03-03 14:20:39,030 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
-2026-03-03 14:20:58,369 - INFO - backend.database - Database initialized
-2026-03-03 14:21:23,490 - INFO - backend.database - Database initialized
-2026-03-03 14:21:33,129 - INFO - backend.database - Database initialized
-2026-03-03 14:21:39,602 - INFO - backend.database - Database initialized
-2026-03-03 14:22:49,664 - INFO - backend.backtesting - Backtest run_id=5 complete: 13 months simulated
-2026-03-03 14:22:49,796 - INFO - backend.database - Database initialized
-2026-03-03 14:24:40,286 - INFO - backend.database - Database initialized
-2026-03-03 14:24:54,840 - INFO - backend.database - Database initialized
-2026-03-03 14:25:12,069 - INFO - backend.database - Database initialized
+2026-03-03 16:46:15,832 - INFO - backend.database - Database initialized
+2026-03-03 16:46:16,120 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-03 16:46:16,444 - INFO - backend.database - Database initialized
+2026-03-03 16:46:16,445 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 16:46:38,979 - INFO - backend.database - Database initialized
+2026-03-03 16:46:40,951 - INFO - backend.database - Database initialized
+2026-03-03 16:47:58,117 - WARNING - strategies.alpha_momentum - [alpha] 2021-01-01: nifty_rows=272 nifty_ret=15.2% beat_nifty=216 also_3m_pos=203 total_scored=393
+2026-03-03 16:47:59,552 - WARNING - strategies.alpha_momentum - [alpha] 2021-02-01: nifty_rows=292 nifty_ret=18.5% beat_nifty=208 also_3m_pos=192 total_scored=393
+2026-03-03 16:48:00,773 - WARNING - strategies.alpha_momentum - [alpha] 2021-03-01: nifty_rows=312 nifty_ret=26.4% beat_nifty=253 also_3m_pos=229 total_scored=394
+2026-03-03 16:48:01,981 - WARNING - strategies.alpha_momentum - [alpha] 2021-04-01: nifty_rows=333 nifty_ret=71.7% beat_nifty=259 also_3m_pos=220 total_scored=394
+2026-03-03 16:48:03,133 - WARNING - strategies.alpha_momentum - [alpha] 2021-05-01: nifty_rows=351 nifty_ret=56.0% beat_nifty=254 also_3m_pos=211 total_scored=396
+2026-03-03 16:48:04,403 - INFO - backend.backtesting - Backtest run_id=21 complete: 5 months simulated
+2026-03-03 16:48:04,554 - INFO - backend.database - Database initialized
+2026-03-03 16:51:10,137 - INFO - backend.database - Database initialized
+2026-03-03 16:51:10,618 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-03 16:51:11,264 - INFO - backend.database - Database initialized
+2026-03-03 16:51:11,264 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 16:51:32,405 - INFO - backend.database - Database initialized
+2026-03-03 16:51:41,532 - INFO - backend.database - Database initialized
+2026-03-03 16:52:48,316 - WARNING - backend.backtesting - No candidates for 2025-01-01, skipping
+2026-03-03 16:52:50,089 - WARNING - backend.backtesting - No candidates for 2025-02-01, skipping
+2026-03-03 16:52:51,526 - WARNING - backend.backtesting - No candidates for 2025-03-01, skipping
+2026-03-03 16:52:52,834 - WARNING - backend.backtesting - No candidates for 2025-04-01, skipping
+2026-03-03 16:53:09,281 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-03 16:53:09,287 - INFO - backend.backtesting - Backtest run_id=22 complete: 15 months simulated
+2026-03-03 16:53:09,602 - INFO - backend.database - Database initialized
+2026-03-03 16:53:58,887 - INFO - backend.database - Database initialized
+2026-03-03 16:54:26,084 - INFO - backend.database - Database initialized
+2026-03-03 16:54:36,598 - INFO - backend.database - Database initialized
+2026-03-03 16:55:53,799 - WARNING - backend.backtesting - No candidates for 2022-03-01, skipping
+2026-03-03 16:56:03,315 - WARNING - backend.backtesting - No candidates for 2022-05-01, skipping
+2026-03-03 16:56:05,178 - WARNING - backend.backtesting - No candidates for 2022-06-01, skipping
+2026-03-03 16:56:08,281 - WARNING - backend.backtesting - No candidates for 2022-07-01, skipping
+2026-03-03 16:56:23,416 - WARNING - backend.backtesting - No candidates for 2023-04-01, skipping
+2026-03-03 16:56:50,204 - WARNING - backend.backtesting - No candidates for 2025-01-01, skipping
+2026-03-03 16:56:51,882 - WARNING - backend.backtesting - No candidates for 2025-02-01, skipping
+2026-03-03 16:56:53,022 - WARNING - backend.backtesting - No candidates for 2025-03-01, skipping
+2026-03-03 16:56:53,924 - WARNING - backend.backtesting - No candidates for 2025-04-01, skipping
+2026-03-03 16:57:09,190 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-03 16:57:09,191 - INFO - backend.backtesting - Backtest run_id=23 complete: 63 months simulated
+2026-03-03 16:57:09,269 - INFO - backend.database - Database initialized
+2026-03-03 16:58:48,032 - INFO - backend.database - Database initialized
+2026-03-03 16:58:48,032 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 16:59:13,641 - INFO - backend.database - Database initialized
+2026-03-03 16:59:18,941 - INFO - backend.database - Database initialized
+2026-03-03 16:59:37,449 - INFO - backend.database - Database initialized
+2026-03-03 17:01:48,370 - WARNING - backend.backtesting - No candidates for 2022-03-01, skipping
+2026-03-03 17:01:54,967 - WARNING - backend.backtesting - No candidates for 2022-05-01, skipping
+2026-03-03 17:01:56,887 - WARNING - backend.backtesting - No candidates for 2022-06-01, skipping
+2026-03-03 17:01:58,522 - WARNING - backend.backtesting - No candidates for 2022-07-01, skipping
+2026-03-03 17:02:16,066 - WARNING - backend.backtesting - No candidates for 2023-04-01, skipping
+2026-03-03 17:02:54,489 - WARNING - backend.backtesting - No candidates for 2025-01-01, skipping
+2026-03-03 17:02:57,392 - WARNING - backend.backtesting - No candidates for 2025-02-01, skipping
+2026-03-03 17:02:59,310 - WARNING - backend.backtesting - No candidates for 2025-03-01, skipping
+2026-03-03 17:03:01,239 - WARNING - backend.backtesting - No candidates for 2025-04-01, skipping
+2026-03-03 17:03:23,193 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-03 17:03:23,195 - INFO - backend.backtesting - Backtest run_id=24 complete: 63 months simulated
+2026-03-03 17:03:23,305 - INFO - backend.database - Database initialized
+2026-03-03 17:30:56,394 - INFO - backend.database - Database initialized
+2026-03-03 17:30:57,150 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-03 17:31:08,770 - INFO - backend.database - Database initialized
+2026-03-03 17:33:07,787 - WARNING - backend.backtesting - No candidates for 2022-03-01, skipping
+2026-03-03 17:33:11,972 - WARNING - backend.backtesting - No candidates for 2022-05-01, skipping
+2026-03-03 17:33:13,691 - WARNING - backend.backtesting - No candidates for 2022-06-01, skipping
+2026-03-03 17:33:15,530 - WARNING - backend.backtesting - No candidates for 2022-07-01, skipping
+2026-03-03 17:33:34,993 - WARNING - backend.backtesting - No candidates for 2023-04-01, skipping
+2026-03-03 17:34:18,936 - WARNING - backend.backtesting - No candidates for 2025-01-01, skipping
+2026-03-03 17:34:21,256 - WARNING - backend.backtesting - No candidates for 2025-02-01, skipping
+2026-03-03 17:34:23,327 - WARNING - backend.backtesting - No candidates for 2025-03-01, skipping
+2026-03-03 17:34:25,117 - WARNING - backend.backtesting - No candidates for 2025-04-01, skipping
+2026-03-03 17:34:46,334 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-03 17:34:46,337 - INFO - backend.backtesting - Backtest run_id=25 complete: 63 months simulated
+2026-03-03 17:34:46,686 - INFO - backend.database - Database initialized
+2026-03-03 17:44:53,322 - INFO - backend.database - Database initialized
+2026-03-03 17:45:02,201 - INFO - backend.database - Database initialized
+2026-03-03 17:45:17,852 - INFO - backend.database - Database initialized
+2026-03-03 17:48:24,966 - INFO - backend.backtesting - Backtest run_id=26 complete: 63 months simulated
+2026-03-03 17:48:25,090 - INFO - backend.database - Database initialized
+2026-03-03 17:49:02,854 - INFO - backend.database - Database initialized
+2026-03-03 17:49:18,284 - INFO - backend.database - Database initialized
+2026-03-03 17:49:39,543 - INFO - backend.database - Database initialized
+2026-03-03 17:49:46,443 - INFO - backend.database - Database initialized
+2026-03-03 17:49:58,392 - INFO - backend.database - Database initialized
+2026-03-03 17:51:05,405 - WARNING - backend.backtesting - No candidates for 2022-03-01, skipping
+2026-03-03 17:51:07,315 - WARNING - backend.backtesting - No candidates for 2022-05-01, skipping
+2026-03-03 17:51:08,151 - WARNING - backend.backtesting - No candidates for 2022-06-01, skipping
+2026-03-03 17:51:09,038 - WARNING - backend.backtesting - No candidates for 2022-07-01, skipping
+2026-03-03 17:51:17,637 - WARNING - backend.backtesting - No candidates for 2023-04-01, skipping
+2026-03-03 17:51:48,378 - WARNING - backend.backtesting - No candidates for 2025-01-01, skipping
+2026-03-03 17:51:50,101 - WARNING - backend.backtesting - No candidates for 2025-02-01, skipping
+2026-03-03 17:51:51,609 - WARNING - backend.backtesting - No candidates for 2025-03-01, skipping
+2026-03-03 17:51:53,677 - WARNING - backend.backtesting - No candidates for 2025-04-01, skipping
+2026-03-03 17:52:10,745 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-03 17:52:10,746 - INFO - backend.backtesting - Backtest run_id=27 complete: 63 months simulated
+2026-03-03 17:52:10,958 - INFO - backend.database - Database initialized
+2026-03-03 17:53:00,556 - INFO - backend.database - Database initialized
+2026-03-03 17:53:27,014 - INFO - backend.database - Database initialized
+2026-03-03 17:53:35,612 - INFO - backend.database - Database initialized
+2026-03-03 17:53:51,464 - INFO - backend.database - Database initialized
+2026-03-03 17:54:10,779 - INFO - backend.database - Database initialized
+2026-03-03 17:54:22,708 - INFO - backend.database - Database initialized
+2026-03-03 17:54:41,529 - INFO - backend.database - Database initialized
+2026-03-03 17:55:06,251 - INFO - backend.database - Database initialized
+2026-03-03 17:55:15,885 - INFO - backend.database - Database initialized
+2026-03-03 17:55:16,346 - INFO - backend.database - Database initialized
+2026-03-03 17:55:34,192 - INFO - backend.database - Database initialized
+2026-03-03 17:55:45,911 - INFO - backend.database - Database initialized
+2026-03-03 17:56:11,847 - INFO - backend.database - Database initialized
+2026-03-03 17:56:14,326 - INFO - backend.database - Database initialized
+2026-03-03 17:57:29,844 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-03 17:57:29,847 - INFO - backend.backtesting - Backtest run_id=28 complete: 3 months simulated
+2026-03-03 17:57:30,121 - INFO - backend.database - Database initialized
+2026-03-03 17:58:06,923 - INFO - backend.database - Database initialized
+2026-03-03 17:58:30,809 - INFO - backend.database - Database initialized
+2026-03-03 17:58:34,109 - INFO - backend.database - Database initialized
+2026-03-03 17:58:46,333 - INFO - backend.database - Database initialized
+2026-03-03 17:59:39,218 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-03 17:59:39,223 - INFO - backend.backtesting - Backtest run_id=29 complete: 3 months simulated
+2026-03-03 17:59:39,354 - INFO - backend.database - Database initialized
+2026-03-03 18:01:07,927 - INFO - backend.database - Database initialized
+2026-03-03 18:01:12,530 - INFO - backend.database - Database initialized
+2026-03-03 18:01:26,064 - INFO - backend.database - Database initialized
+2026-03-03 18:01:41,256 - INFO - backend.database - Database initialized
+2026-03-03 18:01:50,612 - INFO - backend.database - Database initialized
+2026-03-03 18:01:54,679 - INFO - backend.database - Database initialized
+2026-03-03 18:02:05,641 - INFO - backend.database - Database initialized
+2026-03-03 18:02:49,596 - INFO - backend.backtesting - Backtest run_id=30 complete: 3 months simulated
+2026-03-03 18:02:49,717 - INFO - backend.database - Database initialized
+2026-03-03 18:03:50,505 - INFO - backend.database - Database initialized
+2026-03-03 18:03:54,840 - INFO - backend.database - Database initialized
+2026-03-03 18:04:01,753 - INFO - backend.database - Database initialized
+2026-03-03 18:04:48,138 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-03 18:04:48,141 - INFO - backend.backtesting - Backtest run_id=31 complete: 3 months simulated
+2026-03-03 18:04:48,334 - INFO - backend.database - Database initialized
+2026-03-03 18:15:19,226 - INFO - backend.database - Database initialized
+2026-03-03 18:15:19,301 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 18:16:51,783 - INFO - backend.database - Database initialized
+2026-03-03 18:16:51,783 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 18:18:52,944 - INFO - backend.database - Database initialized
+2026-03-03 18:18:52,944 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 18:19:44,258 - INFO - backend.database - Database initialized
+2026-03-03 18:19:50,712 - INFO - backend.database - Database initialized
+2026-03-03 18:20:05,959 - INFO - backend.database - Database initialized
+2026-03-03 18:20:05,959 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 18:20:39,651 - INFO - backend.database - Database initialized
+2026-03-03 18:22:01,785 - WARNING - backend.backtesting - No candidates for 2022-03-01, skipping
+2026-03-03 18:22:07,829 - WARNING - backend.backtesting - No candidates for 2022-05-01, skipping
+2026-03-03 18:22:09,934 - WARNING - backend.backtesting - No candidates for 2022-06-01, skipping
+2026-03-03 18:22:11,338 - WARNING - backend.backtesting - No candidates for 2022-07-01, skipping
+2026-03-03 18:22:27,058 - WARNING - backend.backtesting - No candidates for 2023-04-01, skipping
+2026-03-03 18:23:06,991 - WARNING - backend.backtesting - No candidates for 2025-01-01, skipping
+2026-03-03 18:23:08,813 - WARNING - backend.backtesting - No candidates for 2025-02-01, skipping
+2026-03-03 18:23:11,199 - WARNING - backend.backtesting - No candidates for 2025-03-01, skipping
+2026-03-03 18:23:13,072 - WARNING - backend.backtesting - No candidates for 2025-04-01, skipping
+2026-03-03 18:23:35,775 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-03 18:23:35,778 - INFO - backend.backtesting - Backtest run_id=32 complete: 63 months simulated
+2026-03-03 18:23:36,069 - INFO - backend.database - Database initialized
+2026-03-03 18:24:13,522 - INFO - backend.database - Database initialized
+2026-03-03 18:24:13,663 - INFO - backend.data_layer - Starting load_universe()
+2026-03-03 18:24:15,324 - INFO - backend.data_layer - Fetched 501 stocks from NSE
+2026-03-03 18:24:15,327 - INFO - backend.data_layer - NSE fetch succeeded, saving to CSV
+2026-03-03 18:24:15,327 - INFO - backend.data_layer - Saving 501 stocks to CSV
+2026-03-03 18:24:15,364 - INFO - backend.data_layer - Saved 501 stocks to CSV
+2026-03-03 18:24:15,423 - INFO - backend.data_layer - Saved 501 stocks to database
+2026-03-03 18:24:17,483 - INFO - backend.database - Database initialized
+2026-03-03 18:25:28,186 - INFO - backend.database - Database initialized
+2026-03-03 18:25:29,560 - INFO - backend.data_layer - Starting validation of 500 stocks...
+2026-03-03 18:25:29,560 - INFO - backend.data_layer - TEJASNET: 'Telecom - Equipment & Accessories' -> 'Telecom'
+2026-03-03 18:25:29,563 - INFO - backend.data_layer - HDFCBANK: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:29,563 - INFO - backend.data_layer - RELIANCE: 'Refineries & Marketing' -> 'Energy'
+2026-03-03 18:25:29,563 - INFO - backend.data_layer - LT: 'Civil Construction' -> 'Infrastructure'
+2026-03-03 18:25:29,563 - INFO - backend.data_layer - ICICIBANK: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:29,563 - INFO - backend.data_layer - BHARTIARTL: 'Telecom - Cellular & Fixed line services' -> 'Telecom'
+2026-03-03 18:25:29,564 - INFO - backend.data_layer - SBIN: 'Public Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:29,564 - INFO - backend.data_layer - ONGC: 'Oil Exploration & Production' -> 'Energy'
+2026-03-03 18:25:29,564 - INFO - backend.data_layer - ETERNAL: 'E-Retail/ E-Commerce' -> 'Technology'
+2026-03-03 18:25:29,564 - INFO - backend.data_layer - NETWEB: 'IT Enabled Services' -> 'Technology'
+2026-03-03 18:25:29,564 - INFO - backend.data_layer - INDIGO: 'Airline' -> 'Infrastructure'
+2026-03-03 18:25:29,564 - INFO - backend.data_layer - BEL: 'Aerospace & Defense' -> 'Industrials'
+2026-03-03 18:25:29,564 - INFO - backend.data_layer - MCX: 'Exchange and Data Platform' -> 'Financial Services'
+2026-03-03 18:25:29,565 - INFO - backend.data_layer - HAL: 'Aerospace & Defense' -> 'Industrials'
+2026-03-03 18:25:29,565 - INFO - backend.data_layer - INFY: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:29,565 - INFO - backend.data_layer - BSE: 'Exchange and Data Platform' -> 'Financial Services'
+2026-03-03 18:25:29,565 - INFO - backend.data_layer - HINDCOPPER: 'Copper' -> 'Metals & Materials'
+2026-03-03 18:25:29,565 - INFO - backend.data_layer - M&M: 'Passenger Cars & Utility Vehicles' -> 'Auto'
+2026-03-03 18:25:29,565 - INFO - backend.data_layer - VEDL: 'Diversified Metals' -> 'Metals & Materials'
+2026-03-03 18:25:29,565 - INFO - backend.data_layer - OIL: 'Oil Exploration & Production' -> 'Energy'
+2026-03-03 18:25:29,566 - INFO - backend.data_layer - TCS: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:29,566 - INFO - backend.data_layer - MARUTI: 'Passenger Cars & Utility Vehicles' -> 'Auto'
+2026-03-03 18:25:29,566 - INFO - backend.data_layer - BAJFINANCE: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:29,566 - INFO - backend.data_layer - KEI: 'Cables - Electricals' -> 'Industrials'
+2026-03-03 18:25:29,566 - INFO - backend.data_layer - SHRIRAMFIN: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:29,566 - INFO - backend.data_layer - AXISBANK: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:29,567 - INFO - backend.data_layer - ITC: 'Diversified FMCG' -> 'Consumer'
+2026-03-03 18:25:29,567 - INFO - backend.data_layer - SUNPHARMA: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:29,567 - INFO - backend.data_layer - HINDZINC: 'Zinc' -> 'Metals & Materials'
+2026-03-03 18:25:29,567 - INFO - backend.data_layer - REDINGTON: 'Trading & Distributors' -> 'Industrials'
+2026-03-03 18:25:29,567 - INFO - backend.data_layer - TATASTEEL: 'Iron & Steel' -> 'Metals & Materials'
+2026-03-03 18:25:29,567 - INFO - backend.data_layer - KOTAKBANK: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:29,567 - INFO - backend.data_layer - ADANIPORTS: 'Port & Port services' -> 'Infrastructure'
+2026-03-03 18:25:29,568 - INFO - backend.data_layer - DATAPATTNS: 'Aerospace & Defense' -> 'Industrials'
+2026-03-03 18:25:29,568 - INFO - backend.data_layer - ASIANPAINT: 'Paints' -> 'Chemicals'
+2026-03-03 18:25:29,568 - INFO - backend.data_layer - IOC: 'Refineries & Marketing' -> 'Energy'
+2026-03-03 18:25:29,568 - INFO - backend.data_layer - POLYCAB: 'Cables - Electricals' -> 'Industrials'
+2026-03-03 18:25:29,568 - INFO - backend.data_layer - TIINDIA: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:29,568 - INFO - backend.data_layer - BPCL: 'Refineries & Marketing' -> 'Energy'
+2026-03-03 18:25:29,568 - INFO - backend.data_layer - NTPC: 'Power Generation' -> 'Energy'
+2026-03-03 18:25:29,569 - INFO - backend.data_layer - PAYTM: 'Financial Technology (Fintech)' -> 'Technology'
+2026-03-03 18:25:29,569 - INFO - backend.data_layer - HINDUNILVR: 'Diversified FMCG' -> 'Consumer'
+2026-03-03 18:25:29,569 - INFO - backend.data_layer - SOLARINDS: 'Explosives' -> 'Chemicals'
+2026-03-03 18:25:29,569 - INFO - backend.data_layer - HINDPETRO: 'Refineries & Marketing' -> 'Energy'
+2026-03-03 18:25:29,569 - INFO - backend.data_layer - HINDALCO: 'Aluminium' -> 'Metals & Materials'
+2026-03-03 18:25:29,569 - INFO - backend.data_layer - IDEA: 'Telecom - Cellular & Fixed line services' -> 'Telecom'
+2026-03-03 18:25:29,569 - INFO - backend.data_layer - DIXON: 'Consumer Electronics' -> 'Consumer'
+2026-03-03 18:25:29,570 - INFO - backend.data_layer - SUZLON: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:29,570 - INFO - backend.data_layer - POWERGRID: 'Power - Transmission' -> 'Energy'
+2026-03-03 18:25:29,570 - INFO - backend.data_layer - JIOFIN: 'Investment Company' -> 'Financial Services'
+2026-03-03 18:25:29,570 - INFO - backend.data_layer - ADANIENT: 'Trading - Minerals' -> 'Industrials'
+2026-03-03 18:25:29,570 - INFO - backend.data_layer - BDL: 'Aerospace & Defense' -> 'Industrials'
+2026-03-03 18:25:29,570 - INFO - backend.data_layer - KAYNES: 'Industrial Products' -> 'Industrials'
+2026-03-03 18:25:29,570 - INFO - backend.data_layer - UNIONBANK: 'Public Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:29,571 - INFO - backend.data_layer - Removed TMPV: only 94 days of data (need 150+)
+2026-03-03 18:25:29,571 - INFO - backend.data_layer - MUTHOOTFIN: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:29,571 - INFO - backend.data_layer - IDFCFIRSTB: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:29,571 - INFO - backend.data_layer - CANBK: 'Public Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:29,571 - INFO - backend.data_layer - APOLLOHOSP: 'Hospital' -> 'Healthcare'
+2026-03-03 18:25:29,572 - INFO - backend.data_layer - GODREJPROP: 'Residential Commercial Projects' -> 'Infrastructure'
+2026-03-03 18:25:29,572 - INFO - backend.data_layer - GVT&D: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:29,572 - INFO - backend.data_layer - CDSL: 'Depositories Clearing Houses and Other Intermediaries' -> 'Financial Services'
+2026-03-03 18:25:29,572 - INFO - backend.data_layer - WAAREEENER: 'Other Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:29,572 - INFO - backend.data_layer - EICHERMOT: '2/3 Wheelers' -> 'Auto'
+2026-03-03 18:25:29,572 - INFO - backend.data_layer - TVSMOTOR: '2/3 Wheelers' -> 'Auto'
+2026-03-03 18:25:29,572 - INFO - backend.data_layer - MAXHEALTH: 'Hospital' -> 'Healthcare'
+2026-03-03 18:25:29,573 - INFO - backend.data_layer - ASHOKLEY: 'Commercial Vehicles' -> 'Auto'
+2026-03-03 18:25:29,573 - INFO - backend.data_layer - ADANIPOWER: 'Integrated Power Utilities' -> 'Energy'
+2026-03-03 18:25:29,573 - INFO - backend.data_layer - SAIL: 'Iron & Steel' -> 'Metals & Materials'
+2026-03-03 18:25:29,573 - INFO - backend.data_layer - SWIGGY: 'E-Retail/ E-Commerce' -> 'Technology'
+2026-03-03 18:25:29,573 - INFO - backend.data_layer - BHEL: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:29,573 - INFO - backend.data_layer - TITAN: 'Gems Jewellery And Watches' -> 'Consumer'
+2026-03-03 18:25:29,574 - INFO - backend.data_layer - MAZDOCK: 'Ship Building & Allied Services' -> 'Infrastructure'
+2026-03-03 18:25:29,574 - INFO - backend.data_layer - BAJAJ-AUTO: '2/3 Wheelers' -> 'Auto'
+2026-03-03 18:25:29,574 - INFO - backend.data_layer - COALINDIA: 'Coal' -> 'Energy'
+2026-03-03 18:25:29,574 - INFO - backend.data_layer - MOTHERSON: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:29,574 - INFO - backend.data_layer - ADANIGREEN: 'Power Generation' -> 'Energy'
+2026-03-03 18:25:29,574 - INFO - backend.data_layer - BAJAJFINSV: 'Holding Company' -> 'Financial Services'
+2026-03-03 18:25:29,574 - INFO - backend.data_layer - GRSE: 'Aerospace & Defense' -> 'Industrials'
+2026-03-03 18:25:29,575 - INFO - backend.data_layer - IDBI: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:29,575 - INFO - backend.data_layer - NATIONALUM: 'Aluminium' -> 'Metals & Materials'
+2026-03-03 18:25:29,575 - INFO - backend.data_layer - BANKBARODA: 'Public Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:29,575 - INFO - backend.data_layer - TRENT: 'Speciality Retail' -> 'Consumer'
+2026-03-03 18:25:29,575 - INFO - backend.data_layer - POWERINDIA: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:29,575 - INFO - backend.data_layer - PERSISTENT: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:29,576 - INFO - backend.data_layer - ULTRACEMCO: 'Cement & Cement Products' -> 'Metals & Materials'
+2026-03-03 18:25:29,576 - INFO - backend.data_layer - PNB: 'Public Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:29,576 - INFO - backend.data_layer - RVNL: 'Civil Construction' -> 'Infrastructure'
+2026-03-03 18:25:29,576 - INFO - backend.data_layer - COFORGE: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:29,576 - INFO - backend.data_layer - HCLTECH: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:29,576 - INFO - backend.data_layer - GAIL: 'Gas Transmission/Marketing' -> 'Energy'
+2026-03-03 18:25:29,576 - INFO - backend.data_layer - YESBANK: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:29,577 - INFO - backend.data_layer - MAHABANK: 'Public Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:29,577 - INFO - backend.data_layer - BHARATFORG: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:29,577 - INFO - backend.data_layer - IRFC: 'Financial Institution' -> 'Financial Services'
+2026-03-03 18:25:29,577 - INFO - backend.data_layer - POLICYBZR: 'Financial Technology (Fintech)' -> 'Technology'
+2026-03-03 18:25:29,577 - INFO - backend.data_layer - NAUKRI: 'Internet & Catalogue Retail' -> 'Technology'
+2026-03-03 18:25:29,577 - INFO - backend.data_layer - PFC: 'Financial Institution' -> 'Financial Services'
+2026-03-03 18:25:29,577 - INFO - backend.data_layer - CIPLA: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:29,578 - INFO - backend.data_layer - DLF: 'Residential Commercial Projects' -> 'Infrastructure'
+2026-03-03 18:25:29,578 - INFO - backend.data_layer - GRASIM: 'Cement & Cement Products' -> 'Metals & Materials'
+2026-03-03 18:25:29,578 - INFO - backend.data_layer - FINCABLES: 'Cables - Electricals' -> 'Industrials'
+2026-03-03 18:25:29,578 - INFO - backend.data_layer - HEROMOTOCO: '2/3 Wheelers' -> 'Auto'
+2026-03-03 18:25:29,578 - INFO - backend.data_layer - CUMMINSIND: 'Compressors Pumps & Diesel Engines' -> 'Industrials'
+2026-03-03 18:25:29,578 - INFO - backend.data_layer - AUBANK: 'Other Bank' -> 'Financial Services'
+2026-03-03 18:25:29,579 - INFO - backend.data_layer - LAURUSLABS: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:29,579 - INFO - backend.data_layer - VMM: 'Diversified Retail' -> 'Consumer'
+2026-03-03 18:25:29,579 - INFO - backend.data_layer - ABCAPITAL: 'Investment Company' -> 'Financial Services'
+2026-03-03 18:25:29,579 - INFO - backend.data_layer - VBL: 'Other Beverages' -> 'Consumer'
+2026-03-03 18:25:29,579 - INFO - backend.data_layer - LTF: 'Investment Company' -> 'Financial Services'
+2026-03-03 18:25:29,579 - INFO - backend.data_layer - FORCEMOT: 'Passenger Cars & Utility Vehicles' -> 'Auto'
+2026-03-03 18:25:29,579 - INFO - backend.data_layer - HDFCAMC: 'Asset Management Company' -> 'Financial Services'
+2026-03-03 18:25:29,579 - INFO - backend.data_layer - VOLTAS: 'Household Appliances' -> 'Consumer'
+2026-03-03 18:25:29,580 - INFO - backend.data_layer - TECHM: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:29,580 - INFO - backend.data_layer - TARIL: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:29,580 - INFO - backend.data_layer - ENRIN: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:29,580 - INFO - backend.data_layer - WIPRO: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:29,580 - INFO - backend.data_layer - TATAPOWER: 'Integrated Power Utilities' -> 'Energy'
+2026-03-03 18:25:29,580 - INFO - backend.data_layer - SUPREMEIND: 'Plastic Products - Industrial' -> 'Metals & Materials'
+2026-03-03 18:25:29,581 - INFO - backend.data_layer - SBILIFE: 'Life Insurance' -> 'Financial Services'
+2026-03-03 18:25:29,581 - INFO - backend.data_layer - JSWSTEEL: 'Iron & Steel' -> 'Metals & Materials'
+2026-03-03 18:25:30,259 - INFO - backend.data_layer - RECLTD: 'Financial Institution' -> 'Financial Services'
+2026-03-03 18:25:30,262 - INFO - backend.data_layer - LODHA: 'Residential Commercial Projects' -> 'Infrastructure'
+2026-03-03 18:25:30,262 - INFO - backend.data_layer - MANAPPURAM: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:30,262 - INFO - backend.data_layer - SIEMENS: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:30,262 - INFO - backend.data_layer - JINDALSTEL: 'Iron & Steel' -> 'Metals & Materials'
+2026-03-03 18:25:30,262 - INFO - backend.data_layer - 360ONE: 'Stockbroking & Allied' -> 'Financial Services'
+2026-03-03 18:25:30,263 - INFO - backend.data_layer - HDFCLIFE: 'Life Insurance' -> 'Financial Services'
+2026-03-03 18:25:30,263 - INFO - backend.data_layer - BANKINDIA: 'Public Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:30,263 - INFO - backend.data_layer - KALYANKJIL: 'Gems Jewellery And Watches' -> 'Consumer'
+2026-03-03 18:25:30,263 - INFO - backend.data_layer - DIVISLAB: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,263 - INFO - backend.data_layer - NHPC: 'Power Generation' -> 'Energy'
+2026-03-03 18:25:30,264 - INFO - backend.data_layer - APARINDS: 'Other Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:30,264 - INFO - backend.data_layer - NMDC: 'Industrial Minerals' -> 'Metals & Materials'
+2026-03-03 18:25:30,264 - INFO - backend.data_layer - FEDERALBNK: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:30,264 - INFO - backend.data_layer - CGPOWER: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:30,264 - INFO - backend.data_layer - CAMS: 'Depositories Clearing Houses and Other Intermediaries' -> 'Financial Services'
+2026-03-03 18:25:30,264 - INFO - backend.data_layer - COCHINSHIP: 'Ship Building & Allied Services' -> 'Infrastructure'
+2026-03-03 18:25:30,265 - INFO - backend.data_layer - CHOLAFIN: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:30,265 - INFO - backend.data_layer - RBLBANK: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:30,265 - INFO - backend.data_layer - ABB: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:30,265 - INFO - backend.data_layer - IRCTC: 'Tour Travel Related Services' -> 'Consumer'
+2026-03-03 18:25:30,265 - INFO - backend.data_layer - ANGELONE: 'Stockbroking & Allied' -> 'Financial Services'
+2026-03-03 18:25:30,265 - INFO - backend.data_layer - J&KBANK: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:30,266 - INFO - backend.data_layer - TATACONSUM: 'Tea & Coffee' -> 'Consumer'
+2026-03-03 18:25:30,266 - INFO - backend.data_layer - OLAELEC: '2/3 Wheelers' -> 'Auto'
+2026-03-03 18:25:30,266 - INFO - backend.data_layer - UPL: 'Pesticides & Agrochemicals' -> 'Chemicals'
+2026-03-03 18:25:30,266 - INFO - backend.data_layer - BANDHANBNK: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:30,266 - INFO - backend.data_layer - INDUSINDBK: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:30,267 - INFO - backend.data_layer - NESTLEIND: 'Packaged Foods' -> 'Consumer'
+2026-03-03 18:25:30,267 - INFO - backend.data_layer - IREDA: 'Financial Institution' -> 'Financial Services'
+2026-03-03 18:25:30,267 - INFO - backend.data_layer - INDUSTOWER: 'Telecom - Infrastructure' -> 'Telecom'
+2026-03-03 18:25:30,267 - INFO - backend.data_layer - RPOWER: 'Power Generation' -> 'Energy'
+2026-03-03 18:25:30,267 - INFO - backend.data_layer - AMBER: 'Household Appliances' -> 'Consumer'
+2026-03-03 18:25:30,267 - INFO - backend.data_layer - PETRONET: 'LPG/CNG/PNG/LNG Supplier' -> 'Energy'
+2026-03-03 18:25:30,268 - INFO - backend.data_layer - DMART: 'Diversified Retail' -> 'Consumer'
+2026-03-03 18:25:30,268 - INFO - backend.data_layer - CHENNPETRO: 'Refineries & Marketing' -> 'Energy'
+2026-03-03 18:25:30,268 - INFO - backend.data_layer - INDIANB: 'Public Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:30,268 - INFO - backend.data_layer - GODREJCP: 'Personal Care' -> 'Consumer'
+2026-03-03 18:25:30,268 - INFO - backend.data_layer - UNOMINDA: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,268 - INFO - backend.data_layer - AMBUJACEM: 'Cement & Cement Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,269 - INFO - backend.data_layer - ZENTEC: 'Aerospace & Defense' -> 'Industrials'
+2026-03-03 18:25:30,269 - INFO - backend.data_layer - HOMEFIRST: 'Housing Finance Company' -> 'Financial Services'
+2026-03-03 18:25:30,269 - INFO - backend.data_layer - HFCL: 'Telecom - Infrastructure' -> 'Telecom'
+2026-03-03 18:25:30,269 - INFO - backend.data_layer - DRREDDY: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,270 - INFO - backend.data_layer - TATAELXSI: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:30,270 - INFO - backend.data_layer - ATHERENERG: '2/3 Wheelers' -> 'Auto'
+2026-03-03 18:25:30,270 - INFO - backend.data_layer - ASTRAL: 'Plastic Products - Industrial' -> 'Metals & Materials'
+2026-03-03 18:25:30,270 - INFO - backend.data_layer - LUPIN: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,270 - INFO - backend.data_layer - JKTYRE: 'Tyres & Rubber Products' -> 'Auto'
+2026-03-03 18:25:30,271 - INFO - backend.data_layer - ADANIENSOL: 'Power Distribution' -> 'Energy'
+2026-03-03 18:25:30,271 - INFO - backend.data_layer - TORNTPOWER: 'Integrated Power Utilities' -> 'Energy'
+2026-03-03 18:25:30,271 - INFO - backend.data_layer - JSL: 'Iron & Steel' -> 'Metals & Materials'
+2026-03-03 18:25:30,271 - INFO - backend.data_layer - GRAPHITE: 'Electrodes & Refractories' -> 'Metals & Materials'
+2026-03-03 18:25:30,271 - INFO - backend.data_layer - UNITDSPR: 'Breweries & Distilleries' -> 'Consumer'
+2026-03-03 18:25:30,272 - INFO - backend.data_layer - NEWGEN: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:30,272 - INFO - backend.data_layer - KPITTECH: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:30,272 - INFO - backend.data_layer - INDHOTEL: 'Hotels & Resorts' -> 'Consumer'
+2026-03-03 18:25:30,272 - INFO - backend.data_layer - MRPL: 'Refineries & Marketing' -> 'Energy'
+2026-03-03 18:25:30,272 - INFO - backend.data_layer - GODFRYPHLP: 'Cigarettes & Tobacco Products' -> 'Consumer'
+2026-03-03 18:25:30,272 - INFO - backend.data_layer - SAMMAANCAP: 'Housing Finance Company' -> 'Financial Services'
+2026-03-03 18:25:30,273 - INFO - backend.data_layer - MANKIND: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,273 - INFO - backend.data_layer - JSWENERGY: 'Power Generation' -> 'Energy'
+2026-03-03 18:25:30,273 - INFO - backend.data_layer - PRESTIGE: 'Residential Commercial Projects' -> 'Infrastructure'
+2026-03-03 18:25:30,273 - INFO - backend.data_layer - NBCC: 'Civil Construction' -> 'Infrastructure'
+2026-03-03 18:25:30,273 - INFO - backend.data_layer - SAGILITY: 'IT Enabled Services' -> 'Technology'
+2026-03-03 18:25:30,273 - INFO - backend.data_layer - SYRMA: 'Industrial Products' -> 'Industrials'
+2026-03-03 18:25:30,274 - INFO - backend.data_layer - HAVELLS: 'Consumer Electronics' -> 'Consumer'
+2026-03-03 18:25:30,274 - INFO - backend.data_layer - GMRAIRPORT: 'Airport & Airport services' -> 'Infrastructure'
+2026-03-03 18:25:30,274 - INFO - backend.data_layer - PGEL: 'Consumer Electronics' -> 'Consumer'
+2026-03-03 18:25:30,274 - INFO - backend.data_layer - ENGINERSIN: 'Civil Construction' -> 'Infrastructure'
+2026-03-03 18:25:30,274 - INFO - backend.data_layer - APLAPOLLO: 'Iron & Steel Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,274 - INFO - backend.data_layer - LICI: 'Life Insurance' -> 'Financial Services'
+2026-03-03 18:25:30,275 - INFO - backend.data_layer - BRITANNIA: 'Packaged Foods' -> 'Consumer'
+2026-03-03 18:25:30,275 - INFO - backend.data_layer - GMDCLTD: 'Industrial Minerals' -> 'Metals & Materials'
+2026-03-03 18:25:30,275 - INFO - backend.data_layer - ANANTRAJ: 'Residential Commercial Projects' -> 'Infrastructure'
+2026-03-03 18:25:30,275 - INFO - backend.data_layer - FORTIS: 'Hospital' -> 'Healthcare'
+2026-03-03 18:25:30,275 - INFO - backend.data_layer - HBLENGINE: 'Other Industrial Products' -> 'Industrials'
+2026-03-03 18:25:30,276 - INFO - backend.data_layer - INOXWIND: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:30,276 - INFO - backend.data_layer - AUROPHARMA: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,290 - INFO - backend.data_layer - DABUR: 'Personal Care' -> 'Consumer'
+2026-03-03 18:25:30,290 - INFO - backend.data_layer - SCI: 'Shipping' -> 'Infrastructure'
+2026-03-03 18:25:30,290 - INFO - backend.data_layer - NAVINFLUOR: 'Specialty Chemicals' -> 'Chemicals'
+2026-03-03 18:25:30,290 - INFO - backend.data_layer - IFCI: 'Financial Institution' -> 'Financial Services'
+2026-03-03 18:25:30,290 - INFO - backend.data_layer - NATCOPHARM: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,291 - INFO - backend.data_layer - PIDILITIND: 'Specialty Chemicals' -> 'Chemicals'
+2026-03-03 18:25:30,291 - INFO - backend.data_layer - TORNTPHARM: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,291 - INFO - backend.data_layer - CROMPTON: 'Household Appliances' -> 'Consumer'
+2026-03-03 18:25:30,291 - INFO - backend.data_layer - SAILIFE: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,291 - INFO - backend.data_layer - PIIND: 'Pesticides & Agrochemicals' -> 'Chemicals'
+2026-03-03 18:25:30,291 - INFO - backend.data_layer - BIOCON: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,292 - INFO - backend.data_layer - MRF: 'Tyres & Rubber Products' -> 'Auto'
+2026-03-03 18:25:30,292 - INFO - backend.data_layer - LICHSGFIN: 'Housing Finance Company' -> 'Financial Services'
+2026-03-03 18:25:30,292 - INFO - backend.data_layer - KARURVYSYA: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:30,292 - INFO - backend.data_layer - PATANJALI: 'Edible Oil' -> 'Consumer'
+2026-03-03 18:25:30,292 - INFO - backend.data_layer - NYKAA: 'E-Retail/ E-Commerce' -> 'Technology'
+2026-03-03 18:25:30,348 - INFO - backend.data_layer - HYUNDAI: 'Passenger Cars & Utility Vehicles' -> 'Auto'
+2026-03-03 18:25:30,348 - INFO - backend.data_layer - SBICARD: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:30,349 - INFO - backend.data_layer - HSCL: 'Carbon Black' -> 'Metals & Materials'
+2026-03-03 18:25:30,351 - INFO - backend.data_layer - ANANDRATHI: 'Financial Products Distributor' -> 'Financial Services'
+2026-03-03 18:25:30,351 - INFO - backend.data_layer - PREMIERENE: 'Other Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:30,352 - INFO - backend.data_layer - IEX: 'Exchange and Data Platform' -> 'Financial Services'
+2026-03-03 18:25:30,352 - INFO - backend.data_layer - SONACOMS: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,352 - INFO - backend.data_layer - HUDCO: 'Financial Institution' -> 'Financial Services'
+2026-03-03 18:25:30,352 - INFO - backend.data_layer - CONCOR: 'Logistics Solution Provider' -> 'Infrastructure'
+2026-03-03 18:25:30,352 - INFO - backend.data_layer - MPHASIS: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:30,352 - INFO - backend.data_layer - BAJAJHFL: 'Housing Finance Company' -> 'Financial Services'
+2026-03-03 18:25:30,353 - INFO - backend.data_layer - JUBLFOOD: 'Restaurants' -> 'Consumer'
+2026-03-03 18:25:30,353 - INFO - backend.data_layer - DALBHARAT: 'Cement & Cement Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,353 - INFO - backend.data_layer - Removed LTM: only 9 days of data (need 150+)
+2026-03-03 18:25:30,353 - INFO - backend.data_layer - DELHIVERY: 'Logistics Solution Provider' -> 'Infrastructure'
+2026-03-03 18:25:30,353 - INFO - backend.data_layer - MFSL: 'Life Insurance' -> 'Financial Services'
+2026-03-03 18:25:30,354 - INFO - backend.data_layer - OFSS: 'Software Products' -> 'Technology'
+2026-03-03 18:25:30,354 - INFO - backend.data_layer - BOSCHLTD: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,354 - INFO - backend.data_layer - SHREECEM: 'Cement & Cement Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,354 - INFO - backend.data_layer - KFINTECH: 'Depositories Clearing Houses and Other Intermediaries' -> 'Financial Services'
+2026-03-03 18:25:30,354 - INFO - backend.data_layer - RADICO: 'Breweries & Distilleries' -> 'Consumer'
+2026-03-03 18:25:30,355 - INFO - backend.data_layer - IIFL: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:30,355 - INFO - backend.data_layer - OLECTRA: 'Passenger Cars & Utility Vehicles' -> 'Auto'
+2026-03-03 18:25:30,355 - INFO - backend.data_layer - LALPATHLAB: 'Healthcare Service Provider' -> 'Healthcare'
+2026-03-03 18:25:30,356 - INFO - backend.data_layer - GPIL: 'Iron & Steel Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,356 - INFO - backend.data_layer - ICICIGI: 'General Insurance' -> 'Financial Services'
+2026-03-03 18:25:30,356 - INFO - backend.data_layer - PHOENIXLTD: 'Residential Commercial Projects' -> 'Infrastructure'
+2026-03-03 18:25:30,356 - INFO - backend.data_layer - ABLBL: 'Speciality Retail' -> 'Consumer'
+2026-03-03 18:25:30,356 - INFO - backend.data_layer - HEG: 'Electrodes & Refractories' -> 'Metals & Materials'
+2026-03-03 18:25:30,356 - INFO - backend.data_layer - HEXT: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:30,356 - INFO - backend.data_layer - GESHIP: 'Shipping' -> 'Infrastructure'
+2026-03-03 18:25:30,357 - INFO - backend.data_layer - PAGEIND: 'Garments & Apparels' -> 'Consumer'
+2026-03-03 18:25:30,357 - INFO - backend.data_layer - GLENMARK: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,357 - INFO - backend.data_layer - OBEROIRLTY: 'Residential Commercial Projects' -> 'Infrastructure'
+2026-03-03 18:25:30,357 - INFO - backend.data_layer - CENTRALBK: 'Public Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:30,357 - INFO - backend.data_layer - POLYMED: 'Medical Equipment & Supplies' -> 'Healthcare'
+2026-03-03 18:25:30,357 - INFO - backend.data_layer - PNBHOUSING: 'Housing Finance Company' -> 'Financial Services'
+2026-03-03 18:25:30,358 - INFO - backend.data_layer - APOLLOTYRE: 'Tyres & Rubber Products' -> 'Auto'
+2026-03-03 18:25:30,358 - INFO - backend.data_layer - FSL: 'Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)' -> 'Technology'
+2026-03-03 18:25:30,358 - INFO - backend.data_layer - JPPOWER: 'Power Generation' -> 'Energy'
+2026-03-03 18:25:30,358 - INFO - backend.data_layer - TATATECH: 'IT Enabled Services' -> 'Technology'
+2026-03-03 18:25:30,358 - INFO - backend.data_layer - MARICO: 'Edible Oil' -> 'Consumer'
+2026-03-03 18:25:30,359 - INFO - backend.data_layer - NUVAMA: 'Stockbroking & Allied' -> 'Financial Services'
+2026-03-03 18:25:30,359 - INFO - backend.data_layer - COROMANDEL: 'Fertilizers' -> 'Chemicals'
+2026-03-03 18:25:30,359 - INFO - backend.data_layer - SYNGENE: 'Healthcare Research Analytics & Technology' -> 'Healthcare'
+2026-03-03 18:25:30,359 - INFO - backend.data_layer - ZEEL: 'TV Broadcasting & Software Production' -> 'Consumer'
+2026-03-03 18:25:30,359 - INFO - backend.data_layer - SCHAEFFLER: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,366 - INFO - backend.data_layer - ZENSARTECH: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:30,366 - INFO - backend.data_layer - SARDAEN: 'Iron & Steel' -> 'Metals & Materials'
+2026-03-03 18:25:30,367 - INFO - backend.data_layer - RAILTEL: 'Other Telecom Services' -> 'Telecom'
+2026-03-03 18:25:30,367 - INFO - backend.data_layer - PTCIL: 'Other Industrial Products' -> 'Industrials'
+2026-03-03 18:25:30,367 - INFO - backend.data_layer - KPIL: 'Civil Construction' -> 'Infrastructure'
+2026-03-03 18:25:30,367 - INFO - backend.data_layer - LLOYDSME: 'Industrial Minerals' -> 'Metals & Materials'
+2026-03-03 18:25:30,367 - INFO - backend.data_layer - SRF: 'Specialty Chemicals' -> 'Chemicals'
+2026-03-03 18:25:30,367 - INFO - backend.data_layer - NAM-INDIA: 'Asset Management Company' -> 'Financial Services'
+2026-03-03 18:25:30,368 - INFO - backend.data_layer - JBCHEPHARM: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,368 - INFO - backend.data_layer - EXIDEIND: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,368 - INFO - backend.data_layer - IRCON: 'Civil Construction' -> 'Infrastructure'
+2026-03-03 18:25:30,368 - INFO - backend.data_layer - RRKABEL: 'Cables - Electricals' -> 'Industrials'
+2026-03-03 18:25:30,368 - INFO - backend.data_layer - CEATLTD: 'Tyres & Rubber Products' -> 'Auto'
+2026-03-03 18:25:30,368 - INFO - backend.data_layer - POONAWALLA: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:30,369 - INFO - backend.data_layer - ECLERX: 'Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)' -> 'Technology'
+2026-03-03 18:25:30,369 - INFO - backend.data_layer - BLUESTARCO: 'Household Appliances' -> 'Consumer'
+2026-03-03 18:25:30,369 - INFO - backend.data_layer - CRAFTSMAN: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,369 - INFO - backend.data_layer - AWL: 'Edible Oil' -> 'Consumer'
+2026-03-03 18:25:30,369 - INFO - backend.data_layer - NEULANDLAB: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,369 - INFO - backend.data_layer - LTFOODS: 'Other Agricultural Products' -> 'Industrials'
+2026-03-03 18:25:30,370 - INFO - backend.data_layer - PRAJIND: 'Industrial Products' -> 'Industrials'
+2026-03-03 18:25:30,370 - INFO - backend.data_layer - COLPAL: 'Personal Care' -> 'Consumer'
+2026-03-03 18:25:30,370 - INFO - backend.data_layer - BSOFT: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:30,370 - INFO - backend.data_layer - KIRLOSENG: 'Compressors Pumps & Diesel Engines' -> 'Industrials'
+2026-03-03 18:25:30,370 - INFO - backend.data_layer - CUB: 'Private Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:30,370 - INFO - backend.data_layer - ASTERDM: 'Hospital' -> 'Healthcare'
+2026-03-03 18:25:30,370 - INFO - backend.data_layer - KEC: 'Civil Construction' -> 'Infrastructure'
+2026-03-03 18:25:30,371 - INFO - backend.data_layer - NCC: 'Civil Construction' -> 'Infrastructure'
+2026-03-03 18:25:30,371 - INFO - backend.data_layer - MOTILALOFS: 'Stockbroking & Allied' -> 'Financial Services'
+2026-03-03 18:25:30,371 - INFO - backend.data_layer - ZYDUSLIFE: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,371 - INFO - backend.data_layer - SUNDARMFIN: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:30,371 - INFO - backend.data_layer - KAJARIACER: 'Ceramics' -> 'Metals & Materials'
+2026-03-03 18:25:30,371 - INFO - backend.data_layer - WOCKPHARMA: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,372 - INFO - backend.data_layer - LEMONTREE: 'Hotels & Resorts' -> 'Consumer'
+2026-03-03 18:25:30,372 - INFO - backend.data_layer - AARTIIND: 'Specialty Chemicals' -> 'Chemicals'
+2026-03-03 18:25:30,372 - INFO - backend.data_layer - CHALET: 'Hotels & Resorts' -> 'Consumer'
+2026-03-03 18:25:30,372 - INFO - backend.data_layer - M&MFIN: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:30,372 - INFO - backend.data_layer - AFFLE: 'IT Enabled Services' -> 'Technology'
+2026-03-03 18:25:30,400 - INFO - backend.data_layer - SWANCORP: 'Petrochemicals' -> 'Chemicals'
+2026-03-03 18:25:30,400 - INFO - backend.data_layer - TITAGARH: 'Railway Wagons' -> 'Infrastructure'
+2026-03-03 18:25:30,400 - INFO - backend.data_layer - CREDITACC: 'Microfinance Institutions' -> 'Financial Services'
+2026-03-03 18:25:30,400 - INFO - backend.data_layer - BEML: 'Construction Vehicles' -> 'Auto'
+2026-03-03 18:25:30,400 - INFO - backend.data_layer - TATAINVEST: 'Investment Company' -> 'Financial Services'
+2026-03-03 18:25:30,401 - INFO - backend.data_layer - ITCHOTELS: 'Hotels & Resorts' -> 'Consumer'
+2026-03-03 18:25:30,401 - INFO - backend.data_layer - IRB: 'Civil Construction' -> 'Infrastructure'
+2026-03-03 18:25:30,401 - INFO - backend.data_layer - CHAMBLFERT: 'Fertilizers' -> 'Chemicals'
+2026-03-03 18:25:30,401 - INFO - backend.data_layer - PCBL: 'Carbon Black' -> 'Metals & Materials'
+2026-03-03 18:25:30,401 - INFO - backend.data_layer - NTPCGREEN: 'Power Generation' -> 'Energy'
+2026-03-03 18:25:30,401 - INFO - backend.data_layer - MGL: 'LPG/CNG/PNG/LNG Supplier' -> 'Energy'
+2026-03-03 18:25:30,401 - INFO - backend.data_layer - WELCORP: 'Iron & Steel Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,402 - INFO - backend.data_layer - CASTROLIND: 'Lubricants' -> 'Industrials'
+2026-03-03 18:25:30,402 - INFO - backend.data_layer - JMFINANCIL: 'Holding Company' -> 'Financial Services'
+2026-03-03 18:25:30,402 - INFO - backend.data_layer - BAJAJHLDNG: 'Holding Company' -> 'Financial Services'
+2026-03-03 18:25:30,402 - INFO - backend.data_layer - JWL: 'Railway Wagons' -> 'Infrastructure'
+2026-03-03 18:25:30,402 - INFO - backend.data_layer - JINDALSAW: 'Iron & Steel Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,402 - INFO - backend.data_layer - ATGL: 'LPG/CNG/PNG/LNG Supplier' -> 'Energy'
+2026-03-03 18:25:30,402 - INFO - backend.data_layer - BRIGADE: 'Residential Commercial Projects' -> 'Infrastructure'
+2026-03-03 18:25:30,402 - INFO - backend.data_layer - LINDEINDIA: 'Industrial Gases' -> 'Industrials'
+2026-03-03 18:25:30,403 - INFO - backend.data_layer - WHIRLPOOL: 'Household Appliances' -> 'Consumer'
+2026-03-03 18:25:30,403 - INFO - backend.data_layer - ONESOURCE: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,403 - INFO - backend.data_layer - NH: 'Hospital' -> 'Healthcare'
+2026-03-03 18:25:30,403 - INFO - backend.data_layer - IOB: 'Public Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:30,403 - INFO - backend.data_layer - GRAVITA: 'Industrial Minerals' -> 'Metals & Materials'
+2026-03-03 18:25:30,403 - INFO - backend.data_layer - LTTS: 'IT Enabled Services' -> 'Technology'
+2026-03-03 18:25:30,403 - INFO - backend.data_layer - TATACHEM: 'Commodity Chemicals' -> 'Chemicals'
+2026-03-03 18:25:30,404 - INFO - backend.data_layer - BALKRISIND: 'Tyres & Rubber Products' -> 'Auto'
+2026-03-03 18:25:30,404 - INFO - backend.data_layer - ABSLAMC: 'Asset Management Company' -> 'Financial Services'
+2026-03-03 18:25:30,404 - INFO - backend.data_layer - ABBOTINDIA: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,404 - INFO - backend.data_layer - ACC: 'Cement & Cement Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,404 - INFO - backend.data_layer - SJVN: 'Power Generation' -> 'Energy'
+2026-03-03 18:25:30,404 - INFO - backend.data_layer - JSWINFRA: 'Port & Port services' -> 'Infrastructure'
+2026-03-03 18:25:30,404 - INFO - backend.data_layer - IGIL: 'Diversified Commercial Services' -> 'Industrials'
+2026-03-03 18:25:30,405 - INFO - backend.data_layer - ARE&M: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,405 - INFO - backend.data_layer - NLCINDIA: 'Power Generation' -> 'Energy'
+2026-03-03 18:25:30,405 - INFO - backend.data_layer - PPLPHARMA: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,405 - INFO - backend.data_layer - CESC: 'Integrated Power Utilities' -> 'Energy'
+2026-03-03 18:25:30,405 - INFO - backend.data_layer - TATACOMM: 'Telecom - Cellular & Fixed line services' -> 'Telecom'
+2026-03-03 18:25:30,405 - INFO - backend.data_layer - BLS: 'Tour Travel Related Services' -> 'Consumer'
+2026-03-03 18:25:30,405 - INFO - backend.data_layer - AAVAS: 'Housing Finance Company' -> 'Financial Services'
+2026-03-03 18:25:30,405 - INFO - backend.data_layer - ALKEM: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,406 - INFO - backend.data_layer - FIRSTCRY: 'E-Retail/ E-Commerce' -> 'Technology'
+2026-03-03 18:25:30,406 - INFO - backend.data_layer - MSUMI: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,406 - INFO - backend.data_layer - SIGNATURE: 'Residential Commercial Projects' -> 'Infrastructure'
+2026-03-03 18:25:30,406 - INFO - backend.data_layer - TECHNOE: 'Civil Construction' -> 'Infrastructure'
+2026-03-03 18:25:30,406 - INFO - backend.data_layer - CHOLAHLDNG: 'Investment Company' -> 'Financial Services'
+2026-03-03 18:25:30,406 - INFO - backend.data_layer - KSB: 'Compressors Pumps & Diesel Engines' -> 'Industrials'
+2026-03-03 18:25:30,406 - INFO - backend.data_layer - WELSPUNLIV: 'Other Textile Products' -> 'Industrials'
+2026-03-03 18:25:30,407 - INFO - backend.data_layer - JKCEMENT: 'Cement & Cement Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,407 - INFO - backend.data_layer - UCOBANK: 'Public Sector Bank' -> 'Financial Services'
+2026-03-03 18:25:30,407 - INFO - backend.data_layer - GLAXO: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,407 - INFO - backend.data_layer - VENTIVE: 'Hotels & Resorts' -> 'Consumer'
+2026-03-03 18:25:30,407 - INFO - backend.data_layer - GRANULES: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,407 - INFO - backend.data_layer - IGL: 'LPG/CNG/PNG/LNG Supplier' -> 'Energy'
+2026-03-03 18:25:30,407 - INFO - backend.data_layer - ELGIEQUIP: 'Compressors Pumps & Diesel Engines' -> 'Industrials'
+2026-03-03 18:25:30,407 - INFO - backend.data_layer - CONCORDBIO: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,408 - INFO - backend.data_layer - Removed JSWCEMENT: only 136 days of data (need 150+)
+2026-03-03 18:25:30,408 - INFO - backend.data_layer - TBOTEK: 'Tour Travel Related Services' -> 'Consumer'
+2026-03-03 18:25:30,408 - INFO - backend.data_layer - JYOTICNC: 'Industrial Products' -> 'Industrials'
+2026-03-03 18:25:30,408 - INFO - backend.data_layer - BERGEPAINT: 'Paints' -> 'Chemicals'
+2026-03-03 18:25:30,408 - INFO - backend.data_layer - FIVESTAR: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:30,408 - INFO - backend.data_layer - THERMAX: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:30,408 - INFO - backend.data_layer - PVRINOX: 'Film Production Distribution & Exhibition' -> 'Consumer'
+2026-03-03 18:25:30,409 - INFO - backend.data_layer - AJANTPHARM: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,409 - INFO - backend.data_layer - INTELLECT: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:30,409 - INFO - backend.data_layer - ESCORTS: 'Tractors' -> 'Auto'
+2026-03-03 18:25:30,409 - INFO - backend.data_layer - ABREL: 'Paper & Paper Products' -> 'Industrials'
+2026-03-03 18:25:30,409 - INFO - backend.data_layer - KIMS: 'Hospital' -> 'Healthcare'
+2026-03-03 18:25:30,409 - INFO - backend.data_layer - CHOICEIN: 'Holding Company' -> 'Financial Services'
+2026-03-03 18:25:30,409 - INFO - backend.data_layer - USHAMART: 'Iron & Steel Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,409 - INFO - backend.data_layer - ABFRL: 'Speciality Retail' -> 'Consumer'
+2026-03-03 18:25:30,410 - INFO - backend.data_layer - ICICIPRULI: 'Life Insurance' -> 'Financial Services'
+2026-03-03 18:25:30,410 - INFO - backend.data_layer - DEEPAKFERT: 'Commodity Chemicals' -> 'Chemicals'
+2026-03-03 18:25:30,410 - INFO - backend.data_layer - VTL: 'Other Textile Products' -> 'Industrials'
+2026-03-03 18:25:30,410 - INFO - backend.data_layer - ENDURANCE: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,411 - INFO - backend.data_layer - BASF: 'Specialty Chemicals' -> 'Chemicals'
+2026-03-03 18:25:30,411 - INFO - backend.data_layer - CCL: 'Tea & Coffee' -> 'Consumer'
+2026-03-03 18:25:30,411 - INFO - backend.data_layer - TRIDENT: 'Other Textile Products' -> 'Industrials'
+2026-03-03 18:25:30,411 - INFO - backend.data_layer - COHANCE: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,411 - INFO - backend.data_layer - IKS: 'IT Enabled Services' -> 'Technology'
+2026-03-03 18:25:30,411 - INFO - backend.data_layer - MANYAVAR: 'Speciality Retail' -> 'Consumer'
+2026-03-03 18:25:30,411 - INFO - backend.data_layer - LATENTVIEW: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:30,412 - INFO - backend.data_layer - DBREALTY: 'Hotels & Resorts' -> 'Consumer'
+2026-03-03 18:25:30,412 - INFO - backend.data_layer - HAPPSTMNDS: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:30,412 - INFO - backend.data_layer - EMAMILTD: 'Personal Care' -> 'Consumer'
+2026-03-03 18:25:30,412 - INFO - backend.data_layer - BLUEJET: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,412 - INFO - backend.data_layer - TIMKEN: 'Abrasives & Bearings' -> 'Industrials'
+2026-03-03 18:25:30,412 - INFO - backend.data_layer - NAVA: 'Power Generation' -> 'Energy'
+2026-03-03 18:25:30,412 - INFO - backend.data_layer - APTUS: 'Housing Finance Company' -> 'Financial Services'
+2026-03-03 18:25:30,413 - INFO - backend.data_layer - RKFORGE: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,413 - INFO - backend.data_layer - ERIS: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,413 - INFO - backend.data_layer - STARHEALTH: 'General Insurance' -> 'Financial Services'
+2026-03-03 18:25:30,413 - INFO - backend.data_layer - CLEAN: 'Specialty Chemicals' -> 'Chemicals'
+2026-03-03 18:25:30,413 - INFO - backend.data_layer - KPRMILL: 'Other Textile Products' -> 'Industrials'
+2026-03-03 18:25:30,413 - INFO - backend.data_layer - JBMA: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,413 - INFO - backend.data_layer - INDIAMART: 'Internet & Catalogue Retail' -> 'Technology'
+2026-03-03 18:25:30,414 - INFO - backend.data_layer - ACE: 'Construction Vehicles' -> 'Auto'
+2026-03-03 18:25:30,414 - INFO - backend.data_layer - NSLNISP: 'Iron & Steel' -> 'Metals & Materials'
+2026-03-03 18:25:30,414 - INFO - backend.data_layer - EMCURE: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,414 - INFO - backend.data_layer - 3MINDIA: 'Diversified' -> 'Industrials'
+2026-03-03 18:25:30,414 - INFO - backend.data_layer - AIAENG: 'Castings & Forgings' -> 'Industrials'
+2026-03-03 18:25:30,414 - INFO - backend.data_layer - SUNTV: 'TV Broadcasting & Software Production' -> 'Consumer'
+2026-03-03 18:25:30,414 - INFO - backend.data_layer - IPCALAB: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,414 - INFO - backend.data_layer - GODREJAGRO: 'Animal Feed' -> 'Industrials'
+2026-03-03 18:25:30,415 - INFO - backend.data_layer - ACMESOLAR: 'Power Generation' -> 'Energy'
+2026-03-03 18:25:30,415 - INFO - backend.data_layer - RITES: 'Civil Construction' -> 'Infrastructure'
+2026-03-03 18:25:30,415 - INFO - backend.data_layer - MINDACORP: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,415 - INFO - backend.data_layer - CYIENT: 'IT Enabled Services' -> 'Technology'
+2026-03-03 18:25:30,415 - INFO - backend.data_layer - HONASA: 'Personal Care' -> 'Consumer'
+2026-03-03 18:25:30,415 - INFO - backend.data_layer - ZFCVINDIA: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,415 - INFO - backend.data_layer - CRISIL: 'Other Financial Services' -> 'Financial Services'
+2026-03-03 18:25:30,416 - INFO - backend.data_layer - SONATSOFTW: 'Computers - Software & Consulting' -> 'Technology'
+2026-03-03 18:25:30,416 - INFO - backend.data_layer - AADHARHFC: 'Housing Finance Company' -> 'Financial Services'
+2026-03-03 18:25:30,416 - INFO - backend.data_layer - SBFC: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:30,416 - INFO - backend.data_layer - THELEELA: 'Hotels & Resorts' -> 'Consumer'
+2026-03-03 18:25:30,416 - INFO - backend.data_layer - CAPLIPOINT: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,417 - INFO - backend.data_layer - MMTC: 'Trading & Distributors' -> 'Industrials'
+2026-03-03 18:25:30,417 - INFO - backend.data_layer - AEGISLOG: 'Trading - Gas' -> 'Industrials'
+2026-03-03 18:25:30,417 - INFO - backend.data_layer - CANFINHOME: 'Housing Finance Company' -> 'Financial Services'
+2026-03-03 18:25:30,417 - INFO - backend.data_layer - MAHSEAMLES: 'Iron & Steel Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,417 - INFO - backend.data_layer - SOBHA: 'Residential Commercial Projects' -> 'Infrastructure'
+2026-03-03 18:25:30,417 - INFO - backend.data_layer - FLUOROCHEM: 'Specialty Chemicals' -> 'Chemicals'
+2026-03-03 18:25:30,417 - INFO - backend.data_layer - EIDPARRY: 'Other Food Products' -> 'Consumer'
+2026-03-03 18:25:30,418 - INFO - backend.data_layer - ELECON: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:30,418 - INFO - backend.data_layer - DEEPAKNTR: 'Specialty Chemicals' -> 'Chemicals'
+2026-03-03 18:25:30,418 - INFO - backend.data_layer - GILLETTE: 'Personal Care' -> 'Consumer'
+2026-03-03 18:25:30,418 - INFO - backend.data_layer - ASAHIINDIA: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,418 - INFO - backend.data_layer - TRIVENI: 'Sugar' -> 'Industrials'
+2026-03-03 18:25:30,418 - INFO - backend.data_layer - GICRE: 'General Insurance' -> 'Financial Services'
+2026-03-03 18:25:30,419 - INFO - backend.data_layer - RCF: 'Fertilizers' -> 'Chemicals'
+2026-03-03 18:25:30,419 - INFO - backend.data_layer - AIIL: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:30,419 - INFO - backend.data_layer - NIVABUPA: 'General Insurance' -> 'Financial Services'
+2026-03-03 18:25:30,419 - INFO - backend.data_layer - JUBLINGREA: 'Specialty Chemicals' -> 'Chemicals'
+2026-03-03 18:25:30,419 - INFO - backend.data_layer - RAMCOCEM: 'Cement & Cement Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,419 - INFO - backend.data_layer - BHARTIHEXA: 'Telecom - Cellular & Fixed line services' -> 'Telecom'
+2026-03-03 18:25:30,419 - INFO - backend.data_layer - AEGISVOPAK: 'Oil Storage & Transportation' -> 'Energy'
+2026-03-03 18:25:30,420 - INFO - backend.data_layer - DEVYANI: 'Restaurants' -> 'Consumer'
+2026-03-03 18:25:30,420 - INFO - backend.data_layer - INDGN: 'Healthcare Research Analytics & Technology' -> 'Healthcare'
+2026-03-03 18:25:30,420 - INFO - backend.data_layer - TRITURBINE: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:30,420 - INFO - backend.data_layer - SCHNEIDER: 'Heavy Electrical Equipment' -> 'Industrials'
+2026-03-03 18:25:30,420 - INFO - backend.data_layer - BALRAMCHIN: 'Sugar' -> 'Industrials'
+2026-03-03 18:25:30,420 - INFO - backend.data_layer - MEDANTA: 'Hospital' -> 'Healthcare'
+2026-03-03 18:25:30,420 - INFO - backend.data_layer - GLAND: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,421 - INFO - backend.data_layer - CGCL: 'Non Banking Financial Company (NBFC)' -> 'Financial Services'
+2026-03-03 18:25:30,421 - INFO - backend.data_layer - PGHH: 'Personal Care' -> 'Consumer'
+2026-03-03 18:25:30,421 - INFO - backend.data_layer - JYOTHYLAB: 'Household Products' -> 'Consumer'
+2026-03-03 18:25:30,421 - INFO - backend.data_layer - HONAUT: 'Industrial Products' -> 'Industrials'
+2026-03-03 18:25:30,421 - INFO - backend.data_layer - RELINFRA: 'Integrated Power Utilities' -> 'Energy'
+2026-03-03 18:25:30,421 - INFO - backend.data_layer - INDIACEM: 'Cement & Cement Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,421 - INFO - backend.data_layer - CAMPUS: 'Footwear' -> 'Consumer'
+2026-03-03 18:25:30,421 - INFO - backend.data_layer - CARBORUNIV: 'Abrasives & Bearings' -> 'Industrials'
+2026-03-03 18:25:30,422 - INFO - backend.data_layer - AFCONS: 'Civil Construction' -> 'Infrastructure'
+2026-03-03 18:25:30,422 - INFO - backend.data_layer - ATUL: 'Specialty Chemicals' -> 'Chemicals'
+2026-03-03 18:25:30,422 - INFO - backend.data_layer - GODREJIND: 'Diversified' -> 'Industrials'
+2026-03-03 18:25:30,422 - INFO - backend.data_layer - RAINBOW: 'Hospital' -> 'Healthcare'
+2026-03-03 18:25:30,422 - INFO - backend.data_layer - ITI: 'Telecom - Equipment & Accessories' -> 'Telecom'
+2026-03-03 18:25:30,422 - INFO - backend.data_layer - NIACL: 'General Insurance' -> 'Financial Services'
+2026-03-03 18:25:30,422 - INFO - backend.data_layer - FINPIPE: 'Plastic Products - Industrial' -> 'Metals & Materials'
+2026-03-03 18:25:30,422 - INFO - backend.data_layer - JUBLPHARMA: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,423 - INFO - backend.data_layer - BATAINDIA: 'Footwear' -> 'Consumer'
+2026-03-03 18:25:30,423 - INFO - backend.data_layer - TTML: 'Telecom - Cellular & Fixed line services' -> 'Telecom'
+2026-03-03 18:25:30,423 - INFO - backend.data_layer - AKZOINDIA: 'Paints' -> 'Chemicals'
+2026-03-03 18:25:30,423 - INFO - backend.data_layer - EIHOTEL: 'Hotels & Resorts' -> 'Consumer'
+2026-03-03 18:25:30,423 - INFO - backend.data_layer - DCMSHRIRAM: 'Diversified' -> 'Industrials'
+2026-03-03 18:25:30,423 - INFO - backend.data_layer - SUMICHEM: 'Pesticides & Agrochemicals' -> 'Chemicals'
+2026-03-03 18:25:30,423 - INFO - backend.data_layer - MAPMYINDIA: 'Software Products' -> 'Technology'
+2026-03-03 18:25:30,423 - INFO - backend.data_layer - KIRLOSBROS: 'Compressors Pumps & Diesel Engines' -> 'Industrials'
+2026-03-03 18:25:30,424 - INFO - backend.data_layer - SHYAMMETL: 'Iron & Steel Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,424 - INFO - backend.data_layer - FACT: 'Fertilizers' -> 'Chemicals'
+2026-03-03 18:25:30,424 - INFO - backend.data_layer - VIJAYA: 'Healthcare Service Provider' -> 'Healthcare'
+2026-03-03 18:25:30,424 - INFO - backend.data_layer - VGUARD: 'Household Appliances' -> 'Consumer'
+2026-03-03 18:25:30,424 - INFO - backend.data_layer - BIKAJI: 'Packaged Foods' -> 'Consumer'
+2026-03-03 18:25:30,424 - INFO - backend.data_layer - ALOKINDS: 'Other Textile Products' -> 'Industrials'
+2026-03-03 18:25:30,424 - INFO - backend.data_layer - CERA: 'Sanitary Ware' -> 'Metals & Materials'
+2026-03-03 18:25:30,424 - INFO - backend.data_layer - BBTC: 'Packaged Foods' -> 'Consumer'
+2026-03-03 18:25:30,425 - INFO - backend.data_layer - MAHSCOOTER: 'Investment Company' -> 'Financial Services'
+2026-03-03 18:25:30,425 - INFO - backend.data_layer - UTIAMC: 'Asset Management Company' -> 'Financial Services'
+2026-03-03 18:25:30,425 - INFO - backend.data_layer - ASTRAZEN: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,425 - INFO - backend.data_layer - UBL: 'Breweries & Distilleries' -> 'Consumer'
+2026-03-03 18:25:30,425 - INFO - backend.data_layer - GUJGASLTD: 'LPG/CNG/PNG/LNG Supplier' -> 'Energy'
+2026-03-03 18:25:30,425 - INFO - backend.data_layer - AKUMS: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,425 - INFO - backend.data_layer - SUNDRMFAST: 'Auto Components & Equipments' -> 'Auto'
+2026-03-03 18:25:30,426 - INFO - backend.data_layer - GSPL: 'Gas Transmission/Marketing' -> 'Energy'
+2026-03-03 18:25:30,426 - INFO - backend.data_layer - ALKYLAMINE: 'Specialty Chemicals' -> 'Chemicals'
+2026-03-03 18:25:30,426 - INFO - backend.data_layer - BLUEDART: 'Logistics Solution Provider' -> 'Infrastructure'
+2026-03-03 18:25:30,426 - INFO - backend.data_layer - RHIM: 'Electrodes & Refractories' -> 'Metals & Materials'
+2026-03-03 18:25:30,429 - INFO - backend.data_layer - SAREGAMA: 'Media & Entertainment' -> 'Consumer'
+2026-03-03 18:25:30,429 - INFO - backend.data_layer - AGARWALEYE: 'Hospital' -> 'Healthcare'
+2026-03-03 18:25:30,429 - INFO - backend.data_layer - PFIZER: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,430 - INFO - backend.data_layer - DOMS: 'Stationary' -> 'Industrials'
+2026-03-03 18:25:30,430 - INFO - backend.data_layer - BAYERCROP: 'Pesticides & Agrochemicals' -> 'Chemicals'
+2026-03-03 18:25:30,430 - INFO - backend.data_layer - GODIGIT: 'General Insurance' -> 'Financial Services'
+2026-03-03 18:25:30,430 - INFO - backend.data_layer - METROPOLIS: 'Healthcare Service Provider' -> 'Healthcare'
+2026-03-03 18:25:30,430 - INFO - backend.data_layer - CENTURYPLY: 'Plywood Boards/ Laminates' -> 'Metals & Materials'
+2026-03-03 18:25:30,430 - INFO - backend.data_layer - APLLTD: 'Pharmaceuticals' -> 'Healthcare'
+2026-03-03 18:25:30,430 - INFO - backend.data_layer - NUVOCO: 'Cement & Cement Products' -> 'Metals & Materials'
+2026-03-03 18:25:30,431 - INFO - backend.data_layer - INOXINDIA: 'Other Industrial Products' -> 'Industrials'
+2026-03-03 18:25:30,431 - INFO - backend.data_layer - SAPPHIRE: 'Restaurants' -> 'Consumer'
+2026-03-03 18:25:30,453 - INFO - backend.data_layer - Validation complete: 497 stocks kept, 3 removed
+2026-03-03 18:25:35,439 - INFO - backend.database - Database initialized
+2026-03-03 18:25:35,448 - INFO - backend.strategy - === Running strategy: adaptive_momentum ===
+2026-03-03 18:25:35,465 - INFO - backend.strategy - Calculating momentum + quality scores as of 2026-03-02
+2026-03-03 18:25:48,770 - INFO - backend.strategy - Calculated raw metrics for 497/497 stocks
+2026-03-03 18:25:49,174 - INFO - backend.strategy - === Strategy Complete: 0 candidates ===
+2026-03-03 18:26:37,933 - INFO - backend.database - Database initialized
+2026-03-03 18:26:37,968 - INFO - backend.strategy - === Running strategy: adaptive_momentum ===
+2026-03-03 18:26:37,988 - INFO - backend.strategy - Calculating momentum + quality scores as of 2026-03-02
+2026-03-03 18:26:46,150 - INFO - backend.strategy - Calculated raw metrics for 497/497 stocks
+2026-03-03 18:26:46,358 - INFO - backend.strategy - === Strategy Complete: 0 candidates ===
+2026-03-03 18:29:04,999 - INFO - backend.database - Database initialized
+2026-03-03 18:29:05,223 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-03 18:29:18,172 - INFO - backend.database - Database initialized
+2026-03-03 18:29:27,356 - INFO - backend.database - Database initialized
+2026-03-03 18:29:34,751 - INFO - backend.database - Database initialized
+2026-03-03 18:30:32,055 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-03 18:30:32,060 - INFO - backend.backtesting - Backtest run_id=33 complete: 3 months simulated
+2026-03-03 18:30:32,405 - INFO - backend.database - Database initialized
+2026-03-03 18:31:10,469 - INFO - backend.database - Database initialized
+2026-03-03 18:31:10,470 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 18:31:25,638 - INFO - backend.database - Database initialized

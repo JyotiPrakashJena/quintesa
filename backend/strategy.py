@@ -202,56 +202,20 @@ def calculate_all_returns(reference_date=None, progress_callback=None):
         logger.warning("No valid stock data")
         return df
     
-    # PERCENTILE RANKING: Normalize all metrics to 0-100 scale
-    df['rank_12m'] = df['return_12m_%'].rank(pct=True) * 100
-    df['rank_3m'] = df['return_3m_%'].rank(pct=True) * 100
-    df['rank_risk_adj'] = df['risk_adj_return'].rank(pct=True) * 100
-    
-    # Composite Score: 12M (40%) + 3M (20%) + Risk-Adj (40%)
-    df['quality_score'] = (
-        (df['rank_12m'] * 0.40) +
-        (df['rank_3m'] * 0.20) +
-        (df['rank_risk_adj'] * 0.40)
-    ).round(2)
-    
-    logger.info(f"Calculated percentile-ranked scores for {len(df)}/{len(stocks)} stocks")
+    logger.info(f"Calculated raw metrics for {len(df)}/{len(stocks)} stocks")
     return df
 
-def rank_by_sector(returns_df):
-    """Rank stocks within each sector by quality score"""
-    if returns_df.empty:
-        logger.warning("No returns data to rank")
-        return pd.DataFrame()
-    
-    ranked = returns_df.sort_values(['sector', 'quality_score'], ascending=[True, False])
-    ranked['sector_rank'] = ranked.groupby('sector').cumcount() + 1
-    
-    logger.info(f"Ranked {len(ranked)} stocks across {ranked['sector'].nunique()} sectors")
-    return ranked
-
-def select_top_per_sector(ranked_df):
-    """Select top 1 stock from each sector"""
-    if ranked_df.empty:
-        return pd.DataFrame()
-    
-    top_stocks = ranked_df[ranked_df['sector_rank'] == 1].copy()
-    
-    logger.info(f"Selected {len(top_stocks)} top stocks (1 per sector)")
-    return top_stocks[['symbol', 'sector', 'quality_score', 'return_12m_%', 'return_3m_%', 'volatility_%', 'risk_adj_return']]
-
 def get_active_candidates(reference_date=None, progress_callback=None):
-    """Get new active candidate list using Momentum + Quality strategy"""
-    logger.info("=== Starting Momentum + Quality Strategy ===")
-    
+    from strategies import get_active_strategy, get_active_strategy_id
+    strategy = get_active_strategy()
+    logger.info(f"=== Running strategy: {get_active_strategy_id()} ===")
+
     returns_df = calculate_all_returns(reference_date, progress_callback)
-    
     if returns_df.empty:
         logger.error("No returns calculated")
         return pd.DataFrame()
-    
-    ranked_df = rank_by_sector(returns_df)
-    candidates = select_top_per_sector(ranked_df)
-    
+
+    candidates = strategy.pick_top_candidates(returns_df)
     logger.info(f"=== Strategy Complete: {len(candidates)} candidates ===")
     return candidates
 
