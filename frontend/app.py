@@ -619,6 +619,55 @@ with tab5:
     else:
         st.info("👈 Run 'Monthly Rotation' in sidebar to generate instructions")
 
+# Tab 6: Execution Log
+with tab6:
+    st.header("📜 Execution History")
+    st.caption("Track all automated and manual rotation executions")
+    
+    if st.button("📄 View Recent Logs"):
+        try:
+            with open(LOG_FILE, 'r', encoding='utf-8') as f:
+                logs = f.readlines()[-100:]
+            st.text_area("Recent Logs", ''.join(logs), height=300)
+        except:
+            st.warning("No logs available")
+    
+    last_exec = get_last_execution()
+    
+    if last_exec:
+        st.subheader("⏱️ Last Execution")
+        status_color = "#10b981" if last_exec['status'] == 'SUCCESS' else "#ef4444"
+        status_icon = "✅" if last_exec['status'] == 'SUCCESS' else "❌"
+        st.markdown(f"""
+            <div style='padding: 1.5rem; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); 
+                        border-radius: 10px; border-left: 4px solid {status_color};'>
+                <div style='display: flex; justify-content: space-between; align-items: center;'>
+                    <div>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>📅 Date</p>
+                        <p style='color: #2d3748; font-size: 1.5rem; font-weight: 700; margin: 0.25rem 0;'>{last_exec['run_date']}</p>
+                    </div>
+                    <div style='text-align: center;'>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>📊 Status</p>
+                        <p style='color: {status_color}; font-size: 1.5rem; font-weight: 700; margin: 0.25rem 0;'>{status_icon} {last_exec['status']}</p>
+                    </div>
+                    <div style='text-align: right;'>
+                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>⏰ Time</p>
+                        <p style='color: #2d3748; font-size: 1.5rem; font-weight: 700; margin: 0.25rem 0;'>{last_exec['timestamp']}</p>
+                    </div>
+                </div>
+                <p style='color: {status_color}; font-size: 1rem; font-weight: 600; margin: 1rem 0 0 0;'>{status_icon} {last_exec['message']}</p>
+            </div>
+        """, unsafe_allow_html=True)
+    
+    st.markdown("---")
+    st.subheader("📊 Recent Executions")
+    history = get_execution_history(20)
+    if history:
+        df = pd.DataFrame(history)
+        st.dataframe(df, use_container_width=True, hide_index=True)
+    else:
+        st.info("💭 No execution history yet. Run your first rotation!")
+
 # Tab 7: Backtesting
 with tab7:
     st.header("🧪 Strategy Backtesting")
@@ -947,59 +996,5 @@ with tab8:
                         st.button("✅ Active", key=f"set_{s['module']}", disabled=True, use_container_width=True)
             st.markdown("<div style='margin-bottom:1.5rem'></div>", unsafe_allow_html=True)
 
-# Tab 6: Execution Log
-with tab6:
-    st.header("📜 Execution History")
-    st.caption("Track all automated and manual rotation executions")
-    
-    # Add log viewer
-    if st.button("📄 View Recent Logs"):
-        try:
-            with open(LOG_FILE, 'r', encoding='utf-8') as f:
-                logs = f.readlines()[-100:]  # Last 100 lines
-            st.text_area("Recent Logs", ''.join(logs), height=300)
-        except:
-            st.warning("No logs available")
-    
-    last_exec = get_last_execution()
-    
-    if last_exec:
-        st.subheader("⏱️ Last Execution")
-        
-        # Enhanced last execution display
-        status_color = "#10b981" if last_exec['status'] == 'SUCCESS' else "#ef4444"
-        status_icon = "✅" if last_exec['status'] == 'SUCCESS' else "❌"
-        
-        st.markdown(f"""
-            <div style='padding: 1.5rem; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); 
-                        border-radius: 10px; border-left: 4px solid {status_color};'>
-                <div style='display: flex; justify-content: space-between; align-items: center;'>
-                    <div>
-                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>📅 Date</p>
-                        <p style='color: #2d3748; font-size: 1.5rem; font-weight: 700; margin: 0.25rem 0;'>{last_exec['run_date']}</p>
-                    </div>
-                    <div style='text-align: center;'>
-                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>📊 Status</p>
-                        <p style='color: {status_color}; font-size: 1.5rem; font-weight: 700; margin: 0.25rem 0;'>{status_icon} {last_exec['status']}</p>
-                    </div>
-                    <div style='text-align: right;'>
-                        <p style='color: #718096; font-size: 0.875rem; margin: 0;'>⏰ Time</p>
-                        <p style='color: #2d3748; font-size: 1.5rem; font-weight: 700; margin: 0.25rem 0;'>{last_exec['timestamp']}</p>
-                    </div>
-                </div>
-                <p style='color: {status_color}; font-size: 1rem; font-weight: 600; margin: 1rem 0 0 0;'>{status_icon} {last_exec['message']}</p>
-            </div>
-        """, unsafe_allow_html=True)
-    
-    st.markdown("---")
-    st.subheader("📊 Recent Executions")
-    
-    history = get_execution_history(20)
-    
-    if history:
-        df = pd.DataFrame(history)
-        st.dataframe(df, use_container_width=True, hide_index=True)
-    else:
-        st.info("💭 No execution history yet. Run your first rotation!")
 
 

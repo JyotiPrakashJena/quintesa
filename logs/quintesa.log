@@ -1334,3 +1334,57 @@
 2026-03-03 19:05:48,164 - INFO - backend.portfolio - Allocating ₹4260.00 to LAURUSLABS (4 shares @ ₹1065.0)
 2026-03-03 19:05:48,190 - INFO - backend.portfolio - Added holding: LAURUSLABS (Active)
 2026-03-03 19:05:48,259 - INFO - backend.rotation_engine - Trade instructions applied successfully
+2026-03-03 19:09:01,910 - INFO - backend.database - Database initialized
+2026-03-03 19:09:07,168 - INFO - backend.database - Database initialized
+2026-03-03 19:09:26,862 - INFO - backend.database - Database initialized
+2026-03-03 19:10:07,746 - INFO - backend.database - Database initialized
+2026-03-03 19:10:15,433 - INFO - backend.database - Database initialized
+2026-03-03 19:11:46,466 - WARNING - backend.backtesting - No candidates for 2022-03-01, skipping
+2026-03-03 19:11:49,744 - WARNING - backend.backtesting - No candidates for 2022-05-01, skipping
+2026-03-03 19:11:51,142 - WARNING - backend.backtesting - No candidates for 2022-06-01, skipping
+2026-03-03 19:11:52,355 - WARNING - backend.backtesting - No candidates for 2022-07-01, skipping
+2026-03-03 19:12:06,222 - WARNING - backend.backtesting - No candidates for 2023-04-01, skipping
+2026-03-03 19:12:54,880 - WARNING - backend.backtesting - No candidates for 2025-01-01, skipping
+2026-03-03 19:12:56,925 - WARNING - backend.backtesting - No candidates for 2025-02-01, skipping
+2026-03-03 19:12:58,215 - WARNING - backend.backtesting - No candidates for 2025-03-01, skipping
+2026-03-03 19:12:59,476 - WARNING - backend.backtesting - No candidates for 2025-04-01, skipping
+2026-03-03 19:13:17,620 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-03 19:13:17,621 - INFO - backend.backtesting - Backtest run_id=40 complete: 51 months simulated
+2026-03-03 19:13:17,709 - INFO - backend.database - Database initialized
+2026-03-03 19:14:17,421 - INFO - backend.database - Database initialized
+2026-03-03 19:14:29,138 - INFO - backend.database - Database initialized
+2026-03-03 19:14:47,512 - INFO - backend.database - Database initialized
+2026-03-03 19:14:55,944 - INFO - backend.database - Database initialized
+2026-03-03 19:15:24,763 - INFO - backend.database - Database initialized
+2026-03-03 19:17:22,577 - INFO - backend.database - Database initialized
+2026-03-03 19:17:27,767 - INFO - backend.database - Database initialized
+2026-03-03 19:19:29,979 - WARNING - backend.backtesting - No candidates for 2022-03-01, skipping
+2026-03-03 19:19:32,933 - WARNING - backend.backtesting - No candidates for 2022-05-01, skipping
+2026-03-03 19:19:34,354 - WARNING - backend.backtesting - No candidates for 2022-06-01, skipping
+2026-03-03 19:19:35,583 - WARNING - backend.backtesting - No candidates for 2022-07-01, skipping
+2026-03-03 19:19:52,860 - WARNING - backend.backtesting - No candidates for 2023-04-01, skipping
+2026-03-03 19:20:40,991 - WARNING - backend.backtesting - No candidates for 2025-01-01, skipping
+2026-03-03 19:20:43,382 - WARNING - backend.backtesting - No candidates for 2025-02-01, skipping
+2026-03-03 19:20:45,359 - WARNING - backend.backtesting - No candidates for 2025-03-01, skipping
+2026-03-03 19:20:47,558 - WARNING - backend.backtesting - No candidates for 2025-04-01, skipping
+2026-03-03 19:21:11,715 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-03 19:21:11,720 - INFO - backend.backtesting - Backtest run_id=41 complete: 63 months simulated
+2026-03-03 19:21:11,962 - INFO - backend.database - Database initialized
+2026-03-03 19:23:43,394 - INFO - backend.database - Database initialized
+2026-03-03 19:23:49,671 - INFO - backend.database - Database initialized
+2026-03-03 19:25:44,623 - WARNING - backend.backtesting - No candidates for 2022-03-01, skipping
+2026-03-03 19:25:47,668 - WARNING - backend.backtesting - No candidates for 2022-05-01, skipping
+2026-03-03 19:25:49,341 - WARNING - backend.backtesting - No candidates for 2022-06-01, skipping
+2026-03-03 19:25:50,874 - WARNING - backend.backtesting - No candidates for 2022-07-01, skipping
+2026-03-03 19:26:04,198 - WARNING - backend.backtesting - No candidates for 2023-04-01, skipping
+2026-03-03 19:26:37,609 - WARNING - backend.backtesting - No candidates for 2025-01-01, skipping
+2026-03-03 19:26:39,631 - WARNING - backend.backtesting - No candidates for 2025-02-01, skipping
+2026-03-03 19:26:41,108 - WARNING - backend.backtesting - No candidates for 2025-03-01, skipping
+2026-03-03 19:26:42,444 - WARNING - backend.backtesting - No candidates for 2025-04-01, skipping
+2026-03-03 19:27:02,081 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-03 19:27:02,086 - INFO - backend.backtesting - Backtest run_id=42 complete: 63 months simulated
+2026-03-03 19:27:02,522 - INFO - backend.database - Database initialized
+2026-03-03 19:30:14,621 - INFO - backend.database - Database initialized
+2026-03-03 19:30:14,732 - INFO - backend.database - Database initialized
+2026-03-03 19:30:14,732 - WARNING - backend.scheduler - Scheduler already running
+2026-03-03 19:30:15,361 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
