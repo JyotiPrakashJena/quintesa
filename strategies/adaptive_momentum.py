@@ -6,28 +6,25 @@ METADATA = {
     "name": "Adaptive Momentum",
     "description": (
         "Hybrid strategy that shifts gears based on market regime every month. "
-        "BULL (NIFTY > 200DMA and 3M NIFTY > 0): wide net across all 11 sectors, "
-        "momentum_rank-style scoring, swap threshold 10pts. "
-        "CAUTION (NIFTY > 200DMA but 3M NIFTY < 0): only stocks beating NIFTY 12M return, "
-        "positive 3M, sector avg 3M must be positive, high-vol stocks penalised, "
-        "skip-1M scoring, swap threshold 5pts. "
-        "BEAR (NIFTY < 200DMA): no new buys, existing positions held."
+        "BULL (NIFTY > 200DMA, 3M NIFTY > -3%): alpha_momentum-style — RS filter + skip-1M scoring. "
+        "CAUTION (NIFTY > 200DMA, 3M NIFTY <= -3%): tighter — sector must beat NIFTY 12M, "
+        "vol penalty applied, swap threshold drops to 5pts for faster rotation. "
+        "BEAR (NIFTY < 200DMA): no new buys, capital preserved."
     ),
     "factors": [
         "Market Regime (NIFTY 200-DMA)",
-        "NIFTY 3M Trend (gear selector)",
-        "Relative Strength vs NIFTY (CAUTION only)",
-        "Sector Momentum Gate (CAUTION only)",
-        "Skip-1M Momentum",
+        "NIFTY 3M Trend — gear selector (threshold -3%)",
+        "Relative Strength vs NIFTY (both modes)",
+        "Skip-1M Momentum (both modes)",
         "3M Return",
         "Risk-Adjusted Return",
+        "Sector RS Gate (CAUTION only)",
         "Volatility Penalty (CAUTION only)",
     ],
     "weights": {
-        "BULL — 12M Return": "40%", "BULL — 3M Return": "20%", "BULL — Risk-Adjusted": "40%",
-        "CAUTION — Skip-1M": "35%", "CAUTION — 3M Return": "25%", "CAUTION — Risk-Adjusted": "40%",
+        "Skip-1M Momentum": "35%", "3M Return": "25%", "Risk-Adjusted": "40%",
     },
-    "swap_threshold": 10,   # overridden dynamically per regime inside pick_top_candidates
+    "swap_threshold": 10,
 }
 
 
@@ -50,16 +47,16 @@ def _nifty_series(ref_date=None, nifty_hist=None) -> pd.Series:
 
 
 def _detect_regime(nifty: pd.Series) -> str:
-    """Returns 'BULL', 'CAUTION', or 'BEAR'."""
     if len(nifty) < 200:
         return "BULL"
     current = float(nifty.iloc[-1])
-    ma200 = float(nifty.tail(200).mean())
+    ma200   = float(nifty.tail(200).mean())
     if current < ma200:
         return "BEAR"
-    # 3M trend: ~63 trading days
-    p3m = float(nifty.iloc[-min(63, len(nifty))])
-    return "BULL" if current > p3m else "CAUTION"
+    # Only trigger CAUTION on meaningful 3M decline (> -3%), not every minor dip
+    p3m    = float(nifty.iloc[-min(63, len(nifty))])
+    nifty_3m_ret = (current - p3m) / p3m * 100
+    return "CAUTION" if nifty_3m_ret <= -3.0 else "BULL"
 
 
 def _nifty_12m_return(nifty: pd.Series) -> float:
@@ -68,58 +65,52 @@ def _nifty_12m_return(nifty: pd.Series) -> float:
     return (float(nifty.iloc[-1]) - float(nifty.iloc[-252])) / float(nifty.iloc[-252]) * 100
 
 
+def _score(d: pd.DataFrame) -> pd.DataFrame:
+    """Alpha-style scoring: skip-1M(35%) + 3M(25%) + risk_adj(40%)."""
+    d["skip_mom"]      = d["return_12m_%"] - (d["return_3m_%"] / 3)
+    d["rank_skip_mom"] = d["skip_mom"].rank(pct=True) * 100
+    d["rank_3m"]       = d["return_3m_%"].rank(pct=True) * 100
+    d["rank_risk_adj"] = d["risk_adj_return"].rank(pct=True) * 100
+    d["quality_score"] = (
+        (d["rank_skip_mom"] * 0.35) +
+        (d["rank_3m"]       * 0.25) +
+        (d["rank_risk_adj"] * 0.40)
+    ).round(2)
+    return d
+
+
 def pick_top_candidates(df: pd.DataFrame, ref_date: str = None, nifty_hist: pd.DataFrame = None) -> pd.DataFrame:
-    nifty = _nifty_series(ref_date, nifty_hist)
+    nifty  = _nifty_series(ref_date, nifty_hist)
     regime = _detect_regime(nifty)
 
-    # Update swap_threshold in METADATA so backtester picks it up
     METADATA['swap_threshold'] = 5 if regime == "CAUTION" else 10
 
     if regime == "BEAR":
         return pd.DataFrame(columns=df.columns)
 
+    nifty_ret = _nifty_12m_return(nifty)
     d = df.copy()
 
+    # Both modes: RS filter (stock 12M > NIFTY 12M) + positive 3M — same as alpha_momentum
+    d = d[d["return_12m_%"] > nifty_ret]
+    d = d[d["return_3m_%"] > 0]
+    if d.empty:
+        return pd.DataFrame(columns=df.columns)
+
     if regime == "CAUTION":
-        nifty_ret = _nifty_12m_return(nifty)
-
-        # Filter 1: must outperform NIFTY on 12M
-        d = d[d["return_12m_%"] > nifty_ret]
-        # Filter 2: positive 3M (still moving up)
-        d = d[d["return_3m_%"] > 0]
+        # Extra gate: sector's avg 12M must beat NIFTY (not just be positive)
+        sector_12m = d.groupby("sector")["return_12m_%"].mean()
+        strong_sectors = sector_12m[sector_12m > nifty_ret].index
+        d = d[d["sector"].isin(strong_sectors)]
         if d.empty:
             return pd.DataFrame(columns=df.columns)
 
-        # Filter 3: sector momentum gate — drop sectors where avg 3M is negative
-        sector_3m = d.groupby("sector")["return_3m_%"].mean()
-        healthy_sectors = sector_3m[sector_3m > 0].index
-        d = d[d["sector"].isin(healthy_sectors)]
-        if d.empty:
-            return pd.DataFrame(columns=df.columns)
+    d = _score(d)
 
-        # Skip-1M proxy: 12M return minus (3M/3) to approximate last-month exclusion
-        d["skip_mom"] = d["return_12m_%"] - (d["return_3m_%"] / 3)
-        d["rank_skip_mom"]  = d["skip_mom"].rank(pct=True) * 100
-        d["rank_3m"]        = d["return_3m_%"].rank(pct=True) * 100
-        d["rank_risk_adj"]  = d["risk_adj_return"].rank(pct=True) * 100
-        # Volatility penalty: high-vol stocks get penalised in choppy market
-        d["rank_vol_pct"]   = d["volatility_%"].rank(pct=True)
-        d["quality_score"]  = (
-            (d["rank_skip_mom"] * 0.35) +
-            (d["rank_3m"]       * 0.25) +
-            (d["rank_risk_adj"] * 0.40)
-        ) * (1 - 0.2 * d["rank_vol_pct"])
-        d["quality_score"]  = d["quality_score"].round(2)
-
-    else:  # BULL
-        d["rank_12m"]      = d["return_12m_%"].rank(pct=True) * 100
-        d["rank_3m"]       = d["return_3m_%"].rank(pct=True) * 100
-        d["rank_risk_adj"] = d["risk_adj_return"].rank(pct=True) * 100
-        d["quality_score"] = (
-            (d["rank_12m"]      * 0.40) +
-            (d["rank_3m"]       * 0.20) +
-            (d["rank_risk_adj"] * 0.40)
-        ).round(2)
+    if regime == "CAUTION":
+        # Mild vol penalty — reduce score for high-vol stocks, not eliminate them
+        d["rank_vol_pct"]  = d["volatility_%"].rank(pct=True)
+        d["quality_score"] = (d["quality_score"] * (1 - 0.1 * d["rank_vol_pct"])).round(2)
 
     ranked = d.sort_values(["sector", "quality_score"], ascending=[True, False])
     ranked["sector_rank"] = ranked.groupby("sector").cumcount() + 1
