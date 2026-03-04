@@ -1388,3 +1388,7 @@
 2026-03-03 19:30:14,732 - INFO - backend.database - Database initialized
 2026-03-03 19:30:14,732 - WARNING - backend.scheduler - Scheduler already running
 2026-03-03 19:30:15,361 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-03 19:35:45,304 - INFO - backend.database - Database initialized
+2026-03-03 19:35:45,563 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-03 19:35:56,384 - INFO - backend.database - Database initialized
+2026-03-03 19:35:56,385 - WARNING - backend.scheduler - Scheduler already running

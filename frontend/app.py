@@ -677,9 +677,9 @@ with tab7:
     with col_l:
         col_d1, col_d2 = st.columns(2)
         with col_d1:
-            bt_start = st.date_input("📅 Start Date", value=date(2021, 1, 1), min_value=date(2018, 1, 1), key="bt_start")
+            bt_start = st.date_input("📅 Start Date", value=date(2026, 1, 1), key="bt_start")
         with col_d2:
-            bt_end = st.date_input("📅 End Date", value=date.today(), min_value=date(2018, 1, 1), max_value=date.today(), key="bt_end")
+            bt_end = st.date_input("📅 End Date", value=date.today(), max_value=date.today(), key="bt_end")
     with col_r:
         st.markdown("<br>", unsafe_allow_html=True)
         run_bt = st.button("▶️ Run Backtest", use_container_width=True)
