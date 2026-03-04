@@ -1392,3 +1392,16 @@
 2026-03-03 19:35:45,563 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
 2026-03-03 19:35:56,384 - INFO - backend.database - Database initialized
 2026-03-03 19:35:56,385 - WARNING - backend.scheduler - Scheduler already running
+2026-03-04 16:56:47,490 - INFO - backend.database - Database initialized
+2026-03-04 16:56:48,041 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-04 16:57:30,098 - INFO - backend.database - Database initialized
+2026-03-04 16:58:44,417 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-04 16:58:44,422 - INFO - backend.backtesting - Backtest run_id=43 complete: 3 months simulated
+2026-03-04 16:58:44,657 - INFO - backend.database - Database initialized
+2026-03-04 16:59:16,525 - INFO - backend.database - Database initialized
+2026-03-04 17:02:27,083 - INFO - backend.database - Database initialized
+2026-03-04 17:02:27,084 - WARNING - backend.scheduler - Scheduler already running
+2026-03-04 17:02:43,777 - INFO - backend.database - Database initialized
+2026-03-04 17:03:20,330 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-04 17:03:20,332 - INFO - backend.backtesting - Backtest run_id=44 complete: 3 months simulated
+2026-03-04 17:03:20,393 - INFO - backend.database - Database initialized

@@ -792,9 +792,11 @@ with tab7:
                     st.metric("🏷️ Unique Stocks Traded", unique_stocks)
 
                 with st.expander("📊 All Sells Detail", expanded=False):
-                    sells_all = all_snaps[all_snaps['action'] == 'SELL'][['month','symbol','sector','buy_price','sell_price','quantity','realised_pnl']]\
-                        .rename(columns={'buy_price':'avg_cost','sell_price':'exit_price','realised_pnl':'P&L'})\
-                        .sort_values('month')
+                    sells_all = all_snaps[all_snaps['action'] == 'SELL'][['month','symbol','sector','buy_price','sell_price','quantity','realised_pnl']].copy()
+                    buys_all = all_snaps[all_snaps['action'] == 'BUY'][['symbol','month']].rename(columns={'month':'buy_date'})
+                    sells_all = sells_all.rename(columns={'month':'exit_date','buy_price':'avg_cost','sell_price':'exit_price','realised_pnl':'P&L'})
+                    sells_all = sells_all.merge(buys_all, on='symbol', how='left')
+                    sells_all = sells_all[['symbol','sector','buy_date','exit_date','avg_cost','exit_price','quantity','P&L']].sort_values('exit_date')
                     st.dataframe(sells_all, hide_index=True, use_container_width=True)
 
             st.markdown("---")
@@ -870,7 +872,7 @@ with tab7:
             all_snaps = get_bt_snapshots(sel_run_id)
             if not all_snaps.empty:
                 months_available = sorted(all_snaps['month'].unique())
-                sel_month = st.select_slider("Select Month", options=months_available)
+                sel_month = st.selectbox("Select Month", options=months_available, index=len(months_available)-1)
 
                 month_snaps = all_snaps[all_snaps['month'] == sel_month]
                 port_state  = get_bt_portfolio_state(sel_run_id, sel_month)
