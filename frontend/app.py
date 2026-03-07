@@ -677,7 +677,7 @@ with tab7:
     with col_l:
         col_d1, col_d2 = st.columns(2)
         with col_d1:
-            bt_start = st.date_input("📅 Start Date", value=date(2026, 1, 1), key="bt_start")
+            bt_start = st.date_input("📅 Start Date", value=date(2020, 1, 1), key="bt_start")
         with col_d2:
             bt_end = st.date_input("📅 End Date", value=date.today(), max_value=date.today(), key="bt_end")
     with col_r:
@@ -929,7 +929,7 @@ with tab7:
 # Tab 8: Strategies
 with tab8:
     st.header("🧠 Strategy Manager")
-    st.caption("Select the active strategy used by rotation and backtesting")
+    st.caption("Select the active strategy for rotation and backtesting")
 
     active_id = get_active_strategy_id()
     strategies = list_strategies()
@@ -937,7 +937,6 @@ with tab8:
     if not strategies:
         st.warning("No strategies found in the `strategies/` folder.")
     else:
-        COLS_PER_ROW = 3
         # Active strategy banner
         active_s = next((s for s in strategies if s['module'] == active_id), None)
         if active_s:
@@ -948,55 +947,55 @@ with tab8:
                             display:flex; align-items:center; gap:1rem;'>
                     <span style='font-size:2rem;'>✅</span>
                     <div>
-                        <p style='margin:0;font-size:0.75rem;color:#718096;'>Currently Active Strategy</p>
+                        <p style='margin:0;font-size:0.75rem;color:#059669;font-weight:600;'>CURRENTLY ACTIVE</p>
                         <p style='margin:0;font-size:1.3rem;font-weight:700;color:#10b981;'>{active_s['name']}</p>
                     </div>
                 </div>
             """, unsafe_allow_html=True)
 
-        # Render cards in rows of COLS_PER_ROW
-        for row_start in range(0, len(strategies), COLS_PER_ROW):
-            row = strategies[row_start:row_start + COLS_PER_ROW]
-            cols = st.columns(COLS_PER_ROW)
-            for col, s in zip(cols, row):
-                is_active  = s['module'] == active_id
-                border     = "#10b981" if is_active else "#667eea"
-                bg         = "linear-gradient(135deg,rgba(16,185,129,0.1),rgba(5,150,105,0.05))" if is_active \
-                             else "linear-gradient(135deg,rgba(102,126,234,0.08),rgba(118,75,162,0.05))"
-                badge_bg   = "#10b981" if is_active else "#e2e8f0"
-                badge_text = "white" if is_active else "#718096"
-                badge_label = "✅ Active" if is_active else "⚪ Inactive"
-                desc = s['description'][:200] + ("…" if len(s['description']) > 200 else "")
-                factors_html = "".join(
-                    f"<span style='display:inline-block;padding:2px 8px;margin:2px;border-radius:20px;"
-                    f"background:rgba(102,126,234,0.12);color:#667eea;font-size:0.7rem;font-weight:600;'>"
-                    f"{f}{' · ' + s.get('weights',{}).get(f,'') if s.get('weights',{}).get(f) else ''}</span>"
-                    for f in (s.get('factors') or [])
-                )
-                with col:
-                    st.markdown(f"""
-                        <div style='padding:1.5rem;border-radius:14px;border:2px solid {border};
-                                    background:{bg};box-shadow:0 2px 12px rgba(0,0,0,0.06);'>
-                            <div style='display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;'>
-                                <p style='margin:0;font-size:1.05rem;font-weight:700;color:#2d3748;line-height:1.3;'>{s['name']}</p>
-                                <span style='padding:3px 10px;border-radius:20px;background:{badge_bg};
-                                             color:{badge_text};font-size:0.7rem;font-weight:600;white-space:nowrap;margin-left:0.5rem;'>
-                                    {badge_label}</span>
-                            </div>
-                            <p style='margin:0 0 0.75rem 0;font-size:0.78rem;color:#718096;line-height:1.6;
-                                      min-height:5.5rem;'>{desc}</p>
-                            <div style='min-height:3.5rem;'>{factors_html}</div>
+        st.markdown("---")
+
+        # Render strategies as vertical list
+        for s in strategies:
+            is_active = s['module'] == active_id
+            border_color = "#10b981" if is_active else "#e2e8f0"
+            bg_color = "rgba(16,185,129,0.05)" if is_active else "rgba(102,126,234,0.03)"
+            
+            # Create two columns: info (70%) and button (30%)
+            col_info, col_btn = st.columns([7, 3])
+            
+            with col_info:
+                # Get first 3 factors
+                factors = s.get('factors', [])
+                factors_text = " • ".join(factors[:3])
+                if len(factors) > 3:
+                    factors_text += f" • +{len(factors)-3} more"
+                
+                st.markdown(f"""
+                    <div style='padding:1.25rem; border-radius:10px; border-left:4px solid {border_color};
+                                background:{bg_color}; margin-bottom:0.75rem;'>
+                        <div style='display:flex; align-items:center; gap:0.75rem; margin-bottom:0.5rem;'>
+                            <h3 style='margin:0; font-size:1.15rem; color:#2d3748; font-weight:700;'>{s['name']}</h3>
+                            {f"<span style='padding:3px 10px; border-radius:15px; background:#10b981; color:white; font-size:0.7rem; font-weight:700;'>ACTIVE</span>" if is_active else ""}
                         </div>
-                        <div style='height:0.4rem'></div>
-                    """, unsafe_allow_html=True)
-                    if not is_active:
-                        if st.button("Set Active", key=f"set_{s['module']}", use_container_width=True):
-                            set_active_strategy(s['module'])
-                            st.success(f"{s['name']} is now active!")
-                            st.rerun()
-                    else:
-                        st.button("✅ Active", key=f"set_{s['module']}", disabled=True, use_container_width=True)
-            st.markdown("<div style='margin-bottom:1.5rem'></div>", unsafe_allow_html=True)
+                        <p style='margin:0 0 0.75rem 0; font-size:0.85rem; color:#718096; line-height:1.5;'>
+                            {s['description'][:200] + ("..." if len(s['description']) > 200 else "")}
+                        </p>
+                        <p style='margin:0; font-size:0.75rem; color:#667eea; font-weight:600;'>
+                            📊 {factors_text}
+                        </p>
+                    </div>
+                """, unsafe_allow_html=True)
+            
+            with col_btn:
+                st.markdown("<div style='padding-top:1.25rem;'></div>", unsafe_allow_html=True)
+                if not is_active:
+                    if st.button("✅ Set as Active", key=f"set_{s['module']}", use_container_width=True, type="primary"):
+                        set_active_strategy(s['module'])
+                        st.success(f"{s['name']} activated!")
+                        st.rerun()
+                else:
+                    st.button("✓ Active Strategy", key=f"set_{s['module']}", disabled=True, use_container_width=True)
 
 
 

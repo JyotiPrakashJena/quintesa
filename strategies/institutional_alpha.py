@@ -7,21 +7,21 @@ METADATA = {
     "id": "institutional_alpha",
     "name": "Institutional Alpha Momentum",
     "description": (
-        "Multi-factor strategy combining smart money flow, quality fundamentals, "
-        "price momentum, and risk management. Regime-adaptive weighting shifts between "
-        "BULL (momentum focus), VOLATILE (quality+smart money), and BEAR (quality defense). "
-        "Uses liquidity, delivery patterns, and relative strength for institutional edge."
+        "Multi-factor strategy combining price momentum patterns, quality fundamentals, "
+        "momentum strength, and risk management. Regime-adaptive weighting shifts between "
+        "BULL (momentum focus), VOLATILE (quality focus), and BEAR (quality defense). "
+        "Uses price acceleration, stability, and relative strength for edge."
     ),
     "factors": [
-        "Smart Money Flow (Volume patterns, Liquidity)",
+        "Price Momentum Patterns (Acceleration, Stability, Trend)",
         "Quality Fundamentals (Risk-adjusted returns, Consistency)",
-        "Price Momentum (Skip-1M, Relative Strength, 52W proximity)",
+        "Price Momentum (Skip-1M, Relative Strength)",
         "Risk Management (Volatility control, Drawdown limits)",
-        "Regime Detection (NIFTY 200DMA + VIX proxy)",
+        "Regime Detection (NIFTY 200DMA + Volatility)",
         "Sector Momentum Overlay"
     ],
     "weights": {
-        "Smart Money": "25-35% (regime dependent)",
+        "Momentum Patterns": "25-35% (regime dependent)",
         "Quality": "20-50% (regime dependent)",
         "Momentum": "20-40% (regime dependent)",
         "Risk": "10-20% (regime dependent)"
@@ -84,45 +84,48 @@ def _nifty_12m_return(nifty: pd.Series) -> float:
 
 
 def _calculate_smart_money_score(df: pd.DataFrame, ref_date: str) -> pd.DataFrame:
-    """Score based on volume patterns and liquidity (proxy for institutional interest)"""
+    """Score based on price momentum patterns (proxy for institutional interest)"""
     conn = get_connection()
     
     for idx, row in df.iterrows():
         symbol = row['symbol']
         
-        # Get volume data for last 60 days
+        # Get price data for last 60 days
         query = """
-            SELECT date, volume, close, high, low
+            SELECT date, close
             FROM prices 
             WHERE symbol = ? AND date <= ?
             ORDER BY date DESC LIMIT 60
         """
-        vol_data = pd.read_sql_query(query, conn, params=(symbol, ref_date))
+        price_data = pd.read_sql_query(query, conn, params=(symbol, ref_date))
         
-        if len(vol_data) < 30:
+        if len(price_data) < 30:
             df.at[idx, 'smart_money_score'] = 0
             continue
         
-        # Volume trend (increasing = accumulation)
-        recent_vol = vol_data.head(20)['volume'].mean()
-        older_vol = vol_data.tail(20)['volume'].mean()
-        vol_trend = ((recent_vol - older_vol) / older_vol * 100) if older_vol > 0 else 0
+        # Price momentum acceleration (recent vs older)
+        recent_ret = (price_data.head(20)['close'].iloc[0] / price_data.head(20)['close'].iloc[-1] - 1) * 100
+        older_ret = (price_data.tail(20)['close'].iloc[0] / price_data.tail(20)['close'].iloc[-1] - 1) * 100
+        momentum_accel = recent_ret - older_ret
         
-        # Volume consistency (high volume = liquidity)
-        avg_volume = vol_data['volume'].mean()
-        liquidity_score = min(avg_volume / 100000, 100)  # Normalize
+        # Price stability (lower volatility = institutional accumulation)
+        returns = price_data['close'].pct_change().dropna()
+        stability = 100 - (returns.std() * 100 * 10)  # Inverted volatility
+        stability = max(0, min(100, stability))
         
-        # Price-volume correlation (positive = healthy accumulation)
-        vol_data['price_change'] = vol_data['close'].pct_change()
-        vol_data['vol_change'] = vol_data['volume'].pct_change()
-        pv_corr = vol_data[['price_change', 'vol_change']].corr().iloc[0, 1]
-        pv_corr = max(pv_corr, 0) * 100 if not np.isnan(pv_corr) else 0
+        # Trend strength (consistent upward movement)
+        price_data['ma_20'] = price_data['close'].rolling(20).mean()
+        if len(price_data) >= 20:
+            trend_strength = ((price_data['close'].iloc[0] / price_data['ma_20'].iloc[0] - 1) * 100)
+            trend_strength = max(0, min(100, trend_strength * 10))
+        else:
+            trend_strength = 0
         
         # Composite smart money score
         smart_score = (
-            vol_trend * 0.35 +
-            liquidity_score * 0.35 +
-            pv_corr * 0.30
+            max(0, momentum_accel) * 0.40 +
+            stability * 0.30 +
+            trend_strength * 0.30
         )
         
         df.at[idx, 'smart_money_score'] = max(0, min(100, smart_score))
@@ -257,15 +260,15 @@ def pick_top_candidates(df: pd.DataFrame, ref_date: str = None, nifty_hist: pd.D
     if regime == "BULL":
         # Momentum focus
         d['final_score'] = (
-            d['smart_money_score'] * 0.25 +
+            d['smart_money_score'] * 0.25 +  # Price patterns
             d['quality_score'] * 0.20 +
             d['momentum_score'] * 0.40 +
             d['risk_score'] * 0.15
         )
     elif regime == "VOLATILE":
-        # Quality + Smart Money focus
+        # Quality + Price Patterns focus
         d['final_score'] = (
-            d['smart_money_score'] * 0.35 +
+            d['smart_money_score'] * 0.35 +  # Price patterns
             d['quality_score'] * 0.35 +
             d['momentum_score'] * 0.20 +
             d['risk_score'] * 0.10
@@ -273,7 +276,7 @@ def pick_top_candidates(df: pd.DataFrame, ref_date: str = None, nifty_hist: pd.D
     else:  # BEAR
         # Maximum quality and risk management
         d['final_score'] = (
-            d['smart_money_score'] * 0.20 +
+            d['smart_money_score'] * 0.20 +  # Price patterns
             d['quality_score'] * 0.50 +
             d['momentum_score'] * 0.10 +
             d['risk_score'] * 0.20
