@@ -940,62 +940,48 @@ with tab8:
         # Active strategy banner
         active_s = next((s for s in strategies if s['module'] == active_id), None)
         if active_s:
-            st.markdown(f"""
-                <div style='padding:1rem 1.5rem; border-radius:12px;
-                            background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(5,150,105,0.1));
-                            border:2px solid #10b981; margin-bottom:1.5rem;
-                            display:flex; align-items:center; gap:1rem;'>
-                    <span style='font-size:2rem;'>✅</span>
-                    <div>
-                        <p style='margin:0;font-size:0.75rem;color:#059669;font-weight:600;'>CURRENTLY ACTIVE</p>
-                        <p style='margin:0;font-size:1.3rem;font-weight:700;color:#10b981;'>{active_s['name']}</p>
-                    </div>
-                </div>
-            """, unsafe_allow_html=True)
+            st.success(f"✅ **Currently Active:** {active_s['name']}")
+            st.markdown("---")
 
-        st.markdown("---")
-
-        # Render strategies as vertical list
+        # Render strategies as clean list
         for s in strategies:
             is_active = s['module'] == active_id
-            border_color = "#10b981" if is_active else "#e2e8f0"
-            bg_color = "rgba(16,185,129,0.05)" if is_active else "rgba(102,126,234,0.03)"
             
-            # Create two columns: info (70%) and button (30%)
-            col_info, col_btn = st.columns([7, 3])
+            # Create columns: info (75%) and button (25%)
+            col_info, col_btn = st.columns([3, 1])
             
             with col_info:
-                # Get first 3 factors
+                # Get first 3 factors (clean names only)
                 factors = s.get('factors', [])
-                factors_text = " • ".join(factors[:3])
+                factor_names = []
+                for f in factors[:3]:
+                    # Extract just the main name before any parentheses or details
+                    clean_name = f.split('(')[0].split('—')[0].strip()
+                    factor_names.append(clean_name)
+                
+                factors_text = " • ".join(factor_names)
                 if len(factors) > 3:
                     factors_text += f" • +{len(factors)-3} more"
                 
-                st.markdown(f"""
-                    <div style='padding:1.25rem; border-radius:10px; border-left:4px solid {border_color};
-                                background:{bg_color}; margin-bottom:0.75rem;'>
-                        <div style='display:flex; align-items:center; gap:0.75rem; margin-bottom:0.5rem;'>
-                            <h3 style='margin:0; font-size:1.15rem; color:#2d3748; font-weight:700;'>{s['name']}</h3>
-                            {f"<span style='padding:3px 10px; border-radius:15px; background:#10b981; color:white; font-size:0.7rem; font-weight:700;'>ACTIVE</span>" if is_active else ""}
-                        </div>
-                        <p style='margin:0 0 0.75rem 0; font-size:0.85rem; color:#718096; line-height:1.5;'>
-                            {s['description'][:200] + ("..." if len(s['description']) > 200 else "")}
-                        </p>
-                        <p style='margin:0; font-size:0.75rem; color:#667eea; font-weight:600;'>
-                            📊 {factors_text}
-                        </p>
-                    </div>
-                """, unsafe_allow_html=True)
+                # Display strategy info
+                if is_active:
+                    st.markdown(f"### ✅ {s['name']}")
+                else:
+                    st.markdown(f"### {s['name']}")
+                
+                st.caption(f"📊 {factors_text}")
             
             with col_btn:
-                st.markdown("<div style='padding-top:1.25rem;'></div>", unsafe_allow_html=True)
+                st.markdown("<br>", unsafe_allow_html=True)
                 if not is_active:
-                    if st.button("✅ Set as Active", key=f"set_{s['module']}", use_container_width=True, type="primary"):
+                    if st.button("Set Active", key=f"set_{s['module']}", use_container_width=True, type="primary"):
                         set_active_strategy(s['module'])
                         st.success(f"{s['name']} activated!")
                         st.rerun()
                 else:
-                    st.button("✓ Active Strategy", key=f"set_{s['module']}", disabled=True, use_container_width=True)
+                    st.button("✓ Active", key=f"set_{s['module']}", disabled=True, use_container_width=True)
+            
+            st.markdown("---")
 
 
 
