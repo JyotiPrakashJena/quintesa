@@ -761,7 +761,6 @@ with tab7:
                 
                 for i, strategy in enumerate(strategies):
                     strategy_status.text(f"Strategy {i+1}/{len(strategies)}: {strategy['name']}")
-                    strategy_progress.progress((i+1) / len(strategies))
                     
                     try:
                         set_active_strategy(strategy['module'])
@@ -773,7 +772,10 @@ with tab7:
                         )
                         results[strategy['module']] = run_id
                     except Exception as e:
+                        st.error(f"Error in {strategy['name']}: {e}")
                         results[strategy['module']] = None
+                    
+                    strategy_progress.progress((i+1) / len(strategies))
                 
                 set_active_strategy(original_strategy)
                 strategy_progress.empty()
