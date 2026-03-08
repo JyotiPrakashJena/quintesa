@@ -1457,3 +1457,19 @@
 2026-03-08 11:08:38,237 - WARNING - backend.backtesting - No candidates for 2025-04-01, skipping
 2026-03-08 11:08:49,064 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
 2026-03-08 11:08:49,064 - INFO - backend.backtesting - Backtest run_id=50 complete: 75 months simulated
+2026-03-08 11:17:59,696 - INFO - backend.database - Database initialized
+2026-03-08 11:17:59,718 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-08 11:18:03,498 - INFO - backend.database - Database initialized
+2026-03-08 11:18:06,087 - INFO - backend.database - Database initialized
+2026-03-08 11:18:06,662 - INFO - backend.database - Database initialized
+2026-03-08 11:20:14,518 - INFO - backend.database - Database initialized
+2026-03-08 11:20:14,518 - WARNING - backend.scheduler - Scheduler already running
+2026-03-08 11:20:26,548 - INFO - backend.database - Database initialized
+2026-03-08 11:20:26,548 - WARNING - backend.scheduler - Scheduler already running
+2026-03-08 11:20:42,203 - INFO - backend.database - Database initialized
+2026-03-08 11:20:54,426 - INFO - backend.database - Database initialized
+2026-03-08 11:20:54,481 - INFO - backend.database - Database initialized
+2026-03-08 11:20:59,047 - INFO - backend.database - Database initialized
+2026-03-08 11:21:02,128 - INFO - backend.database - Database initialized
+2026-03-08 11:21:02,226 - INFO - backend.database - Database initialized
+2026-03-08 11:21:52,764 - INFO - backend.database - Database initialized

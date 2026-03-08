@@ -140,61 +140,6 @@ with st.sidebar:
                 st.success("All stocks have valid data")
     
     st.markdown("---")
-    
-    # Reset button with confirmation
-    st.warning("⚠️ Danger Zone")
-    if st.button("🗑️ Reset All Data", type="secondary"):
-        if 'confirm_reset' not in st.session_state:
-            st.session_state['confirm_reset'] = True
-            st.error("⚠️ Click again to confirm. This will delete ALL data!")
-        else:
-            with st.spinner("Resetting all data..."):
-                deleted_counts = {}
-                
-                # Main database
-                conn = get_connection()
-                cursor = conn.cursor()
-                tables = ['universe', 'prices', 'portfolio', 'trades', 'red_list', 'amber_list']
-                for table in tables:
-                    try:
-                        cursor.execute(f"SELECT COUNT(*) FROM {table}")
-                        count = cursor.fetchone()[0]
-                        cursor.execute(f"DELETE FROM {table}")
-                        deleted_counts[table] = count
-                    except Exception as e:
-                        deleted_counts[table] = f"Error: {e}"
-                conn.commit()
-                conn.close()
-                
-                # Backtest database
-                from backend.backtesting import get_bt_connection
-                bt_conn = get_bt_connection()
-                bt_cursor = bt_conn.cursor()
-                bt_tables = ['bt_runs', 'bt_monthly_snapshots', 'bt_portfolio_state']
-                for table in bt_tables:
-                    try:
-                        bt_cursor.execute(f"SELECT COUNT(*) FROM {table}")
-                        count = bt_cursor.fetchone()[0]
-                        bt_cursor.execute(f"DELETE FROM {table}")
-                        deleted_counts[table] = count
-                    except Exception as e:
-                        deleted_counts[table] = f"Error: {e}"
-                bt_conn.commit()
-                bt_conn.close()
-                
-                del st.session_state['confirm_reset']
-                st.success("✅ Reset complete!")
-                
-                # Show what was deleted
-                for table, count in deleted_counts.items():
-                    if isinstance(count, int):
-                        st.write(f"  {table}: {count} records deleted")
-                    else:
-                        st.write(f"  {table}: {count}")
-                
-                st.rerun()
-    
-    st.markdown("---")
     st.subheader("Strategy & Rotation")
     
     if st.button("🎯 Calculate Top Candidates"):
@@ -233,6 +178,41 @@ with st.sidebar:
                 del st.session_state['instructions']
         else:
             st.warning("No instructions to apply. Run rotation first.")
+    
+    st.markdown("---")
+    st.warning("⚠️ Danger Zone")
+    if st.button("🗑️ Reset All Data", type="secondary", use_container_width=True):
+        import sqlite3
+        progress = st.progress(0)
+        status = st.empty()
+        
+        tables = [
+            ('data/quintesa.db', ['universe', 'prices', 'holdings', 'transactions', 'execution_log', 'settings']),
+            ('data/backtest.db', ['bt_runs', 'bt_monthly_snapshots', 'bt_portfolio_state'])
+        ]
+        
+        total_tables = sum(len(t[1]) for t in tables)
+        current = 0
+        deleted_counts = {}
+        
+        for db_path, table_list in tables:
+            conn = sqlite3.connect(db_path)
+            c = conn.cursor()
+            for table in table_list:
+                status.text(f"Deleting {table}...")
+                c.execute(f"SELECT COUNT(*) FROM {table}")
+                deleted_counts[table] = c.fetchone()[0]
+                c.execute(f"DELETE FROM {table}")
+                current += 1
+                progress.progress(current / total_tables)
+            conn.commit()
+            conn.close()
+        
+        progress.empty()
+        status.empty()
+        st.success("✅ All data deleted!")
+        for table, count in deleted_counts.items():
+            st.write(f"  {table}: {count} records deleted")
 
 # Main content - Tabs
 tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
