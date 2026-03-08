@@ -708,7 +708,7 @@ with tab7:
                 status_text = st.empty()
                 
                 def progress_cb(current, total, msg):
-                    status_text.text(msg)
+                    status_text.text(f"Running {current}/{total}: {msg}")
                     progress_bar.progress(min(current / total, 1.0))
                 
                 try:

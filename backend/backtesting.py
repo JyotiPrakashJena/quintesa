@@ -722,7 +722,7 @@ def run_all_strategies_backtest(start_date: str, end_date: str, progress_callbac
         strategy_id = strategy['module']
         
         if progress_callback:
-            progress_callback(i, total, f"Running {strategy['name']}...")
+            progress_callback(i, total, f"{strategy['name']}")
         
         try:
             # Set as active
