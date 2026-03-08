@@ -698,3 +698,49 @@ def delete_bt_run(run_id: int):
     c.execute("DELETE FROM bt_portfolio_state WHERE run_id = ?", (run_id,))
     conn.commit()
     conn.close()
+
+
+def run_all_strategies_backtest(start_date: str, end_date: str, progress_callback=None) -> dict:
+    """
+    Run backtest for ALL strategies using the SAME downloaded data.
+    Returns dict: {strategy_id: run_id}
+    """
+    from strategies import list_strategies, set_active_strategy, get_active_strategy_id
+    
+    # Get all strategies
+    strategies = list_strategies()
+    if not strategies:
+        raise ValueError("No strategies found")
+    
+    # Remember original active strategy
+    original_strategy = get_active_strategy_id()
+    
+    results = {}
+    total = len(strategies)
+    
+    for i, strategy in enumerate(strategies):
+        strategy_id = strategy['module']
+        
+        if progress_callback:
+            progress_callback(i, total, f"Running {strategy['name']}...")
+        
+        try:
+            # Set as active
+            set_active_strategy(strategy_id)
+            
+            # Run backtest (data will be fetched once per strategy)
+            run_id = run_backtest(start_date, end_date)
+            results[strategy_id] = run_id
+            
+            logger.info(f"Completed {strategy_id}: run_id={run_id}")
+        except Exception as e:
+            logger.error(f"Failed to backtest {strategy_id}: {e}")
+            results[strategy_id] = None
+    
+    # Restore original strategy
+    set_active_strategy(original_strategy)
+    
+    if progress_callback:
+        progress_callback(total, total, "All strategies completed!")
+    
+    return results

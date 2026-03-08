@@ -682,9 +682,13 @@ with tab7:
             bt_end = st.date_input("📅 End Date", value=date.today(), max_value=date.today(), key="bt_end")
     with col_r:
         st.markdown("<br>", unsafe_allow_html=True)
-        run_bt = st.button("▶️ Run Backtest", use_container_width=True)
+        col_r1, col_r2 = st.columns(2)
+        with col_r1:
+            run_bt = st.button("▶️ Run Current", use_container_width=True, type="primary")
+        with col_r2:
+            run_all_bt = st.button("🚀 Run All", use_container_width=True)
 
-    if run_bt:
+    if run_bt or run_all_bt:
         if bt_start >= bt_end:
             st.error("Start date must be before end date.")
         elif bt_end > date.today():
@@ -692,39 +696,92 @@ with tab7:
         elif bt_start > date.today():
             st.error("Start date cannot be in the future.")
         else:
-            st.markdown("**📥 Step 1: Downloading historical data**")
-            fetch_bar = st.progress(0)
-            fetch_status = st.empty()
-            st.markdown("**⚙️ Step 2: Running simulation**")
-            sim_bar = st.progress(0)
-            sim_status = st.empty()
+            if run_all_bt:
+                # Run all strategies
+                from backend.backtesting import run_all_strategies_backtest
+                from strategies import list_strategies
+                
+                strategies = list_strategies()
+                st.markdown(f"**🚀 Running backtest for {len(strategies)} strategies...**")
+                
+                progress_bar = st.progress(0)
+                status_text = st.empty()
+                
+                def progress_cb(current, total, msg):
+                    status_text.text(msg)
+                    progress_bar.progress(min(current / total, 1.0))
+                
+                try:
+                    results = run_all_strategies_backtest(
+                        bt_start.strftime('%Y-%m-%d'),
+                        bt_end.strftime('%Y-%m-%d'),
+                        progress_callback=progress_cb
+                    )
+                    
+                    progress_bar.empty()
+                    status_text.empty()
+                    
+                    success_count = sum(1 for v in results.values() if v is not None)
+                    st.success(f"✅ Completed {success_count}/{len(strategies)} strategies!")
+                    
+                    # Show results table
+                    from backend.backtesting import calculate_bt_vs_nifty
+                    comparison_data = []
+                    for strat_id, run_id in results.items():
+                        if run_id:
+                            try:
+                                comp = calculate_bt_vs_nifty(run_id)
+                                comparison_data.append({
+                                    'Strategy': strat_id,
+                                    'Returns': f"{comp['backtest']['returns_%']:.2f}%",
+                                    'vs NIFTY': f"{comp['outperformance_%']:+.2f}%"
+                                })
+                            except:
+                                pass
+                    
+                    if comparison_data:
+                        st.dataframe(pd.DataFrame(comparison_data), use_container_width=True)
+                    
+                    st.rerun()
+                except Exception as e:
+                    progress_bar.empty()
+                    status_text.empty()
+                    st.error(f"Backtest failed: {e}")
+            else:
+                # Run single strategy
+                st.markdown("**📥 Step 1: Downloading historical data**")
+                fetch_bar = st.progress(0)
+                fetch_status = st.empty()
+                st.markdown("**⚙️ Step 2: Running simulation**")
+                sim_bar = st.progress(0)
+                sim_status = st.empty()
 
-            def bt_fetch(current, total, label):
-                fetch_status.text(label)
-                fetch_bar.progress(min(current / total, 1.0))
+                def bt_fetch(current, total, label):
+                    fetch_status.text(label)
+                    fetch_bar.progress(min(current / total, 1.0))
 
-            def bt_simulate(current, total, label):
-                sim_status.text(label)
-                sim_bar.progress(min(current / total, 1.0))
+                def bt_simulate(current, total, label):
+                    sim_status.text(label)
+                    sim_bar.progress(min(current / total, 1.0))
 
-            try:
-                run_id = run_backtest(
-                    bt_start.strftime('%Y-%m-%d'),
-                    bt_end.strftime('%Y-%m-%d'),
-                    fetch_callback=bt_fetch,
-                    simulate_callback=bt_simulate
-                )
-                fetch_bar.empty(); fetch_status.empty()
-                sim_bar.empty(); sim_status.empty()
-                st.success(f"Backtest complete! Run ID: {run_id}")
-                st.session_state['bt_selected_run'] = run_id
-                st.session_state.pop('bt_start', None)
-                st.session_state.pop('bt_end', None)
-                st.rerun()
-            except Exception as e:
-                fetch_bar.empty(); fetch_status.empty()
-                sim_bar.empty(); sim_status.empty()
-                st.error(f"Backtest failed: {e}")
+                try:
+                    run_id = run_backtest(
+                        bt_start.strftime('%Y-%m-%d'),
+                        bt_end.strftime('%Y-%m-%d'),
+                        fetch_callback=bt_fetch,
+                        simulate_callback=bt_simulate
+                    )
+                    fetch_bar.empty(); fetch_status.empty()
+                    sim_bar.empty(); sim_status.empty()
+                    st.success(f"Backtest complete! Run ID: {run_id}")
+                    st.session_state['bt_selected_run'] = run_id
+                    st.session_state.pop('bt_start', None)
+                    st.session_state.pop('bt_end', None)
+                    st.rerun()
+                except Exception as e:
+                    fetch_bar.empty(); fetch_status.empty()
+                    sim_bar.empty(); sim_status.empty()
+                    st.error(f"Backtest failed: {e}")
 
     st.markdown("---")
 
