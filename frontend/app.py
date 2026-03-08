@@ -20,8 +20,7 @@ from strategies import list_strategies, get_active_strategy_id, set_active_strat
 from backend.backtesting import (
     run_backtest, get_bt_runs, get_bt_summary,
     get_bt_snapshots, get_bt_portfolio_state,
-    delete_bt_run, calculate_bt_vs_nifty, calculate_xirr,
-    run_all_strategies_backtest
+    delete_bt_run, calculate_bt_vs_nifty, calculate_xirr
 )
 from backend.scheduler import (
     start_scheduler, get_next_run_time, 
@@ -139,6 +138,41 @@ with st.sidebar:
                 st.warning(f"Removed {len(removed)} stocks with insufficient data")
             else:
                 st.success("All stocks have valid data")
+    
+    st.markdown("---")
+    
+    # Reset button with confirmation
+    st.warning("⚠️ Danger Zone")
+    if st.button("🗑️ Reset All Data", type="secondary"):
+        if 'confirm_reset' not in st.session_state:
+            st.session_state['confirm_reset'] = True
+            st.error("⚠️ Click again to confirm. This will delete ALL data!")
+        else:
+            with st.spinner("Resetting all data..."):
+                conn = get_connection()
+                cursor = conn.cursor()
+                cursor.execute("DELETE FROM universe")
+                cursor.execute("DELETE FROM prices")
+                cursor.execute("DELETE FROM portfolio")
+                cursor.execute("DELETE FROM trades")
+                cursor.execute("DELETE FROM red_list")
+                cursor.execute("DELETE FROM amber_list")
+                conn.commit()
+                conn.close()
+                
+                # Reset backtest data
+                from backend.backtesting import get_bt_connection
+                bt_conn = get_bt_connection()
+                bt_cursor = bt_conn.cursor()
+                bt_cursor.execute("DELETE FROM bt_runs")
+                bt_cursor.execute("DELETE FROM bt_monthly_snapshots")
+                bt_cursor.execute("DELETE FROM bt_portfolio_state")
+                bt_conn.commit()
+                bt_conn.close()
+                
+                del st.session_state['confirm_reset']
+                st.success("✅ All data reset successfully!")
+                st.rerun()
     
     st.markdown("---")
     st.subheader("Strategy & Rotation")
@@ -699,54 +733,81 @@ with tab7:
         else:
             if run_all_bt:
                 # Run all strategies
-                from strategies import list_strategies
+                from strategies import list_strategies, set_active_strategy, get_active_strategy_id
+                from backend.backtesting import run_backtest, calculate_bt_vs_nifty
                 
                 strategies = list_strategies()
-                st.markdown(f"**🚀 Running backtest for {len(strategies)} strategies...**")
+                st.markdown(f"**🚀 Running {len(strategies)} strategies...**")
                 
-                progress_bar = st.progress(0)
-                status_text = st.empty()
+                # Progress bar 1: Overall strategy progress
+                strategy_progress = st.progress(0)
+                strategy_status = st.empty()
                 
-                def progress_cb(current, total, msg):
-                    status_text.text(f"Running {current}/{total}: {msg}")
-                    progress_bar.progress(min(current / total, 1.0))
+                # Progress bar 2: Data fetch
+                st.markdown("**📥 Downloading historical data**")
+                fetch_bar = st.progress(0)
+                fetch_status = st.empty()
                 
-                try:
-                    results = run_all_strategies_backtest(
-                        bt_start.strftime('%Y-%m-%d'),
-                        bt_end.strftime('%Y-%m-%d'),
-                        progress_callback=progress_cb
-                    )
+                # Progress bar 3: Simulation
+                st.markdown("**⚙️ Running simulation**")
+                sim_bar = st.progress(0)
+                sim_status = st.empty()
+                
+                def bt_fetch(current, total, label):
+                    fetch_status.text(label)
+                    fetch_bar.progress(min(current / total, 1.0))
+                
+                def bt_simulate(current, total, label):
+                    sim_status.text(label)
+                    sim_bar.progress(min(current / total, 1.0))
+                
+                original_strategy = get_active_strategy_id()
+                results = {}
+                
+                for i, strategy in enumerate(strategies):
+                    strategy_status.text(f"Strategy {i+1}/{len(strategies)}: {strategy['name']}")
+                    strategy_progress.progress((i+1) / len(strategies))
                     
-                    progress_bar.empty()
-                    status_text.empty()
-                    
-                    success_count = sum(1 for v in results.values() if v is not None)
-                    st.success(f"✅ Completed {success_count}/{len(strategies)} strategies!")
-                    
-                    # Show results table
-                    from backend.backtesting import calculate_bt_vs_nifty
-                    comparison_data = []
-                    for strat_id, run_id in results.items():
-                        if run_id:
-                            try:
-                                comp = calculate_bt_vs_nifty(run_id)
-                                comparison_data.append({
-                                    'Strategy': strat_id,
-                                    'Returns': f"{comp['backtest']['returns_%']:.2f}%",
-                                    'vs NIFTY': f"{comp['outperformance_%']:+.2f}%"
-                                })
-                            except:
-                                pass
-                    
-                    if comparison_data:
-                        st.dataframe(pd.DataFrame(comparison_data), use_container_width=True)
-                    
-                    st.rerun()
-                except Exception as e:
-                    progress_bar.empty()
-                    status_text.empty()
-                    st.error(f"Backtest failed: {e}")
+                    try:
+                        set_active_strategy(strategy['module'])
+                        run_id = run_backtest(
+                            bt_start.strftime('%Y-%m-%d'),
+                            bt_end.strftime('%Y-%m-%d'),
+                            fetch_callback=bt_fetch,
+                            simulate_callback=bt_simulate
+                        )
+                        results[strategy['module']] = run_id
+                    except Exception as e:
+                        results[strategy['module']] = None
+                
+                set_active_strategy(original_strategy)
+                strategy_progress.empty()
+                strategy_status.empty()
+                fetch_bar.empty()
+                fetch_status.empty()
+                sim_bar.empty()
+                sim_status.empty()
+                
+                success_count = sum(1 for v in results.values() if v is not None)
+                st.success(f"✅ Completed {success_count}/{len(strategies)} strategies!")
+                
+                # Show results
+                comparison_data = []
+                for strat_id, run_id in results.items():
+                    if run_id:
+                        try:
+                            comp = calculate_bt_vs_nifty(run_id)
+                            comparison_data.append({
+                                'Strategy': strat_id,
+                                'Returns': f"{comp['backtest']['returns_%']:.2f}%",
+                                'vs NIFTY': f"{comp['outperformance_%']:+.2f}%"
+                            })
+                        except:
+                            pass
+                
+                if comparison_data:
+                    st.dataframe(pd.DataFrame(comparison_data), use_container_width=True)
+                st.rerun()
             else:
                 # Run single strategy
                 st.markdown("**📥 Step 1: Downloading historical data**")

@@ -1427,3 +1427,33 @@
 2026-03-08 10:39:00,506 - INFO - backend.database - Database initialized
 2026-03-08 10:39:00,506 - WARNING - backend.scheduler - Scheduler already running
 2026-03-08 10:39:54,107 - INFO - backend.backtesting - Backtest run_id=48 complete: 2 months simulated
+2026-03-08 10:59:19,007 - INFO - backend.database - Database initialized
+2026-03-08 10:59:19,038 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-08 10:59:46,595 - INFO - backend.database - Database initialized
+2026-03-08 11:00:10,293 - INFO - backend.database - Database initialized
+2026-03-08 11:03:45,173 - INFO - backend.database - Database initialized
+2026-03-08 11:04:48,004 - INFO - backend.backtesting - Backtest run_id=49 complete: 2 months simulated
+2026-03-08 11:05:01,112 - INFO - backend.database - Database initialized
+2026-03-08 11:05:01,112 - WARNING - backend.scheduler - Scheduler already running
+2026-03-08 11:05:16,092 - INFO - backend.database - Database initialized
+2026-03-08 11:05:42,416 - INFO - backend.database - Database initialized
+2026-03-08 11:06:01,818 - INFO - backend.database - Database initialized
+2026-03-08 11:07:12,880 - INFO - backend.database - Database initialized
+2026-03-08 11:07:29,280 - INFO - backend.database - Database initialized
+2026-03-08 11:07:39,216 - WARNING - backend.backtesting - No candidates for 2020-03-01, skipping
+2026-03-08 11:07:40,010 - WARNING - backend.backtesting - No candidates for 2020-04-01, skipping
+2026-03-08 11:07:41,036 - WARNING - backend.backtesting - No candidates for 2020-05-01, skipping
+2026-03-08 11:07:42,006 - WARNING - backend.backtesting - No candidates for 2020-06-01, skipping
+2026-03-08 11:07:42,873 - WARNING - backend.backtesting - No candidates for 2020-07-01, skipping
+2026-03-08 11:08:00,893 - INFO - backend.database - Database initialized
+2026-03-08 11:08:03,236 - WARNING - backend.backtesting - No candidates for 2022-03-01, skipping
+2026-03-08 11:08:04,996 - WARNING - backend.backtesting - No candidates for 2022-05-01, skipping
+2026-03-08 11:08:05,850 - WARNING - backend.backtesting - No candidates for 2022-06-01, skipping
+2026-03-08 11:08:06,709 - WARNING - backend.backtesting - No candidates for 2022-07-01, skipping
+2026-03-08 11:08:15,411 - WARNING - backend.backtesting - No candidates for 2023-04-01, skipping
+2026-03-08 11:08:35,530 - WARNING - backend.backtesting - No candidates for 2025-01-01, skipping
+2026-03-08 11:08:36,462 - WARNING - backend.backtesting - No candidates for 2025-02-01, skipping
+2026-03-08 11:08:37,294 - WARNING - backend.backtesting - No candidates for 2025-03-01, skipping
+2026-03-08 11:08:38,237 - WARNING - backend.backtesting - No candidates for 2025-04-01, skipping
+2026-03-08 11:08:49,064 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
+2026-03-08 11:08:49,064 - INFO - backend.backtesting - Backtest run_id=50 complete: 75 months simulated
