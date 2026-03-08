@@ -20,7 +20,8 @@ from strategies import list_strategies, get_active_strategy_id, set_active_strat
 from backend.backtesting import (
     run_backtest, get_bt_runs, get_bt_summary,
     get_bt_snapshots, get_bt_portfolio_state,
-    delete_bt_run, calculate_bt_vs_nifty, calculate_xirr
+    delete_bt_run, calculate_bt_vs_nifty, calculate_xirr,
+    run_all_strategies_backtest
 )
 from backend.scheduler import (
     start_scheduler, get_next_run_time, 
@@ -698,12 +699,6 @@ with tab7:
         else:
             if run_all_bt:
                 # Run all strategies
-                try:
-                    from backend.backtesting import run_all_strategies_backtest
-                except ImportError:
-                    st.error("Run All Strategies feature not available. Please update your installation.")
-                    st.stop()
-                    
                 from strategies import list_strategies
                 
                 strategies = list_strategies()
