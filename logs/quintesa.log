@@ -1419,3 +1419,6 @@
 2026-03-08 10:16:26,425 - WARNING - backend.backtesting - XIRR calculation failed: negative and positive payments are required
 2026-03-08 10:19:56,727 - INFO - backend.backtesting - Backtest run_id=46 complete: 3 months simulated
 2026-03-08 10:21:27,753 - INFO - backend.backtesting - Backtest run_id=47 complete: 2 months simulated
+2026-03-08 10:26:01,391 - INFO - backend.database - Database initialized
+2026-03-08 10:26:01,410 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-08 10:27:38,901 - INFO - backend.database - Database initialized

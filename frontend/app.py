@@ -976,7 +976,14 @@ with tab8:
                         st.markdown(f"### ✅ {s['name']}")
                     else:
                         st.markdown(f"### {s['name']}")
-                    st.caption(s.get('description', '')[:100] + '...' if len(s.get('description', '')) > 100 else s.get('description', ''))
+                    
+                    # Show full description in expander
+                    desc = s.get('description', 'No description available')
+                    if len(desc) > 120:
+                        with st.expander("📋 Strategy Details"):
+                            st.write(desc)
+                    else:
+                        st.caption(desc)
                 
                 with col2:
                     if perf:
