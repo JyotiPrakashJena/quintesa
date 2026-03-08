@@ -149,30 +149,41 @@ with st.sidebar:
             st.error("⚠️ Click again to confirm. This will delete ALL data!")
         else:
             with st.spinner("Resetting all data..."):
-                conn = get_connection()
-                cursor = conn.cursor()
-                cursor.execute("DELETE FROM universe")
-                cursor.execute("DELETE FROM prices")
-                cursor.execute("DELETE FROM portfolio")
-                cursor.execute("DELETE FROM trades")
-                cursor.execute("DELETE FROM red_list")
-                cursor.execute("DELETE FROM amber_list")
-                conn.commit()
-                conn.close()
-                
-                # Reset backtest data
-                from backend.backtesting import get_bt_connection
-                bt_conn = get_bt_connection()
-                bt_cursor = bt_conn.cursor()
-                bt_cursor.execute("DELETE FROM bt_runs")
-                bt_cursor.execute("DELETE FROM bt_monthly_snapshots")
-                bt_cursor.execute("DELETE FROM bt_portfolio_state")
-                bt_conn.commit()
-                bt_conn.close()
-                
-                del st.session_state['confirm_reset']
-                st.success("✅ All data reset successfully!")
-                st.rerun()
+                try:
+                    conn = get_connection()
+                    cursor = conn.cursor()
+                    
+                    # Delete from main database tables (ignore if table doesn't exist)
+                    tables = ['universe', 'prices', 'portfolio', 'trades', 'red_list', 'amber_list']
+                    for table in tables:
+                        try:
+                            cursor.execute(f"DELETE FROM {table}")
+                        except:
+                            pass
+                    
+                    conn.commit()
+                    conn.close()
+                    
+                    # Reset backtest data
+                    from backend.backtesting import get_bt_connection
+                    bt_conn = get_bt_connection()
+                    bt_cursor = bt_conn.cursor()
+                    
+                    bt_tables = ['bt_runs', 'bt_monthly_snapshots', 'bt_portfolio_state']
+                    for table in bt_tables:
+                        try:
+                            bt_cursor.execute(f"DELETE FROM {table}")
+                        except:
+                            pass
+                    
+                    bt_conn.commit()
+                    bt_conn.close()
+                    
+                    del st.session_state['confirm_reset']
+                    st.success("✅ All data reset successfully!")
+                    st.rerun()
+                except Exception as e:
+                    st.error(f"Reset failed: {e}")
     
     st.markdown("---")
     st.subheader("Strategy & Rotation")
