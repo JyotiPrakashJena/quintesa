@@ -698,7 +698,12 @@ with tab7:
         else:
             if run_all_bt:
                 # Run all strategies
-                from backend.backtesting import run_all_strategies_backtest
+                try:
+                    from backend.backtesting import run_all_strategies_backtest
+                except ImportError:
+                    st.error("Run All Strategies feature not available. Please update your installation.")
+                    st.stop()
+                    
                 from strategies import list_strategies
                 
                 strategies = list_strategies()
