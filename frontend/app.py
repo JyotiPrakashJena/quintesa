@@ -193,15 +193,12 @@ with st.sidebar:
         
         total_tables = sum(len(t[1]) for t in tables)
         current = 0
-        deleted_counts = {}
         
         for db_path, table_list in tables:
             conn = sqlite3.connect(db_path)
             c = conn.cursor()
             for table in table_list:
                 status.text(f"Deleting {table}...")
-                c.execute(f"SELECT COUNT(*) FROM {table}")
-                deleted_counts[table] = c.fetchone()[0]
                 c.execute(f"DELETE FROM {table}")
                 current += 1
                 progress.progress(current / total_tables)
@@ -211,8 +208,6 @@ with st.sidebar:
         progress.empty()
         status.empty()
         st.success("✅ All data deleted!")
-        for table, count in deleted_counts.items():
-            st.write(f"  {table}: {count} records deleted")
 
 # Main content - Tabs
 tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
