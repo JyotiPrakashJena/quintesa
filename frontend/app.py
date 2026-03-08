@@ -149,41 +149,50 @@ with st.sidebar:
             st.error("⚠️ Click again to confirm. This will delete ALL data!")
         else:
             with st.spinner("Resetting all data..."):
-                try:
-                    conn = get_connection()
-                    cursor = conn.cursor()
-                    
-                    # Delete from main database tables (ignore if table doesn't exist)
-                    tables = ['universe', 'prices', 'portfolio', 'trades', 'red_list', 'amber_list']
-                    for table in tables:
-                        try:
-                            cursor.execute(f"DELETE FROM {table}")
-                        except:
-                            pass
-                    
-                    conn.commit()
-                    conn.close()
-                    
-                    # Reset backtest data
-                    from backend.backtesting import get_bt_connection
-                    bt_conn = get_bt_connection()
-                    bt_cursor = bt_conn.cursor()
-                    
-                    bt_tables = ['bt_runs', 'bt_monthly_snapshots', 'bt_portfolio_state']
-                    for table in bt_tables:
-                        try:
-                            bt_cursor.execute(f"DELETE FROM {table}")
-                        except:
-                            pass
-                    
-                    bt_conn.commit()
-                    bt_conn.close()
-                    
-                    del st.session_state['confirm_reset']
-                    st.success("✅ All data reset successfully!")
-                    st.rerun()
-                except Exception as e:
-                    st.error(f"Reset failed: {e}")
+                deleted_counts = {}
+                
+                # Main database
+                conn = get_connection()
+                cursor = conn.cursor()
+                tables = ['universe', 'prices', 'portfolio', 'trades', 'red_list', 'amber_list']
+                for table in tables:
+                    try:
+                        cursor.execute(f"SELECT COUNT(*) FROM {table}")
+                        count = cursor.fetchone()[0]
+                        cursor.execute(f"DELETE FROM {table}")
+                        deleted_counts[table] = count
+                    except Exception as e:
+                        deleted_counts[table] = f"Error: {e}"
+                conn.commit()
+                conn.close()
+                
+                # Backtest database
+                from backend.backtesting import get_bt_connection
+                bt_conn = get_bt_connection()
+                bt_cursor = bt_conn.cursor()
+                bt_tables = ['bt_runs', 'bt_monthly_snapshots', 'bt_portfolio_state']
+                for table in bt_tables:
+                    try:
+                        bt_cursor.execute(f"SELECT COUNT(*) FROM {table}")
+                        count = bt_cursor.fetchone()[0]
+                        bt_cursor.execute(f"DELETE FROM {table}")
+                        deleted_counts[table] = count
+                    except Exception as e:
+                        deleted_counts[table] = f"Error: {e}"
+                bt_conn.commit()
+                bt_conn.close()
+                
+                del st.session_state['confirm_reset']
+                st.success("✅ Reset complete!")
+                
+                # Show what was deleted
+                for table, count in deleted_counts.items():
+                    if isinstance(count, int):
+                        st.write(f"  {table}: {count} records deleted")
+                    else:
+                        st.write(f"  {table}: {count}")
+                
+                st.rerun()
     
     st.markdown("---")
     st.subheader("Strategy & Rotation")
