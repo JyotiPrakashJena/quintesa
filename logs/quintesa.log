@@ -1405,3 +1405,17 @@
 2026-03-04 17:03:20,330 - WARNING - backend.backtesting - No candidates for 2026-03-01, skipping
 2026-03-04 17:03:20,332 - INFO - backend.backtesting - Backtest run_id=44 complete: 3 months simulated
 2026-03-04 17:03:20,393 - INFO - backend.database - Database initialized
+2026-03-08 10:12:20,157 - INFO - backend.backtesting - Backtest run_id=45 complete: 3 months simulated
+2026-03-08 10:13:55,266 - INFO - backend.database - Database initialized
+2026-03-08 10:13:55,475 - INFO - backend.scheduler - ✓ Scheduler started - will run on 1st of each month at 9:30 AM IST
+2026-03-08 10:14:05,187 - WARNING - backend.backtesting - XIRR calculation failed: negative and positive payments are required
+2026-03-08 10:14:20,521 - INFO - backend.database - Database initialized
+2026-03-08 10:14:27,802 - WARNING - backend.backtesting - XIRR calculation failed: negative and positive payments are required
+2026-03-08 10:14:29,585 - INFO - backend.database - Database initialized
+2026-03-08 10:14:47,550 - INFO - backend.database - Database initialized
+2026-03-08 10:14:50,172 - WARNING - backend.backtesting - XIRR calculation failed: negative and positive payments are required
+2026-03-08 10:14:53,854 - INFO - backend.database - Database initialized
+2026-03-08 10:16:17,903 - INFO - backend.database - Database initialized
+2026-03-08 10:16:26,425 - WARNING - backend.backtesting - XIRR calculation failed: negative and positive payments are required
+2026-03-08 10:19:56,727 - INFO - backend.backtesting - Backtest run_id=46 complete: 3 months simulated
+2026-03-08 10:21:27,753 - INFO - backend.backtesting - Backtest run_id=47 complete: 2 months simulated

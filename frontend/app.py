@@ -929,7 +929,7 @@ with tab7:
 # Tab 8: Strategies
 with tab8:
     st.header("🧠 Strategy Manager")
-    st.caption("Select the active strategy for rotation and backtesting")
+    st.caption("Select and compare strategies with backtest performance")
 
     active_id = get_active_strategy_id()
     strategies = list_strategies()
@@ -943,45 +943,64 @@ with tab8:
             st.success(f"✅ **Currently Active:** {active_s['name']}")
             st.markdown("---")
 
-        # Render strategies as clean list
+        # Get backtest results for all strategies
+        from backend.backtesting import get_bt_runs, get_bt_summary, calculate_bt_vs_nifty
+        bt_runs = get_bt_runs()
+        strategy_performance = {}
+        
+        for run in bt_runs:
+            strat_id = run.get('strategy_id', 'momentum_rank')
+            if strat_id not in strategy_performance:
+                try:
+                    comparison = calculate_bt_vs_nifty(run['id'])
+                    if comparison:
+                        strategy_performance[strat_id] = {
+                            'returns': comparison['backtest']['returns_%'],
+                            'vs_nifty': comparison['outperformance_%'],
+                            'date_range': f"{run['start_date']} to {run['end_date']}"
+                        }
+                except:
+                    pass
+
+        # Render strategies as cards
         for s in strategies:
             is_active = s['module'] == active_id
+            perf = strategy_performance.get(s['module'])
             
-            # Create columns: info (75%) and button (25%)
-            col_info, col_btn = st.columns([3, 1])
-            
-            with col_info:
-                # Get first 3 factors (clean names only)
-                factors = s.get('factors', [])
-                factor_names = []
-                for f in factors[:3]:
-                    # Extract just the main name before any parentheses or details
-                    clean_name = f.split('(')[0].split('—')[0].strip()
-                    factor_names.append(clean_name)
+            # Card container
+            with st.container():
+                col1, col2, col3 = st.columns([2, 2, 1])
                 
-                factors_text = " • ".join(factor_names)
-                if len(factors) > 3:
-                    factors_text += f" • +{len(factors)-3} more"
+                with col1:
+                    if is_active:
+                        st.markdown(f"### ✅ {s['name']}")
+                    else:
+                        st.markdown(f"### {s['name']}")
+                    st.caption(s.get('description', '')[:100] + '...' if len(s.get('description', '')) > 100 else s.get('description', ''))
                 
-                # Display strategy info
-                if is_active:
-                    st.markdown(f"### ✅ {s['name']}")
-                else:
-                    st.markdown(f"### {s['name']}")
+                with col2:
+                    if perf:
+                        st.metric(
+                            "Backtest Returns",
+                            f"{perf['returns']:.1f}%",
+                            f"{perf['vs_nifty']:+.1f}% vs NIFTY",
+                            help=f"Based on backtest: {perf['date_range']}"
+                        )
+                    else:
+                        st.caption("⚠️ No backtest data")
+                        st.caption("Run a backtest to see performance")
                 
-                st.caption(f"📊 {factors_text}")
-            
-            with col_btn:
-                st.markdown("<br>", unsafe_allow_html=True)
-                if not is_active:
-                    if st.button("Set Active", key=f"set_{s['module']}", use_container_width=True, type="primary"):
-                        set_active_strategy(s['module'])
-                        st.success(f"{s['name']} activated!")
-                        st.rerun()
-                else:
-                    st.button("✓ Active", key=f"set_{s['module']}", disabled=True, use_container_width=True)
-            
-            st.markdown("---")
+                with col3:
+                    st.markdown("<br>", unsafe_allow_html=True)
+                    if not is_active:
+                        if st.button("Activate", key=f"set_{s['module']}", use_container_width=True, type="primary"):
+                            set_active_strategy(s['module'])
+                            st.success(f"{s['name']} activated!")
+                            st.rerun()
+                    else:
+                        st.button("Active", key=f"set_{s['module']}", disabled=True, use_container_width=True)
+                
+                st.markdown("---")
 
 
 
