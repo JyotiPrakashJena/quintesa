@@ -222,17 +222,26 @@ def get_active_candidates(reference_date=None, progress_callback=None):
 def get_sector_performance(reference_date=None, progress_callback=None):
     """Get performance summary by sector"""
     returns_df = calculate_all_returns(reference_date, progress_callback)
-    
+
     if returns_df.empty:
         return pd.DataFrame()
-    
-    sector_stats = returns_df.groupby('sector').agg({
-        'quality_score': ['mean', 'max', 'min'],
-        'return_12m_%': ['mean', 'max', 'min'],
-        'symbol': 'count'
-    }).round(2)
-    
-    sector_stats.columns = ['avg_score', 'max_score', 'min_score', 'avg_return', 'max_return', 'min_return', 'stock_count']
-    sector_stats = sector_stats.reset_index()
-    
+
+    d = returns_df.copy()
+    d["skip_mom"] = d["return_12m_%"] - (d["return_3m_%"] / 3)
+    d["quality_score"] = (
+        (d["skip_mom"].rank(pct=True) * 0.35) +
+        (d["return_3m_%"].rank(pct=True) * 0.25) +
+        (d["risk_adj_return"].rank(pct=True) * 0.40)
+    ).round(2) * 100
+
+    sector_stats = d.groupby('sector').agg(
+        avg_score=('quality_score', 'mean'),
+        max_score=('quality_score', 'max'),
+        min_score=('quality_score', 'min'),
+        avg_return=('return_12m_%', 'mean'),
+        max_return=('return_12m_%', 'max'),
+        min_return=('return_12m_%', 'min'),
+        stock_count=('symbol', 'count')
+    ).round(2).reset_index()
+
     return sector_stats.sort_values('avg_score', ascending=False)
