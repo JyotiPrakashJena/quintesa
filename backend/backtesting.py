@@ -106,20 +106,20 @@ def _price_on_or_before(prices_df: pd.DataFrame, target_date: str):
 
 def _score_stocks(universe: list[dict], prices_map: dict, ref_date: str) -> pd.DataFrame:
     """
-    Given universe list [{symbol, sector}] and a prices_map {symbol: df},
-    compute quality scores as of ref_date.
+    Compute raw metrics (returns, volatility, risk_adj) for all stocks as of ref_date.
+    No scoring here — scoring is delegated to the active strategy's pick_top_candidates.
     """
     import math
     from dateutil.relativedelta import relativedelta
 
-    ref_dt = datetime.strptime(ref_date, '%Y-%m-%d')
+    ref_dt    = datetime.strptime(ref_date, '%Y-%m-%d')
     start_12m = (ref_dt - relativedelta(months=12)).strftime('%Y-%m-%d')
     start_3m  = (ref_dt - relativedelta(months=3)).strftime('%Y-%m-%d')
 
     from backend.sector_mapping import get_core_sector
     results = []
     for stock in universe:
-        sym = stock['symbol']
+        sym    = stock['symbol']
         sector = get_core_sector(stock['sector'])
         if sector == 'Unknown':
             continue
@@ -131,49 +131,30 @@ def _score_stocks(universe: list[dict], prices_map: dict, ref_date: str) -> pd.D
         if not end_price:
             continue
 
-        # 12m return
         sub12 = df[df['date'] >= start_12m]
         if sub12.empty:
             continue
-        p12 = float(sub12.iloc[0]['close'])
-        r12 = ((end_price - p12) / p12) * 100
+        r12 = ((end_price - float(sub12.iloc[0]['close'])) / float(sub12.iloc[0]['close'])) * 100
 
-        # 3m return
         sub3 = df[df['date'] >= start_3m]
         if sub3.empty:
             continue
-        p3 = float(sub3.iloc[0]['close'])
-        r3 = ((end_price - p3) / p3) * 100
+        r3 = ((end_price - float(sub3.iloc[0]['close'])) / float(sub3.iloc[0]['close'])) * 100
 
-        # volatility (annualised)
         sub_vol = df[(df['date'] >= start_12m) & (df['date'] <= ref_date)]
         if len(sub_vol) < 50:
             continue
-        rets = sub_vol['close'].pct_change().dropna()
-        vol = rets.std() * math.sqrt(252) * 100
+        vol = sub_vol['close'].pct_change().dropna().std() * math.sqrt(252) * 100
 
-        risk_adj = r12 / vol if vol > 0 else 0
         results.append({
             'symbol': sym, 'sector': sector,
-            'return_12m_%': round(r12, 2),
-            'return_3m_%': round(r3, 2),
-            'volatility_%': round(vol, 2),
-            'risk_adj_return': round(risk_adj, 2)
+            'return_12m_%':   round(r12, 2),
+            'return_3m_%':    round(r3, 2),
+            'volatility_%':   round(vol, 2),
+            'risk_adj_return': round(r12 / vol if vol > 0 else 0, 2),
         })
 
-    if not results:
-        return pd.DataFrame()
-
-    df_r = pd.DataFrame(results)
-    df_r['rank_12m']     = df_r['return_12m_%'].rank(pct=True) * 100
-    df_r['rank_3m']      = df_r['return_3m_%'].rank(pct=True) * 100
-    df_r['rank_risk_adj']= df_r['risk_adj_return'].rank(pct=True) * 100
-    df_r['quality_score']= (
-        df_r['rank_12m'] * 0.40 +
-        df_r['rank_3m']  * 0.20 +
-        df_r['rank_risk_adj'] * 0.40
-    ).round(2)
-    return df_r
+    return pd.DataFrame(results) if results else pd.DataFrame()
 
 
 # ── Main backtest runner ──────────────────────────────────────────────────────

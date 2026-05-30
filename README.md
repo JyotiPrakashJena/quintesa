@@ -28,7 +28,7 @@ Edit `config.py`:
 
 1. **Adaptive Momentum** - Dynamic momentum with market adaptation
 2. **Adaptive Momentum SL** - With stop-loss protection
-3. **Alpha Momentum** - Enhanced momentum scoring
+3. **Alpha Momentum** - Three-regime strategy: bull momentum, bear defensive, deep bear accumulation (buy quality on dip)
 4. **Concentrated Momentum** - Focused high-conviction picks
 5. **Institutional Alpha** - Multi-factor with regime detection
 6. **Momentum Rank** - Classic momentum ranking
@@ -44,7 +44,7 @@ Edit `config.py`:
 - Live P&L tracking
 
 ### Backtesting
-- Historical simulation engine
+- Historical simulation engine — scoring delegated to active strategy (regime-aware)
 - Compare all strategies at once
 - NIFTY50 benchmark comparison
 - XIRR calculation
@@ -116,3 +116,13 @@ run_monthly_rotation()
 - No transaction costs in backtests
 - Past performance ≠ future results
 - Requires active internet for price updates
+
+## Changelog
+
+### Alpha Momentum — Regime-Aware Rebuild
+- Replaced binary bull/bear gate with a **3-regime system** based on NIFTY distance from 200-DMA
+- **Bull** (NIFTY ≥ 200-DMA): original skip-1M momentum logic unchanged
+- **Bear** (0–10% below 200-DMA): defensive rotation — stocks beating NIFTY on both 3M and 12M, scored on risk-adjusted return (55%), skip-1M momentum (25%), low volatility (20%)
+- **Deep Bear** (>10% below 200-DMA): accumulation mode — buys quality stocks on dip; requires strong 12M fundamentals (top 50th pct, beats NIFTY 12M) with recent 3M dip between -25% and 0%; scored on risk-adjusted (50%), 12M strength (30%), low volatility (20%); fallback relaxes dip filter to prevent zero candidates in prolonged downturns
+- Backtesting engine fixed: `_score_stocks` now computes only raw metrics and delegates scoring to the active strategy's `pick_top_candidates`, so backtests reflect regime logic correctly
+- `get_sector_performance` fixed: computes `quality_score` inline since `calculate_all_returns` returns raw metrics only
