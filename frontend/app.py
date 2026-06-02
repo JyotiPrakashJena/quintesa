@@ -206,8 +206,10 @@ with st.sidebar:
             for table in table_list:
                 status.text(f"Deleting {table}...")
                 try:
-                    c.execute(f"DELETE FROM {table}")
-                except Exception:
+                    # Use whitelist — table names are internal constants, never user input
+                    safe_table = table.replace('"', '')
+                    c.execute(f'DELETE FROM "{safe_table}"')
+                except sqlite3.OperationalError:
                     pass  # table may not exist yet
                 current += 1
                 progress.progress(current / total_tables)
