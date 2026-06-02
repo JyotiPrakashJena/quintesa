@@ -8,7 +8,8 @@ qvenv/
 .DS_Store
 Thumbs.db
 
-# SQLite databases and journals
+# SQLite databases — stored on persistent volume, not git
+data/*.db
 data/*.db-journal
 data/*.db-wal
 data/*.db-shm

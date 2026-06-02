@@ -28,7 +28,6 @@ from backend.scheduler import (
     get_last_execution, get_execution_history
 )
 from logger import get_logger
-from git_sync import git_sync
 from datetime import date
 import pandas as pd
 import plotly.express as px
@@ -103,7 +102,6 @@ with st.sidebar:
         with st.spinner("Loading universe..."):
             success = load_universe()
             if success:
-                git_sync("Auto-sync: universe loaded")
                 st.success("Universe loaded successfully!")
             else:
                 st.error("Failed to load universe")
@@ -131,13 +129,11 @@ with st.sidebar:
         
         status_text.empty()
         progress_bar.empty()
-        git_sync("Auto-sync: prices updated")
         st.success(f"Updated prices for {success_count}/{len(symbols)} stocks")
     
     if st.button("✅ Validate & Clean Data"):
         with st.spinner("Validating data..."):
             removed = remove_invalid_stocks()
-            git_sync("Auto-sync: data validated")
             if removed:
                 st.warning(f"Removed {len(removed)} stocks with insufficient data")
             else:
@@ -178,7 +174,6 @@ with st.sidebar:
         if 'instructions' in st.session_state:
             with st.spinner("Applying trades..."):
                 apply_trade_instructions(st.session_state['instructions'], paper_mode=True)
-                git_sync("Auto-sync: trades applied")
                 st.success("Trades applied in paper mode!")
                 del st.session_state['instructions']
         else:
@@ -218,8 +213,7 @@ with st.sidebar:
 
         progress.empty()
         status.empty()
-        git_sync("Auto-sync: full reset")
-        st.success("✅ All data deleted and synced!")
+        st.success("✅ All data deleted!")
 
 # Main content - Tabs
 tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
