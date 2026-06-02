@@ -35,7 +35,11 @@ def monthly_rotation_job():
         
         # Apply instructions
         apply_trade_instructions(instructions, paper_mode=PAPER_MODE)
-        
+
+        # Sync DB to git after automated rotation
+        from git_sync import git_sync
+        git_sync("Auto-sync: scheduled rotation")
+
         logger.info("Scheduled rotation completed successfully")
         
     except Exception as e:

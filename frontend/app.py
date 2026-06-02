@@ -28,11 +28,12 @@ from backend.scheduler import (
     get_last_execution, get_execution_history
 )
 from logger import get_logger
+from git_sync import git_sync
 from datetime import date
 import pandas as pd
 import plotly.express as px
 from frontend.styling import CUSTOM_CSS
-from config import LOG_FILE
+from config import LOG_FILE, DB_PATH, DATA_DIR
 
 logger = get_logger(__name__)
 
@@ -102,6 +103,7 @@ with st.sidebar:
         with st.spinner("Loading universe..."):
             success = load_universe()
             if success:
+                git_sync("Auto-sync: universe loaded")
                 st.success("Universe loaded successfully!")
             else:
                 st.error("Failed to load universe")
@@ -129,11 +131,13 @@ with st.sidebar:
         
         status_text.empty()
         progress_bar.empty()
+        git_sync("Auto-sync: prices updated")
         st.success(f"Updated prices for {success_count}/{len(symbols)} stocks")
     
     if st.button("✅ Validate & Clean Data"):
         with st.spinner("Validating data..."):
             removed = remove_invalid_stocks()
+            git_sync("Auto-sync: data validated")
             if removed:
                 st.warning(f"Removed {len(removed)} stocks with insufficient data")
             else:
@@ -174,6 +178,7 @@ with st.sidebar:
         if 'instructions' in st.session_state:
             with st.spinner("Applying trades..."):
                 apply_trade_instructions(st.session_state['instructions'], paper_mode=True)
+                git_sync("Auto-sync: trades applied")
                 st.success("Trades applied in paper mode!")
                 del st.session_state['instructions']
         else:
@@ -183,31 +188,36 @@ with st.sidebar:
     st.warning("⚠️ Danger Zone")
     if st.button("🗑️ Reset All Data", type="secondary", use_container_width=True):
         import sqlite3
+        from backend.backtesting import BT_DB_PATH
         progress = st.progress(0)
         status = st.empty()
-        
+
         tables = [
-            ('data/quintesa.db', ['universe', 'prices', 'holdings', 'transactions', 'execution_log', 'settings']),
-            ('data/backtest.db', ['bt_runs', 'bt_monthly_snapshots', 'bt_portfolio_state'])
+            (str(DB_PATH),    ['universe', 'prices', 'holdings', 'transactions', 'execution_log', 'settings', 'config']),
+            (str(BT_DB_PATH), ['bt_runs', 'bt_monthly_snapshots', 'bt_portfolio_state'])
         ]
-        
+
         total_tables = sum(len(t[1]) for t in tables)
         current = 0
-        
+
         for db_path, table_list in tables:
             conn = sqlite3.connect(db_path)
             c = conn.cursor()
             for table in table_list:
                 status.text(f"Deleting {table}...")
-                c.execute(f"DELETE FROM {table}")
+                try:
+                    c.execute(f"DELETE FROM {table}")
+                except Exception:
+                    pass  # table may not exist yet
                 current += 1
                 progress.progress(current / total_tables)
             conn.commit()
             conn.close()
-        
+
         progress.empty()
         status.empty()
-        st.success("✅ All data deleted!")
+        git_sync("Auto-sync: full reset")
+        st.success("✅ All data deleted and synced!")
 
 # Main content - Tabs
 tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
