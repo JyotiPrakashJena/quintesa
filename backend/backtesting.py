@@ -242,6 +242,10 @@ def run_backtest(start_date: str, end_date: str, fetch_callback=None, simulate_c
     run_id = c.lastrowid
     bt_conn.commit()
 
+    # Load strategy once before the loop
+    from strategies import get_active_strategy as _get_strat
+    strategy_mod = _get_strat()
+
     # Simulate month by month
     portfolio = {}  # symbol -> {sector, quantity, avg_price, invested}
 
@@ -258,17 +262,6 @@ def run_backtest(start_date: str, end_date: str, fetch_callback=None, simulate_c
             logger.warning(f"No scored stocks for {month_str}, skipping")
             continue
 
-        from strategies import get_active_strategy as _get_strat
-        import importlib
-        import sys
-        
-        # Force reload strategy module to get latest version
-        strategy_mod = _get_strat()
-        strategy_module_name = f"strategies.{get_active_strategy_id()}"
-        if strategy_module_name in sys.modules:
-            importlib.reload(sys.modules[strategy_module_name])
-            strategy_mod = _get_strat()
-        
         candidates = strategy_mod.pick_top_candidates(scored, ref_date=ref_date, nifty_hist=nifty_hist)
 
         if candidates.empty:
