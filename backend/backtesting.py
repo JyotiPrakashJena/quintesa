@@ -277,9 +277,11 @@ def run_backtest(start_date: str, end_date: str, fetch_callback=None, simulate_c
 
         old_symbols = set(portfolio.keys())
         scored_map = candidates.set_index('symbol')['quality_score'].to_dict()
-        for sym, score in scored.set_index('symbol')['quality_score'].to_dict().items():
+        # fill held stocks not in candidates using risk_adj_return as proxy score
+        for sym in old_symbols:
             if sym not in scored_map:
-                scored_map[sym] = score
+                row = scored[scored['symbol'] == sym]
+                scored_map[sym] = float(row['risk_adj_return'].iloc[0]) * 10 if not row.empty else 0.0
         SWAP_THRESHOLD = strategy_mod.METADATA.get('swap_threshold', 10)
 
         to_sell, to_buy = set(), set()
